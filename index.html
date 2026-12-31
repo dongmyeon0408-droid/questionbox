@@ -61,8 +61,11 @@
   .sb a.item .cnt{margin-left:auto;font-family:var(--mono);font-size:11px;color:#8595AE}
   .app.narrow .sb .lb,.app.narrow .sb .grp,.app.narrow .sb .bt,.app.narrow .sb .cnt{display:none}
   .app.narrow .sb a.item{justify-content:center;padding:11px 0}
-  .app.narrow .sb-top{justify-content:center;padding:22px 0 18px}
-  .app.narrow .sb-toggle{display:none}
+  /* 접었을 때도 펼치기 단추는 남아 있어야 합니다.
+     없으면 다시 펼칠 길이 사라집니다. 로고 아래에 세로로 둡니다. */
+  .app.narrow .sb-top{flex-direction:column;justify-content:center;gap:8px;padding:18px 0 14px}
+  .app.narrow .sb-toggle{display:block;margin:0 auto}
+  .app.narrow .brand .b1,.app.narrow .brand .b2{display:none}
   .sb-foot{padding:14px 20px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#6D7C94}
   .app.narrow .sb-foot{display:none}
 
@@ -480,6 +483,236 @@
   .cr-s1{display:flex;align-items:center;gap:7px;font-size:13.5px}
   .cr-s1 b{font-weight:600;color:var(--ink)}
   .cr-s2{font-size:12.5px;color:var(--muted);margin:5px 0 0;line-height:1.5}
+  /* ═══════════ V3.4.0 투자 아카이브 ═══════════ */
+  .ar-hero{background:var(--navy);color:#fff;border-radius:var(--r-xl);padding:26px 28px;margin:0 0 22px;position:relative;overflow:hidden;display:block;text-decoration:none}
+  .ar-hero:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(194,151,31,.12)}
+  .ar-hero .ak{font-size:11px;letter-spacing:.14em;color:var(--gold);font-weight:700}
+  .ar-hero h2{margin:8px 0 6px;font-size:23px;line-height:1.32;color:#fff;font-weight:700;max-width:30ch;position:relative}
+  .ar-hero p{margin:0;color:#AFBBCE;font-size:14px;max-width:56ch;position:relative}
+  .ar-hero .ahm{margin-top:14px;display:flex;gap:14px;align-items:center;font-size:12px;color:#8FA0B8;position:relative;flex-wrap:wrap}
+  .ar-hero .acover{position:absolute;inset:0;opacity:.2;object-fit:cover;width:100%;height:100%}
+  .a-sec{margin:0 0 26px}
+  .a-sech{display:flex;align-items:baseline;gap:10px;margin:0 0 12px}
+  .a-sech h3{margin:0;font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
+  .a-sech .sx{font-size:12.5px;color:var(--muted)}
+  .a-sech .amore{margin-left:auto;font-size:12.5px;color:var(--body);text-decoration:none;border-bottom:1px solid var(--line);white-space:nowrap}
+  .cgrid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(248px,1fr))}
+  .pcard{background:var(--white);border:1px solid var(--line-2);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:border-color .15s}
+  .pcard:hover{border-color:var(--gold)}
+  .pcard .acv{aspect-ratio:16/9;background:var(--ivory-2);overflow:hidden}
+  .pcard .acv img{width:100%;height:100%;object-fit:cover;display:block}
+  .pcard .bd{padding:13px 14px 14px;display:flex;flex-direction:column;gap:7px;flex:1;min-width:0}
+  .pcard .cat{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.06em}
+  .pcard h4{margin:0;font-size:15px;line-height:1.42;font-weight:650;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all;overflow-wrap:anywhere}
+  .pcard .ex{margin:0;font-size:13px;color:var(--body);line-height:1.55;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+  .pcard .amt{margin-top:auto;display:flex;align-items:center;gap:9px;font-size:11.5px;color:var(--muted);padding-top:4px;white-space:nowrap;overflow:hidden}
+  .abm{background:none;border:0;color:var(--muted);cursor:pointer;padding:2px;margin-left:auto;flex:none}
+  .abm.on{color:var(--gold)}
+  .pin{display:inline-flex;align-items:center;background:var(--gold-soft);color:#8A6A10;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:var(--r-pill);white-space:nowrap}
+  .prow{display:flex;gap:14px;align-items:center;background:var(--white);border:1px solid var(--line-2);border-radius:var(--r-md);padding:13px 14px;margin-bottom:9px;text-decoration:none;color:inherit}
+  .prow:hover{border-color:var(--gold)}
+  .prow .acv{width:124px;aspect-ratio:16/10;border-radius:var(--r-sm);background:var(--ivory-2);flex:none;overflow:hidden}
+  .prow .acv img{width:100%;height:100%;object-fit:cover;display:block}
+  .prow .bd{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}
+  .prow h4{margin:0;font-size:15px;font-weight:650;line-height:1.4;word-break:keep-all;overflow-wrap:anywhere}
+  .prow .ex{margin:0;font-size:13px;color:var(--body);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+  .prow .amt{display:flex;gap:9px;font-size:11.5px;color:var(--muted);white-space:nowrap;flex-wrap:wrap}
+  .fbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:0 0 14px}
+  .fbar .vw{margin-left:auto;display:flex;border:1px solid var(--line);border-radius:var(--r-sm);overflow:hidden;flex:none}
+  .fbar .vw button{background:var(--white);border:0;padding:6px 11px;font-size:12.5px;color:var(--body);cursor:pointer}
+  .fbar .vw button[aria-pressed=true]{background:var(--navy);color:#fff}
+  .a-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 16px}
+  .a-chips button{background:var(--white);border:1px solid var(--line);border-radius:var(--r-pill);padding:6px 13px;font-size:12.5px;color:var(--body);cursor:pointer;white-space:nowrap}
+  .a-chips button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff;font-weight:600}
+  .pager{display:flex;justify-content:center;gap:6px;margin-top:20px;flex-wrap:wrap}
+  /* 상세 */
+  .art{max-width:720px;margin:0 auto}
+  .art-h{border-bottom:1px solid var(--line);padding-bottom:18px;margin-bottom:22px}
+  .art-h .cat{font-size:11.5px;font-weight:700;color:var(--gold);letter-spacing:.08em}
+  .art-h h1{margin:9px 0 12px;font-size:29px;line-height:1.3;font-weight:700;letter-spacing:-.02em;word-break:keep-all;overflow-wrap:anywhere}
+  .art-h .by{display:flex;align-items:center;gap:9px;font-size:12.5px;color:var(--muted);flex-wrap:wrap}
+  .art-h .by b{color:var(--ink);font-weight:600}
+  .art-cover{border-radius:var(--r-lg);overflow:hidden;margin:0 0 24px;background:var(--ivory-2)}
+  .art-cover img{width:100%;display:block}
+  .toc{background:var(--white);border:1px solid var(--line-2);border-left:3px solid var(--gold);border-radius:var(--r-sm);padding:14px 16px;margin:0 0 26px}
+  .toc b{font-size:12px;color:var(--muted);letter-spacing:.06em;display:block;margin-bottom:7px}
+  .toc a{display:block;font-size:13.5px;color:var(--body);text-decoration:none;padding:3px 0}
+  .toc a.d2{padding-left:14px;font-size:13px;color:var(--muted)}
+  .abody{font-size:16.5px;line-height:1.85;color:#28303D;overflow-wrap:anywhere}
+  .abody h2{font-size:20px;margin:36px 0 12px;font-weight:700;letter-spacing:-.01em;line-height:1.4;scroll-margin-top:70px}
+  .abody h3{font-size:17px;margin:28px 0 9px;font-weight:650;scroll-margin-top:70px}
+  .abody p{margin:0 0 18px}
+  .abody ul,.abody ol{margin:0 0 18px;padding-left:22px}
+  .abody li{margin-bottom:6px}
+  .abody blockquote{margin:22px 0;padding:14px 18px;background:var(--white);border-left:3px solid var(--navy);border-radius:0 var(--r-sm) var(--r-sm) 0;color:var(--body);font-size:15.5px}
+  .abody .boxed{margin:22px 0;padding:16px 18px;background:var(--gold-soft);border-radius:var(--r-md);color:#5E4A0E;font-size:15.5px}
+  .abody hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+  .abody .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 20px}
+  .abody table{width:100%;border-collapse:collapse;font-size:14px;min-width:420px}
+  .abody th,.abody td{border:1px solid var(--line);padding:8px 11px;text-align:left}
+  .abody th{background:var(--ivory-2);font-weight:650;font-size:13px}
+  .abody figure{margin:24px 0}
+  .abody figure img{width:100%;border-radius:var(--r-md);display:block;cursor:zoom-in}
+  .abody figcaption{margin-top:7px;font-size:12.5px;color:var(--muted);text-align:center}
+  .abody img{max-width:100%;height:auto}
+  .abody mark{background:var(--gold-soft);padding:1px 3px;border-radius:3px}
+  .abody .al-c{text-align:center}.abody .al-r{text-align:right}
+  .abody .w-50{width:50%}.abody .w-75{width:75%}
+  .files{margin:26px 0;border:1px solid var(--line-2);border-radius:var(--r-md);background:var(--white);overflow:hidden}
+  .files .afh{padding:11px 15px;border-bottom:1px solid var(--line-2);font-size:12px;color:var(--muted);letter-spacing:.05em}
+  .files .fi{display:flex;align-items:center;gap:11px;padding:12px 15px;text-decoration:none;color:inherit;border-bottom:1px solid var(--line-2);cursor:pointer;background:none;border-left:0;border-right:0;border-top:0;width:100%;text-align:left;font:inherit}
+  .files .fi:last-child{border-bottom:0}
+  .files .fi:hover{background:var(--ivory)}
+  .files .ic{width:34px;height:34px;border-radius:8px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:700;flex:none}
+  .files .nm{font-size:14px;font-weight:550;word-break:break-all}
+  .files .sz{font-size:12px;color:var(--muted)}
+  .art-act{display:flex;gap:9px;align-items:center;margin:30px 0;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .abtn{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1px solid var(--line);border-radius:var(--r-pill);padding:9px 17px;font-size:13.5px;color:var(--body);cursor:pointer}
+  .abtn.on{background:var(--gold-soft);border-color:var(--gold);color:#8A6A10;font-weight:600}
+  .pn{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:24px 0}
+  .pn a{background:var(--white);border:1px solid var(--line-2);border-radius:var(--r-md);padding:13px 15px;text-decoration:none;color:inherit;min-width:0}
+  .pn a:hover{border-color:var(--gold)}
+  .pn .d{font-size:11.5px;color:var(--muted)}
+  .pn .t{font-size:14px;font-weight:600;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+  .pn a.nx{text-align:right}
+  .lightbox{position:fixed;inset:0;background:rgba(10,14,22,.92);z-index:300;display:none;place-items:center;padding:20px}
+  .lightbox.on{display:grid}
+  .lightbox img{max-width:100%;max-height:92vh;border-radius:var(--r-sm)}
+  .lightbox .x{position:absolute;top:14px;right:16px;background:rgba(255,255,255,.14);border:0;color:#fff;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+  /* 편집기 */
+  .ed{display:grid;grid-template-columns:1fr 268px;gap:18px;align-items:start}
+  .ed-main{min-width:0;display:flex;flex-direction:column}
+  .ed-tt{width:100%;border:0;border-bottom:2px solid var(--line);background:none;font-size:25px;font-weight:700;padding:10px 2px;outline:none;letter-spacing:-.02em;resize:none;overflow:hidden;line-height:1.3;font-family:inherit;color:var(--ink)}
+  .ed-tt:focus{border-color:var(--gold)}
+  .tbx{position:sticky;top:0;z-index:5;background:var(--white);border:1px solid var(--line-2);border-radius:var(--r-md);padding:7px;display:flex;gap:3px;flex-wrap:wrap;margin:14px 0 0}
+  .tbx button,.tbx select{background:none;border:0;border-radius:var(--r-sm);padding:7px 9px;font-size:13px;color:var(--body);cursor:pointer;min-width:32px}
+  .tbx button:hover{background:var(--ivory-2);color:var(--ink)}
+  .tbx button.on{background:var(--navy);color:#fff}
+  .tbx select{border:1px solid var(--line);font-size:12.5px;padding:6px 7px}
+  .tbx .asp{width:1px;background:var(--line);margin:4px 3px}
+  .tbx .sw{width:22px;height:22px;border-radius:5px;border:1px solid rgba(0,0,0,.14);cursor:pointer;padding:0;min-width:0}
+  .canvas{background:var(--white);border:1px solid var(--line-2);border-top:0;border-radius:0 0 var(--r-md) var(--r-md);min-height:380px;padding:24px 26px;font-size:16px;line-height:1.8;outline:none;overflow-wrap:anywhere}
+  .canvas:empty:before{content:"본문을 입력하세요. 사진은 끌어다 놓거나 Ctrl+V 로 붙여넣을 수 있습니다.";color:var(--muted)}
+  .canvas h2{font-size:20px;margin:30px 0 11px;font-weight:700;line-height:1.4}
+  .canvas h3{font-size:17px;margin:24px 0 8px;font-weight:650}
+  .canvas p{margin:0 0 16px}
+  .canvas blockquote{margin:18px 0;padding:12px 16px;background:var(--ivory);border-left:3px solid var(--navy);color:var(--body)}
+  .canvas .boxed{margin:18px 0;padding:14px 16px;background:var(--gold-soft);border-radius:var(--r-md);color:#5E4A0E}
+  .canvas figure{margin:18px 0}
+  .canvas figure img{width:100%;border-radius:var(--r-md);display:block}
+  .canvas figure.w-50{width:50%}.canvas figure.w-75{width:75%}
+  .canvas figure.al-c{margin-left:auto;margin-right:auto}
+  .canvas figure.al-r{margin-left:auto}
+  .canvas figcaption{margin-top:6px;font-size:12.5px;color:var(--muted);text-align:center;outline:none}
+  .canvas table{width:100%;border-collapse:collapse;margin:0 0 16px;font-size:14px}
+  .canvas th,.canvas td{border:1px solid var(--line);padding:7px 10px;min-width:48px}
+  .canvas th{background:var(--ivory-2);font-weight:650}
+  .canvas hr{border:0;border-top:1px solid var(--line);margin:22px 0}
+  .canvas img{max-width:100%}
+  .canvas figure.sel{outline:2px solid var(--gold);outline-offset:3px}
+  .ed-card{background:var(--white);border:1px solid var(--line-2);border-radius:var(--r-md);padding:15px;margin-bottom:12px}
+  .ed-card h5{margin:0 0 10px;font-size:12px;color:var(--muted);letter-spacing:.07em;font-weight:700}
+  .ed-card .fld{margin-bottom:11px}
+  .ed-card label.fl{display:block;font-size:12.5px;color:var(--body);margin-bottom:5px}
+  .cover{aspect-ratio:16/9;border:1.5px dashed var(--line);border-radius:var(--r-sm);display:grid;place-items:center;color:var(--muted);font-size:12.5px;cursor:pointer;background:var(--ivory);overflow:hidden;text-align:center;padding:6px}
+  .cover img{width:100%;height:100%;object-fit:cover}
+  .save-st{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;margin-top:9px;flex-wrap:wrap}
+  .save-st .dot{width:6px;height:6px;border-radius:50%;background:var(--up);flex:none}
+  .atq{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid var(--line-2);font-size:13px}
+  .atq:last-child{border-bottom:0}
+  .atq .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}
+  .atq .bar{width:56px;height:4px;border-radius:2px;background:var(--line-2);overflow:hidden;flex:none}
+  .atq .bar i{display:block;height:100%;background:var(--gold)}
+  /* 관리 센터 */
+  .kpis{display:grid;gap:11px;grid-template-columns:repeat(6,1fr);margin-bottom:20px}
+  .kpi{background:var(--white);border:1px solid var(--line-2);border-radius:var(--r-md);padding:14px 15px}
+  .kpi .an{font-size:24px;font-weight:700;font-family:var(--mono);letter-spacing:-.02em}
+  .kpi .l{font-size:12px;color:var(--muted);margin-top:2px}
+  .kpi.gold .an{color:var(--gold)}
+  .tbl{width:100%;border-collapse:collapse;background:var(--white);border:1px solid var(--line-2);border-radius:var(--r-md);overflow:hidden;font-size:13.5px}
+  .tbl th{background:var(--ivory-2);text-align:left;padding:9px;font-size:12px;color:var(--body);font-weight:650;white-space:nowrap}
+  .tbl td{padding:10px 9px;border-top:1px solid var(--line-2);vertical-align:middle;white-space:nowrap}
+  .tbl .ti{font-weight:600;display:block;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tbl .num{font-family:var(--mono);font-size:12.5px;color:var(--body);text-align:right}
+  .st-tag{font-size:11px;font-weight:650;padding:3px 9px;border-radius:var(--r-pill);white-space:nowrap}
+  .st-pub{background:#E6F2EC;color:var(--up)} .st-draft{background:var(--ivory-2);color:var(--body)}
+  .st-sched{background:#EAF0FA;color:#2F5596} .st-hide{background:#F7E9E9;color:var(--down)}
+  .mcards{display:none}
+  .mcard{background:var(--white);border:1px solid var(--line-2);border-radius:var(--r-md);padding:13px 14px;margin-bottom:9px}
+  .mcard .t{font-weight:650;font-size:14.5px;line-height:1.4;word-break:keep-all;margin-bottom:6px}
+  .mcard .r1{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-bottom:9px}
+  .mcard .r2{display:flex;gap:6px;flex-wrap:wrap}
+  .tools{display:grid;gap:9px;grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+  .tool{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--line-2);border-radius:var(--r-md);padding:12px 14px;text-decoration:none;color:inherit}
+  .tool:hover{border-color:var(--gold)}
+  .tool .tn{font-weight:600;font-size:14px}
+  .tool .tu{font-size:11.5px;color:var(--muted);word-break:break-all}
+  @media(max-width:860px){
+    .ed{grid-template-columns:1fr}
+    /* 모바일 작성 순서 : 제목 → 도구 → 본문 → 대표 이미지 → 첨부 → 발행 설정 */
+    .ed-main{order:1}
+    .ed-side{order:2;display:flex;flex-direction:column}
+    .ed-card[data-o="cover"]{order:1}
+    .ed-card[data-o="files"]{order:2}
+    .ed-card[data-o="pub"]{order:3}
+    .ed-card[data-o="etc"]{order:4}
+    .art-h h1{font-size:23px}
+    .abody{font-size:17px}
+    .cgrid{grid-template-columns:1fr}
+    .pn{grid-template-columns:1fr}
+    .ar-hero{padding:20px}
+    .ar-hero h2{font-size:19px}
+    .kpis{grid-template-columns:repeat(3,1fr)}
+    .tbl-wrap{display:none}
+    .mcards{display:block}
+    .canvas{padding:16px 14px}
+    /* 하단 고정 메뉴에 가리지 않도록 */
+    .page{padding-bottom:84px}
+    /* 공지 줄은 썸네일 없이 글 중심으로 */
+    .prow.lite .acv{display:none}
+    .prow{padding:12px 13px;gap:10px}
+    .prow .acv{width:84px}
+    .a-sech h3{white-space:normal}
+  }
+  @media(max-width:420px){
+    .kpis{grid-template-columns:repeat(2,1fr)}
+    .art-h h1{font-size:21px}
+    .ed-tt{font-size:21px}
+    .abody h2{font-size:18.5px}
+  }
+
+  .sb nav{overflow-y:auto;overflow-x:hidden;flex:1;min-height:0;scrollbar-width:thin}
+  .sb nav::-webkit-scrollbar{width:5px}
+  .sb nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,.14);border-radius:3px}
+  .sb .b2{white-space:nowrap}
+  /* ── V3.4.0 안정화 : 편집기 서식용 허용 클래스 ── */
+  .abody .fs-sm,.canvas .fs-sm{font-size:.86em}
+  .abody .fs-lg,.canvas .fs-lg{font-size:1.2em}
+  .abody .fs-xl,.canvas .fs-xl{font-size:1.45em;font-weight:600}
+  .abody .c-navy,.canvas .c-navy{color:#151D2B}
+  .abody .c-red,.canvas .c-red{color:#B23B3B}
+  .abody .c-green,.canvas .c-green{color:#1C7C54}
+  .abody .c-gold,.canvas .c-gold{color:#9A7714}
+  .abody .c-muted,.canvas .c-muted{color:#6B7486}
+  .abody .hl,.canvas .hl{background:#F3E9CC;padding:1px 3px;border-radius:3px}
+  .abody .al-l,.canvas .al-l{text-align:left}
+  .abody .al-c,.canvas .al-c{text-align:center}
+  .abody .al-r,.canvas .al-r{text-align:right}
+  .abody .w-100,.canvas figure.w-100{width:100%}
+  .abody s,.canvas s{text-decoration:line-through}
+  /* 긴 글에서도 저장·발행에 닿도록 */
+  .ed-bar{position:sticky;bottom:0;z-index:6;background:var(--ivory);
+    border-top:1px solid var(--line);padding:10px 0;display:flex;gap:7px;
+    justify-content:flex-end;flex-wrap:wrap;margin-top:10px}
+  .figtb{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px;padding:6px;
+    background:var(--ivory-2);border-radius:var(--r-sm)}
+  .figtb button{background:var(--white);border:1px solid var(--line);border-radius:var(--r-sm);
+    padding:4px 9px;font-size:12px;color:var(--body);cursor:pointer}
+  .figtb button:hover{border-color:var(--gold)}
+  .figtb input{flex:1;min-width:110px;border:1px solid var(--line);border-radius:var(--r-sm);
+    padding:4px 8px;font-size:12px;font-family:inherit}
+  @media(max-width:860px){ .ed-bar{bottom:60px} }
+
 </style>
 </head>
 <body>
@@ -542,7 +775,7 @@ const CONFIG = {
 const live = !!(CONFIG.SUPABASE_URL && CONFIG.SUPABASE_KEY);
 
 /* =============== 1-2. 인증 =============== */
-const SB = (window.supabase && CONFIG.SUPABASE_URL && CONFIG.SUPABASE_KEY)
+let SB = (window.supabase && CONFIG.SUPABASE_URL && CONFIG.SUPABASE_KEY)
   ? window.supabase.createClient(CONFIG.SUPABASE_URL, CONFIG.SUPABASE_KEY, {
       auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:false }})
   : null;
@@ -597,8 +830,49 @@ const AUTH = {
     const { data } = await SB.auth.getSession(); this.session = data.session;
     return null;
   },
-  async signOut(){ if(SB) await SB.auth.signOut(); location.reload(); }
+  async signOut(){ if(SB) await SB.auth.signOut(); location.reload(); },
+
+  /* 접속 토큰은 한 시간이면 만료됩니다.
+     화면을 띄워 둔 채 자리를 비우거나 PC 가 잠들면 갱신 시점을 놓쳐
+     다음 요청이 401 로 떨어집니다. 요청 직전에 남은 시간을 보고
+     얼마 안 남았으면 먼저 새로 받아 둡니다. */
+  _refreshing:null,
+  expiresIn(){
+    const e = this.session && this.session.expires_at;
+    return e ? (e*1000 - Date.now()) : Infinity;
+  },
+  async fresh(force){
+    if(!SB || !this.session) return;
+    if(!force && this.expiresIn() > 90000) return;     // 90초 넘게 남았으면 그대로
+    if(this._refreshing) return this._refreshing;      // 동시에 여러 번 부르지 않게
+    this._refreshing = (async()=>{
+      try{
+        const { data, error } = await SB.auth.refreshSession();
+        if(!error && data && data.session){ this.session = data.session; return true; }
+        const { data:d2 } = await SB.auth.getSession();   // 다른 탭이 이미 갱신했을 수 있습니다
+        if(d2 && d2.session){ this.session = d2.session; return true; }
+        return false;
+      }catch(e){ return false; }
+      finally{ this._refreshing = null; }
+    })();
+    return this._refreshing;
+  }
 };
+/* 요청을 보내기 전에 토큰을 손봐 주고, 그래도 401 이면 한 번 다시 받아 재시도합니다. */
+async function sbFetch(url, opts){
+  opts = opts || {};
+  const stamp = o => {
+    if(!o.headers || !o.headers["Authorization"]) return o;
+    return { ...o, headers:{ ...o.headers, "Authorization":"Bearer "+AUTH.token() } };
+  };
+  if(typeof live!=="undefined" && live) await AUTH.fresh();
+  let r = await fetch(url, stamp(opts));
+  if(r.status===401 && typeof live!=="undefined" && live){
+    const ok = await AUTH.fresh(true);
+    if(ok !== false) r = await fetch(url, stamp(opts));
+  }
+  return r;
+}
 
 /* =============== 2. 로컬 저장 =============== */
 const LS = {
@@ -734,9 +1008,11 @@ function T(table){
       const SIZE=1000, out=[];
       for(let off=0; off<50000; off+=SIZE){
         /* 같은 시각 행이 페이지 경계에서 중복·누락되지 않도록 id 를 보조 정렬로 둡니다 */
-        const r = await fetch(BASE()+"/rest/v1/"+table+"?select=*&order="+(order||"created_at.desc")+
+        const r = await sbFetch(BASE()+"/rest/v1/"+table+"?select=*&order="+(order||"created_at.desc")+
           ",id.desc&limit="+SIZE+"&offset="+off,{headers:H()});
-        if(!r.ok) throw new Error(table+" 불러오기 실패 ("+r.status+")");
+        if(!r.ok) throw new Error(r.status===401
+          ? "접속이 만료되었습니다. 새로고침해 주세요."
+          : table+" 불러오기 실패 ("+r.status+")");
         const j = await r.json();
         out.push(...j);
         if(j.length<SIZE) break;
@@ -745,7 +1021,7 @@ function T(table){
     },
     async add(row){
       if(!live){ const x={id:table[0]+Date.now(),votes:0,likes:0,status:"new",answer:null,approved:true,featured:false,created_at:nowISO(),...row}; demo[table].unshift(x); return x; }
-      const r = await fetch(BASE()+"/rest/v1/"+table,{method:"POST",headers:H(),body:JSON.stringify(row)});
+      const r = await sbFetch(BASE()+"/rest/v1/"+table,{method:"POST",headers:H(),body:JSON.stringify(row)});
       if(!r.ok){ const e=new Error("등록 실패 ("+r.status+")"); e.definite=true; throw e; }
       const out = await r.json();
       if(!out.length) throw PERM(table,"insert");
@@ -760,13 +1036,13 @@ function T(table){
             else { fields.answered_at=null; fields.answer_updated_at=null; } }
           demo[table][i]={...cur,...fields}; }
         return; }
-      const r = await fetch(BASE()+"/rest/v1/"+table+"?id=eq."+id,{method:"PATCH",headers:H(),body:JSON.stringify(fields)});
+      const r = await sbFetch(BASE()+"/rest/v1/"+table+"?id=eq."+id,{method:"PATCH",headers:H(),body:JSON.stringify(fields)});
       if(!r.ok) throw new Error("수정 실패 ("+r.status+")");
       if(!(await r.json()).length) throw PERM(table,"update");
     },
     async remove(id){
       if(!live){ demo[table]=demo[table].filter(d=>d.id!==id); return; }
-      const r = await fetch(BASE()+"/rest/v1/"+table+"?id=eq."+id,{method:"DELETE",headers:H()});
+      const r = await sbFetch(BASE()+"/rest/v1/"+table+"?id=eq."+id,{method:"DELETE",headers:H()});
       if(!r.ok) throw new Error("삭제 실패 ("+r.status+")");
       if(!(await r.json()).length) throw PERM(table,"delete");
     }
@@ -776,12 +1052,16 @@ const Q=T("questions"), R=T("replies"), V=T("reviews"), N=T("notices"),
       ST=T("stories"), SC=T("story_comments");
 
 /* 서버에서 필요한 만큼만 끊어 받습니다. 전체 테이블을 내려받지 않습니다. */
-async function page(view, {q="", order="created_at.desc,id.desc", offset=0, limit=CONFIG.PAGE}={}){
+async function page(view, {q="", order="created_at.desc,id.desc", offset=0, limit=CONFIG.PAGE,
+                            select="*"}={}){
   if(!live) return demoPage(view,{q,order,offset,limit});
-  const url = BASE()+"/rest/v1/"+view+"?select=*"+(q?("&"+q):"")+"&order="+order;
-  const r = await fetch(url,{headers:{...H(),"Range-Unit":"items",
+  const url = BASE()+"/rest/v1/"+view+"?select="+encodeURIComponent(select)+
+              (q?("&"+q):"")+"&order="+order;
+  const r = await sbFetch(url,{headers:{...H(),"Range-Unit":"items",
     "Range":offset+"-"+(offset+limit-1),"Prefer":"count=exact"}});
-  if(!r.ok && r.status!==206) throw new Error(view+" 불러오기 실패 ("+r.status+")");
+  if(!r.ok && r.status!==206) throw new Error(r.status===401
+    ? "접속이 만료되었습니다. 새로고침해 주세요."
+    : view+" 불러오기 실패 ("+r.status+")");
   const cr = r.headers.get("content-range")||"";
   const total = Number((cr.split("/")[1]||"0")) || 0;
   return { rows: await r.json(), total };
@@ -789,7 +1069,7 @@ async function page(view, {q="", order="created_at.desc,id.desc", offset=0, limi
 /* 숫자 하나만 필요할 때는 본문을 받지 않습니다 */
 async function countOf(view, q=""){
   if(!live) return demoCount(view,q);
-  const r = await fetch(BASE()+"/rest/v1/"+view+"?select=id"+(q?("&"+q):"")+"&limit=1",
+  const r = await sbFetch(BASE()+"/rest/v1/"+view+"?select=id"+(q?("&"+q):"")+"&limit=1",
     {headers:{...H(),"Prefer":"count=exact","Range":"0-0"}});
   if(!r.ok && r.status!==206) return 0;
   const cr = r.headers.get("content-range")||"";
@@ -808,11 +1088,11 @@ async function bump(kind,id){
   const vote = kind==="bump_votes";
   const table = vote ? "question_votes" : "review_likes";
   const body  = vote ? {question_id:id, user_id:AUTH.uid()} : {review_id:id, user_id:AUTH.uid()};
-  const r = await fetch(BASE()+"/rest/v1/"+table,{method:"POST",headers:H(),body:JSON.stringify(body)});
+  const r = await sbFetch(BASE()+"/rest/v1/"+table,{method:"POST",headers:H(),body:JSON.stringify(body)});
   if(r.status===409) throw new Error("이미 누르셨습니다");
   if(!r.ok) throw new Error("반영 실패 ("+r.status+")");
   const src = vote ? "questions" : "reviews";
-  const q = await fetch(BASE()+"/rest/v1/"+src+"?select="+(vote?"votes":"likes")+"&id=eq."+id,{headers:H()});
+  const q = await sbFetch(BASE()+"/rest/v1/"+src+"?select="+(vote?"votes":"likes")+"&id=eq."+id,{headers:H()});
   const j = await q.json();
   return j[0] ? (vote ? j[0].votes : j[0].likes) : null;
 }
@@ -821,7 +1101,7 @@ async function queueCleanup(paths, reason){
   if(!live) return;
   const rows = arr(paths).filter(Boolean).map(x=>({path:x, reason:reason}));
   if(!rows.length) return;
-  try{ const r=await fetch(BASE()+"/rest/v1/cleanup_queue",{method:"POST",headers:{...H(),Prefer:"return=minimal"},body:JSON.stringify(rows)}); if(!r.ok) throw new Error("정리 큐 기록 실패 ("+r.status+")"); }
+  try{ const r=await sbFetch(BASE()+"/rest/v1/cleanup_queue",{method:"POST",headers:{...H(),Prefer:"return=minimal"},body:JSON.stringify(rows)}); if(!r.ok) throw new Error("정리 큐 기록 실패 ("+r.status+")"); }
   catch(e){ console.warn("정리 큐 기록 실패", e); }
 }
 /* 삭제 응답 코드를 확인하고, 실패분만 큐에 남깁니다 */
@@ -830,7 +1110,7 @@ async function removeImages(paths, reason){
   if(!live || !names.length) return { ok:true, failed:[] };
   let failed = names;
   try{
-    const r = await fetch(BASE()+"/storage/v1/object/"+CONFIG.BUCKET,{method:"DELETE",
+    const r = await sbFetch(BASE()+"/storage/v1/object/"+CONFIG.BUCKET,{method:"DELETE",
       headers:{"apikey":CONFIG.SUPABASE_KEY,"Authorization":"Bearer "+AUTH.token(),"Content-Type":"application/json"},
       body:JSON.stringify({prefixes:names})});
     if(r.ok){ const j=await r.json().catch(()=>[]);
@@ -845,6 +1125,26 @@ async function removeImages(paths, reason){
 /* canvas 재인코딩이므로 EXIF 등 메타데이터는 결과물에 남지 않습니다. */
 function loadImg(src){
   return new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=()=>rej(new Error("이미지를 읽을 수 없습니다")); i.src=src; });
+}
+/* 서명 URL 처럼 다른 주소의 사진을 <img src> 로 바로 읽으면 캔버스가 오염되어
+   PNG 저장이 막힙니다. 내려받아 blob 으로 바꿔 읽으면 오염되지 않습니다. */
+const imgCache = new Map();
+async function loadImgSafe(src){
+  if(!src) throw new Error("사진 주소가 없습니다");
+  if(!/^https?:/i.test(src)) return loadImg(src);
+  const hit = imgCache.get(src); if(hit) return hit;
+  let blob;
+  try{
+    const r = await fetch(src,{mode:"cors",credentials:"omit"});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    blob = await r.blob();
+  }catch(e){ throw new Error("사진을 내려받지 못했습니다 ("+e.message+")"); }
+  const u = URL.createObjectURL(blob);
+  let img;
+  try{ img = await loadImg(u); } finally { setTimeout(()=>URL.revokeObjectURL(u), 120000); }
+  if(imgCache.size > 40) imgCache.clear();
+  imgCache.set(src, img);
+  return img;
 }
 async function compress(file){
   if(!/^image\//.test(file.type)) throw new Error("이미지 파일만 올릴 수 있습니다");
@@ -869,6 +1169,7 @@ async function blobHash(blob){
 async function uploadBlob(blob,onProg,fixedPath){
   if(!live) return fixedPath || URL.createObjectURL(blob);
   const path = fixedPath || ("u/" + AUTH.uid() + "/" + (await blobHash(blob)) + ".jpg");
+  await AUTH.fresh();                      /* 해시 계산에 시간이 걸리므로 보내기 직전에 받아 둡니다 */
   return await new Promise((res,rej)=>{
     const x=new XMLHttpRequest();
     x.open("POST", BASE()+"/storage/v1/object/"+CONFIG.BUCKET+"/"+path);
@@ -877,8 +1178,17 @@ async function uploadBlob(blob,onProg,fixedPath){
     x.setRequestHeader("Content-Type","image/jpeg");
     x.setRequestHeader("x-upsert","true");          // 같은 해시면 덮어씀 = 중복 생성 없음
     x.upload.onprogress = e => { if(e.lengthComputable && onProg) onProg(e.loaded/e.total); };
-    x.onload = () => (x.status>=200&&x.status<300) ? res(path)
-      : rej(new Error("사진 업로드 실패 ("+x.status+"). 버킷 이름과 권한을 확인하세요."));
+    x.onload = () => {
+      if(x.status>=200 && x.status<300) return res(path);
+      /* 서버가 보낸 이유를 그대로 보여 줍니다. 이유 없이 숫자만 보면 고칠 수가 없습니다. */
+      let why = "";
+      try{ const j = JSON.parse(x.responseText||"{}");
+           why = j.message || j.error || j.msg || ""; }catch(e){ why = (x.responseText||"").slice(0,200); }
+      if(x.status===401) return rej(new Error(
+        "접속이 만료되었습니다. 새로고침한 뒤 다시 올려 주세요."));
+      rej(new Error("사진 업로드 실패 ("+x.status+")" + (why ? " — "+why : "") +
+        ". 버킷 이름과 권한을 확인하세요."));
+    };
     x.onerror = () => rej(new Error("네트워크 오류로 사진을 올리지 못했습니다"));
     x.send(blob);
   });
@@ -889,7 +1199,7 @@ async function signedUrl(path){
   if(!live) return path;                       // 데모는 blob: URL 그대로
   const hit = signCache.get(path);
   if(hit && hit.exp > Date.now()+30000) return hit.url;
-  const r = await fetch(BASE()+"/storage/v1/object/sign/"+CONFIG.BUCKET+"/"+path,
+  const r = await sbFetch(BASE()+"/storage/v1/object/sign/"+CONFIG.BUCKET+"/"+path,
     {method:"POST",headers:H(),body:JSON.stringify({expiresIn:CONFIG.SIGNED_TTL})});
   if(!r.ok) return null;                       // 권한 없음 → 표시하지 않음
   const j = await r.json();
@@ -996,6 +1306,7 @@ const svg = (k,s)=>'<svg width="'+(s||18)+'" height="'+(s||18)+'" viewBox="0 0 2
 
 /* =============== 6. 상태 =============== */
 let notices=[], myNick=LS.get("nick","");
+let openP=null, openW=null;
 const L = {                       // 화면별로 받아 둔 목록 (서버에서 끊어 받습니다)
   q:  {rows:[], total:0},         // 모두의 질문
   st: {rows:[], total:0},         // 회원 이야기
@@ -1020,7 +1331,8 @@ const loadErr = {questions:null, replies:null, reviews:null, notices:null, stori
 const hasErr = () => Object.values(loadErr).some(Boolean);
 function blank(kind,msg,btn){
   if(loadErr[kind]) return '<div class="empty err">불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침해 주세요.'+
-    '<br><span style="font-size:12.5px">'+esc(loadErr[kind])+'</span></div>';
+    '<br><span style="font-size:12.5px">'+esc(loadErr[kind])+'</span>'+
+    '<br><button class="btn sm ghost" style="margin-top:10px" data-act="reload">새로고침</button></div>';
   return '<div class="empty slim">'+esc(msg)+(btn?' <a class="elink" href="#'+btn[0]+'">'+esc(btn[1])+'</a>':'')+'</div>';
 }
 let isAdmin=false, route="home", loaded=false;
@@ -1046,7 +1358,1583 @@ const STORY_KINDS = [["question","회원에게 질문"],["debate","투자 토론
                      ["trade","매매 복기"],["portfolio","포트폴리오"],["free","자유 이야기"]];
 const kindName = k => (STORY_KINDS.find(x=>x[0]===k)||["","기타"])[1];
 
+
+/* ═══════════════════════════════════════════════════════════════
+   V3.4.0 — 겨울잠 투자 아카이브
+   기존 V3.3.2 코드는 건드리지 않고 여기에만 더합니다.
+   ═══════════════════════════════════════════════════════════════ */
+const ARC_BUCKET = "archive";          /* 후기 사진(community)과 분리합니다 */
+const CATS = [["notice","공지사항","flag"],["principle","투자 원칙과 철학","book"],
+              ["strategy","투자 전략","chart"],["recipe","포트폴리오 레시피","pie"],
+              ["pension","ISA·IRP·연금 관리","bank"],["library","투자 자료실","folder"]];
+const CATN = Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
+const ST_LABEL = {draft:["임시저장","st-draft"],scheduled:["예약","st-sched"],
+                  published:["공개","st-pub"],hidden:["숨김","st-hide"]};
+Object.assign(ICON,{
+  book:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v3H6.5A2.5 2.5 0 0 1 4 20.5z"/>',
+  flag:'<path d="M5 21V4m0 0h11l-2 4 2 4H5"/>',
+  chart:'<path d="M4 20V9M10 20V4M16 20v-7M22 20H2"/>',
+  pie:'<path d="M12 3v9h9a9 9 0 1 1-9-9z"/>',
+  bank:'<path d="M3 10h18M5 10v8M12 10v8M19 10v8M3 21h18M12 3 3 8h18z"/>',
+  folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  bmk:'<path d="M6 3h12v18l-6-4.5L6 21z"/>',
+  grid:'<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/>',
+  gear:'<circle cx="12" cy="12" r="3.2"/><path d="M19.4 14.5a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-2.7 1.1V21a2 2 0 1 1-4 0v-.1A1.6 1.6 0 0 0 7.5 19l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0-1.1-2.7H3a2 2 0 1 1 0-4h.1A1.6 1.6 0 0 0 4.9 7.5l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 2.7-1.1V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 2.7 1.1l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0 1.1 2.7H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/>'
+});
+
+/* ── 상태 ── */
+const A = {
+  home:{notice:[],feature:null,latest:[],must:[],recipe:[],pension:[],library:[]},
+  list:{rows:[],total:0,page:0},
+  post:null, images:[], files:[], comments:[],
+  liked:new Set(), marked:new Set(),
+  mine:{rows:[],total:0,page:0},
+  manage:{rows:[],total:0,page:0,stats:null,recent:[]},
+  tools:[], homeLoaded:false, markLoaded:false
+};
+let aCat="all", aView=LS.get("a_view","card"), aSort="new", aSearch="", aBmOnly=false;
+let mQ="", mCat="", mStatus="";
+const A_PAGE = 12, M_PAGE = 20;
+
+/* ── 서버 ── */
+/* 목록에서 받을 칸. search_text 와 본문은 빼서 가볍게 유지합니다. */
+const LIST_COLS="id,category,title,excerpt,cover_path,status,publish_at,published_at,"+
+  "pinned,must_read,tags,views,likes,comment_n,bookmark_n,created_at,updated_at,has_cover,has_file";
+const SORTS = {new:"publish_at.desc,created_at.desc,id.desc",
+               old:"publish_at.asc,created_at.asc,id.asc",
+               view:"views.desc,id.desc", like:"likes.desc,id.desc"};
+function catOf(k){ return CATN[k]||k; }
+function fmtN(n){ n=Number(n)||0; return n>=10000?(n/10000).toFixed(1)+"만":n>=1000?(n/1000).toFixed(1)+"천":String(n); }
+function dOnly(s){ return s?String(s).slice(0,10).replace(/-/g,"."):""; }
+
+async function arcList({cat="all",sort="new",q="",offset=0,limit=A_PAGE,ids=null}={}){
+  if(!live) return demoArcList({cat,sort,q,offset,limit,ids});
+  const f=[];
+  if(cat && cat!=="all") f.push("category=eq."+cat);
+  /* 제목·본문·태그를 한데 모아 둔 search_text 로 찾습니다.
+     본문 맨 끝에만 있는 낱말도 걸립니다. */
+  if(q) f.push("search_text=ilike."+encodeURIComponent("*"+q.toLowerCase()+"*"));
+  if(ids){ if(!ids.length) return {rows:[],total:0};
+           f.push("id=in.("+ids.join(",")+")"); }
+  return await page("v_post_list",{q:f.join("&"),order:"pinned.desc,"+SORTS[sort],offset,limit,
+    select:LIST_COLS});
+}
+async function arcOne(id){
+  if(!live) return demo.posts.find(p=>p.id===id)||null;
+  const r = await sbFetch(BASE()+"/rest/v1/posts?select=*&id=eq."+id,{headers:H()});
+  if(!r.ok) throw new Error("글을 불러오지 못했습니다 ("+r.status+")");
+  const j = await r.json(); return j[0]||null;
+}
+async function arcChildren(id){
+  if(!live){ return {images:demo.post_images.filter(x=>x.post_id===id),
+                     files:demo.post_files.filter(x=>x.post_id===id),
+                     comments:demo.post_comments.filter(x=>x.post_id===id)}; }
+  const g = async (t,ord)=>{
+    const r = await sbFetch(BASE()+"/rest/v1/"+t+"?select=*&post_id=eq."+id+"&order="+ord,{headers:H()});
+    return r.ok ? await r.json() : [];
+  };
+  const [images,files,comments] = await Promise.all([
+    g("post_images","ord.asc"), g("post_files","ord.asc"), g("post_comments","created_at.asc")]);
+  return {images,files,comments};
+}
+async function loadMarks(){
+  if(A.markLoaded) return;
+  A.markLoaded = true;
+  if(!live || !AUTH.uid()) return;
+  try{
+    const [a,b] = await Promise.all([
+      sbFetch(BASE()+"/rest/v1/post_bookmarks?select=post_id",{headers:H()}),
+      sbFetch(BASE()+"/rest/v1/post_likes?select=post_id",{headers:H()})]);
+    if(a.ok) (await a.json()).forEach(x=>A.marked.add(x.post_id));
+    if(b.ok) (await b.json()).forEach(x=>A.liked.add(x.post_id));
+  }catch(e){}
+}
+async function loadTools(){
+  if(!live){ A.tools=demo.tool_links; return; }
+  try{
+    const r = await sbFetch(BASE()+"/rest/v1/tool_links?select=*&order=ord.asc,created_at.asc",{headers:H()});
+    if(r.ok) A.tools = await r.json();
+  }catch(e){ A.tools=[]; }
+}
+
+/* 홈 : 영역마다 적은 수만 받고, 같은 글이 여러 영역에 겹치지 않게 거릅니다 */
+async function loadArcHome(){
+  const used = new Set();
+  const take = (rows,n)=>{ const out=[]; for(const r of rows){ if(used.has(r.id)) continue;
+    used.add(r.id); out.push(r); if(out.length>=n) break; } return out; };
+  const notice  = await arcList({cat:"notice",limit:3});
+  A.home.notice = notice.rows; notice.rows.forEach(r=>used.add(r.id));
+  const all = await arcList({limit:40});
+  const pinned = all.rows.filter(r=>r.pinned && r.category!=="notice");
+  A.home.feature = take(pinned.length?pinned:all.rows,1)[0]||null;
+  A.home.latest  = take(all.rows,6);
+  A.home.must    = take(all.rows.filter(r=>r.must_read),3);
+  A.home.recipe  = take(all.rows.filter(r=>r.category==="recipe"),3);
+  A.home.pension = take(all.rows.filter(r=>r.category==="pension"),3);
+  A.home.library = take(all.rows.filter(r=>r.category==="library"),3);
+  A.homeLoaded = true;
+}
+
+/* ── 아카이브 저장소 (archive 버킷) ── */
+async function arcUpload(blob, path, mime, onProg){
+  if(!live) return path || URL.createObjectURL(blob);
+  await AUTH.fresh();                      /* 큰 파일은 오래 걸리므로 먼저 받아 둡니다 */
+  return await new Promise((res,rej)=>{
+    const x=new XMLHttpRequest();
+    x.open("POST", BASE()+"/storage/v1/object/"+ARC_BUCKET+"/"+path);
+    x.setRequestHeader("apikey",CONFIG.SUPABASE_KEY);
+    x.setRequestHeader("Authorization","Bearer "+AUTH.token());
+    x.setRequestHeader("Content-Type",mime||"application/octet-stream");
+    x.setRequestHeader("x-upsert","true");
+    x.upload.onprogress = e=>{ if(e.lengthComputable && onProg) onProg(e.loaded/e.total); };
+    x.onload = ()=>{
+      if(x.status>=200 && x.status<300) return res(path);
+      let why=""; try{ const j=JSON.parse(x.responseText||"{}"); why=j.message||j.error||""; }
+      catch(e){ why=(x.responseText||"").slice(0,200); }
+      if(x.status===401) return rej(new Error(
+        "접속이 만료되었습니다. 새로고침한 뒤 다시 올려 주세요."));
+      rej(new Error("올리지 못했습니다 ("+x.status+")"+(why?" — "+why:"")+
+        ". archive 버킷이 있는지, 비공개로 만들었는지 확인하세요."));
+    };
+    x.onerror = ()=>rej(new Error("네트워크 오류로 올리지 못했습니다"));
+    x.send(blob);
+  });
+}
+const arcSign = new Map();
+async function arcSignedUrl(path){
+  if(!live) return path;
+  const hit = arcSign.get(path);
+  if(hit && hit.exp > Date.now()+30000) return hit.url;
+  const r = await sbFetch(BASE()+"/storage/v1/object/sign/"+ARC_BUCKET+"/"+path,
+    {method:"POST",headers:H(),body:JSON.stringify({expiresIn:CONFIG.SIGNED_TTL})});
+  if(!r.ok) return null;
+  const j = await r.json();
+  const url = BASE()+"/storage/v1"+j.signedURL;
+  arcSign.set(path,{url,exp:Date.now()+CONFIG.SIGNED_TTL*1000});
+  return url;
+}
+async function hydrateArc(root){
+  const els = Array.from((root||document).querySelectorAll("img[data-apath]"));
+  for(const el of els){
+    let u = await arcSignedUrl(el.dataset.apath);
+    if(!u && el.dataset.afall) u = await arcSignedUrl(el.dataset.afall);
+    if(u){ el.src=u; el.removeAttribute("data-apath"); }
+    else { const f=el.closest("figure")||el; f.style.display="none"; }
+  }
+}
+/* 차트의 작은 글씨가 뭉개지지 않도록 후기 사진보다 크고 곱게 저장합니다 */
+async function arcCompress(file){
+  if(!/^image\//.test(file.type)) throw new Error("이미지 파일만 넣을 수 있습니다");
+  if(file.size > 25*1024*1024) throw new Error("25MB 이하 사진만 넣을 수 있습니다");
+  const url=URL.createObjectURL(file);
+  try{
+    const img=await loadImg(url);
+    const MAX=1600, s=Math.min(1, MAX/Math.max(img.width,img.height));
+    const w=Math.round(img.width*s), h=Math.round(img.height*s);
+    if(!w||!h) throw new Error("손상된 이미지입니다");
+    const c=document.createElement("canvas"); c.width=w; c.height=h;
+    const g=c.getContext("2d");
+    g.imageSmoothingEnabled=true; g.imageSmoothingQuality="high";
+    g.drawImage(img,0,0,w,h);
+    return await new Promise((res,rej)=>c.toBlob(b=>b?res(b):rej(new Error("변환 실패")),"image/jpeg",0.88));
+  } finally { URL.revokeObjectURL(url); }
+}
+async function arcThumb(blob){
+  const url=URL.createObjectURL(blob);
+  try{
+    const img=await loadImg(url);
+    const M=520, sc=Math.min(1, M/Math.max(img.width,img.height));
+    const c=document.createElement("canvas");
+    c.width=Math.round(img.width*sc); c.height=Math.round(img.height*sc);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);
+    return await new Promise(r=>c.toBlob(r,"image/jpeg",0.76));
+  } finally { URL.revokeObjectURL(url); }
+}
+
+/* ── 화면에서 한 번 더 거릅니다 (저장 단계 정화를 지나온 글이라도) ── */
+const OK_TAG = new Set(["P","BR","H2","H3","UL","OL","LI","BLOCKQUOTE","HR","TABLE","THEAD",
+  "TBODY","TR","TH","TD","FIGURE","FIGCAPTION","IMG","A","STRONG","B","EM","I","U","S",
+  "STRIKE","MARK","SPAN","DIV","SUB","SUP","CODE","PRE"]);
+const OK_ATTR = new Set(["href","alt","title","colspan","rowspan","data-apath","data-afall",
+  "data-src","class"]);
+/* 편집기가 만드는 서식은 style 이 아니라 이 클래스들로만 남깁니다.
+   정화를 느슨하게 하는 대신, 쓸 수 있는 모양을 미리 정해 둔 것입니다. */
+const OK_CLASS = new Set(["boxed","al-c","al-r","al-l","w-50","w-75","w-100","tw",
+  "fs-sm","fs-lg","fs-xl","c-navy","c-red","c-green","c-gold","c-muted","hl"]);
+
+/* execCommand 가 뱉는 font 태그와 style 을 허용 클래스로 바꿉니다.
+   편집 중과 저장 뒤의 모습이 같아야 하므로 양쪽에서 같은 함수를 씁니다. */
+const FS_MAP = {"1":"fs-sm","2":"fs-sm","3":"","4":"fs-lg","5":"fs-xl","6":"fs-xl","7":"fs-xl"};
+function rgbHex(v){
+  const m=String(v||"").match(/rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/i);
+  if(m) return "#"+[m[1],m[2],m[3]].map(n=>Number(n).toString(16).padStart(2,"0")).join("");
+  return String(v||"").trim().toLowerCase();
+}
+const COLOR_MAP = {"#151d2b":"c-navy","#0f1a2e":"c-navy","#b23b3b":"c-red","#1c7c54":"c-green",
+                   "#c2971f":"c-gold","#8a93a3":"c-muted"};
+function nearestColor(hex){
+  if(COLOR_MAP[hex]) return COLOR_MAP[hex];
+  const h=/^#([0-9a-f]{6})$/.exec(hex); if(!h) return "";
+  const p=x=>parseInt(h[1].substr(x,2),16);
+  const r=p(0),g=p(2),b=p(4);
+  let best="", bd=1e9;
+  for(const [k,v] of Object.entries(COLOR_MAP)){
+    const q=x=>parseInt(k.substr(1+x,2),16);
+    const d=(r-q(0))**2+(g-q(2))**2+(b-q(4))**2;
+    if(d<bd){ bd=d; best=v; }
+  }
+  return bd<=24000 ? best : "";
+}
+function addCls(el,c){ if(!c) return; const s=new Set((el.getAttribute("class")||"").split(/\s+/).filter(Boolean));
+  s.add(c); el.setAttribute("class",[...s].join(" ")); }
+function normalizeFmt(root){
+  if(!root) return root;
+  const D = root.ownerDocument || document;
+  /* font 태그 → span + 클래스 */
+  Array.from(root.querySelectorAll("font")).forEach(f=>{
+    const sp=D.createElement("span");
+    while(f.firstChild) sp.appendChild(f.firstChild);
+    const sz=f.getAttribute("size"); if(sz && FS_MAP[sz]) addCls(sp,FS_MAP[sz]);
+    const col=f.getAttribute("color"); if(col) addCls(sp,nearestColor(rgbHex(col)));
+    const bg=(f.style&&f.style.backgroundColor)||"";
+    if(bg && bg!=="transparent") addCls(sp,"hl");
+    if(!sp.getAttribute("class")){ f.replaceWith(...Array.from(sp.childNodes)); }
+    else f.replaceWith(sp);
+  });
+  /* style 속성 → 클래스 */
+  Array.from(root.querySelectorAll("[style]")).forEach(el=>{
+    const st=el.style;
+    const al=(st.textAlign||"").toLowerCase();
+    if(al==="center") addCls(el,"al-c"); else if(al==="right") addCls(el,"al-r");
+    else if(al==="left") addCls(el,"al-l");
+    const bg=(st.backgroundColor||"").trim();
+    if(bg && bg!=="transparent" && !/rgba\(0, 0, 0, 0\)/.test(bg)) addCls(el,"hl");
+    const fc=(st.color||"").trim();
+    if(fc) addCls(el,nearestColor(rgbHex(fc)));
+    const fsz=(st.fontSize||"").trim();
+    if(/^\d+(\.\d+)?px$/.test(fsz)){
+      const n=parseFloat(fsz);
+      addCls(el, n<=13?"fs-sm": n>=24?"fs-xl": n>=19?"fs-lg":"");
+    }
+    if((st.fontWeight==="bold"||Number(st.fontWeight)>=600) && el.tagName==="SPAN"){
+      const b=D.createElement("strong");
+      while(el.firstChild) b.appendChild(el.firstChild); el.appendChild(b);
+    }
+    if(st.textDecorationLine==="underline" || /underline/.test(st.textDecoration||"")){
+      const u=D.createElement("u");
+      while(el.firstChild) u.appendChild(el.firstChild); el.appendChild(u);
+    }
+    if(st.textDecorationLine==="line-through" || /line-through/.test(st.textDecoration||"")){
+      const sx=D.createElement("s");
+      while(el.firstChild) sx.appendChild(el.firstChild); el.appendChild(sx);
+    }
+    el.removeAttribute("style");
+    if(el.tagName==="SPAN" && !el.getAttribute("class")) el.replaceWith(...Array.from(el.childNodes));
+  });
+  /* strike → s (허용 목록에 맞춥니다) */
+  Array.from(root.querySelectorAll("strike")).forEach(el=>{
+    const n=D.createElement("s");
+    while(el.firstChild) n.appendChild(el.firstChild); el.replaceWith(n);
+  });
+  return root;
+}
+/* 들어온 HTML 은 '비활성 문서' 에서 읽습니다.
+   살아 있는 문서에 innerHTML 로 넣으면 meta refresh 같은 것이 실제로 동작해
+   화면이 통째로 날아갈 수 있습니다. DOMParser 로 만든 문서는 아무것도 실행하지
+   않고 바깥 자료도 내려받지 않습니다. */
+function inertParse(html){
+  try{
+    const doc = new DOMParser().parseFromString(
+      "<!doctype html><body>"+String(html||"")+"</body>", "text/html");
+    /* 살아 있는 문서로 옮기지 않습니다. 옮기는 순간 meta refresh 같은 것이 깨어납니다. */
+    return doc.body;
+  }catch(e){
+    const doc = document.implementation.createHTMLDocument("");
+    doc.body.textContent = String(html||"").replace(/<[^>]*>/g," ");
+    return doc.body;
+  }
+}
+function cleanHtml(html){
+  const d = inertParse(html);
+  /* 주석 안에 숨겨 둔 태그를 통째로 들어냅니다.
+     주석은 그대로 두면 다시 해석될 때 살아날 수 있습니다. */
+  const cw = document.createTreeWalker(d, NodeFilter.SHOW_COMMENT);
+  const cs=[]; while(cw.nextNode()) cs.push(cw.currentNode);
+  cs.forEach(c=>c.remove());
+  normalizeFmt(d);              /* 서식을 허용 클래스로 바꾼 뒤에 거릅니다 */
+  /* 이 요소들은 안쪽 글까지 통째로 지웁니다.
+     풀어 놓으면 @import 주소 같은 것이 평문으로 남습니다. */
+  const DROP = new Set(["SCRIPT","STYLE","IFRAME","OBJECT","EMBED","FORM","INPUT","BUTTON",
+    "LINK","META","BASE","TEMPLATE","NOSCRIPT","FRAME","FRAMESET","APPLET","SVG","MATH",
+    "BGSOUND","VIDEO","AUDIO","SOURCE","TRACK","CANVAS","SELECT","TEXTAREA","OPTION"]);
+  const walk = el => {
+    if(DROP.has(el.tagName)){ el.remove(); return; }
+    for(const ch of Array.from(el.children)) walk(ch);
+    if(!OK_TAG.has(el.tagName)){ el.replaceWith(...Array.from(el.childNodes)); return; }
+    for(const a of Array.from(el.attributes)){
+      const n=a.name.toLowerCase();
+      if(n.startsWith("on") || !OK_ATTR.has(n)){ el.removeAttribute(a.name); continue; }
+      if(n==="href"){
+        const v=(a.value||"").trim();
+        if(!/^(https?:|mailto:|#)/i.test(v)) el.setAttribute("href","#");
+        else if(/^https?:/i.test(v)){ el.setAttribute("target","_blank");
+                                      el.setAttribute("rel","noopener noreferrer"); }
+      }
+      if(n==="class"){
+        const keep=(a.value||"").split(/\s+/).filter(c=>OK_CLASS.has(c));
+        if(keep.length) el.setAttribute("class",keep.join(" ")); else el.removeAttribute("class");
+      }
+    }
+    if(el.tagName==="IMG" && !el.getAttribute("data-apath")) el.remove();
+  };
+  Array.from(d.children).forEach(walk);
+  return d.innerHTML;
+}
+/* 본문에서 목차를 뽑고 제목마다 자리표를 붙입니다 */
+function buildBody(html){
+  const d=inertParse(cleanHtml(html));
+  const D=d.ownerDocument||document;
+  const toc=[]; let i=0;
+  d.querySelectorAll("h2,h3").forEach(h=>{
+    const id="s"+(++i); h.id=id;
+    toc.push({id,t:h.textContent.trim(),d:h.tagName==="H3"?2:1});
+  });
+  d.querySelectorAll("table").forEach(t=>{
+    if(t.parentElement && t.parentElement.classList.contains("tw")) return;
+    const w=D.createElement("div"); w.className="tw";
+    t.replaceWith(w); w.appendChild(t);
+  });
+  return {html:d.innerHTML, toc};
+}
+
+/* ── 조각 ── */
+function coverTag(p,cls){
+  if(!p.cover_path) return "";
+  return '<div class="acv'+(cls?" "+cls:"")+'"><img data-apath="'+esc(p.cover_path)+
+         '" alt="" loading="lazy"></div>';
+}
+function metaOf(p){
+  return '<span>'+dOnly(p.publish_at||p.created_at)+'</span>'+
+         '<span>조회 '+fmtN(p.views)+'</span><span>공감 '+fmtN(p.likes)+'</span>'+
+         '<span>댓글 '+fmtN(p.comment_n)+'</span>';
+}
+function bmBtnA(id){
+  return '<button class="abm'+(A.marked.has(id)?" on":"")+'" data-act="a-mark" data-id="'+id+
+         '" aria-label="저장" aria-pressed="'+A.marked.has(id)+'">'+svg("bmk",15)+'</button>';
+}
+function pCard(p){
+  return '<a class="pcard" href="#p/'+p.id+'">'+coverTag(p)+
+    '<div class="bd"><span class="cat">'+esc(catOf(p.category))+
+      (p.pinned?' <span class="pin">상단 고정</span>':'')+'</span>'+
+    '<h4>'+esc(p.title)+'</h4>'+
+    (p.excerpt?'<p class="ex">'+esc(p.excerpt)+'</p>':'')+
+    '<div class="amt">'+metaOf(p)+bmBtnA(p.id)+'</div></div></a>';
+}
+function pRow(p,lite){
+  return '<a class="prow'+(lite?" lite":"")+'" href="#p/'+p.id+'">'+coverTag(p)+
+    '<div class="bd"><h4>'+(p.pinned?'<span class="pin">고정</span> ':'')+esc(p.title)+'</h4>'+
+    (p.excerpt?'<p class="ex">'+esc(p.excerpt)+'</p>':'')+
+    '<div class="amt">'+esc(catOf(p.category))+'</div></div>'+
+    '<div class="amt" style="align-items:center;gap:12px">'+metaOf(p)+'</div></a>';
+}
+function secBlk(title,sub,rows,href,asRow){
+  if(!rows.length) return "";
+  return '<section class="a-sec"><div class="a-sech"><h3>'+esc(title)+'</h3>'+
+    (sub?'<span class="sx">'+esc(sub)+'</span>':'')+
+    (href?'<a class="amore" href="'+href+'">전체 보기</a>':'')+'</div>'+
+    (asRow?rows.map(r=>pRow(r,true)).join(""):'<div class="cgrid">'+rows.map(pCard).join("")+'</div>')+
+    '</section>';
+}
+
+/* ── 1. 아카이브 홈 ── */
+function pageArcHome(){
+  if(!A.homeLoaded) return '<div class="page"><div class="empty slim">불러오는 중입니다…</div></div>';
+  const f=A.home.feature;
+  const any = f || A.home.notice.length || A.home.latest.length;
+  if(!any) return '<div class="page"><h1 class="ph">겨울잠 투자 아카이브</h1>'+
+    '<p class="psub">아직 올라온 글이 없습니다.</p>'+
+    (isAdmin?'<a class="btn" href="#write">첫 글 쓰러 가기</a>':
+             '<div class="empty slim">곧 투자 원칙과 전략이 올라옵니다.</div>')+'</div>';
+  const toolBlk = A.tools.filter(t=>t.visible!==false).length
+    ? '<section class="a-sec"><div class="a-sech"><h3>투자 도구</h3></div><div class="tools">'+
+      A.tools.filter(t=>t.visible!==false).map(t=>
+        '<a class="tool" target="_blank" rel="noopener noreferrer" href="'+esc(t.url)+'">'+
+        svg("chart",18)+'<span><span class="tn">'+esc(t.name)+'</span><br>'+
+        '<span class="tu">'+esc(t.note||t.url)+'</span></span></a>').join("")+'</div></section>'
+    : "";
+  return '<div class="page">'+
+    (f?'<a class="ar-hero" href="#p/'+f.id+'">'+
+        (f.cover_path?'<img class="acover" data-apath="'+esc(f.cover_path)+'" alt="">':'')+
+        '<span class="ak">'+esc(catOf(f.category))+'</span><h2>'+esc(f.title)+'</h2>'+
+        (f.excerpt?'<p>'+esc(f.excerpt)+'</p>':'')+
+        '<div class="ahm">'+metaOf(f)+'</div></a>':'')+
+    secBlk("주요 공지사항","",A.home.notice,"#c/notice",true)+
+    secBlk("겨울잠 최신 투자 콘텐츠","",A.home.latest,"#c/all")+
+    secBlk("필독 투자 원칙","오래 두고 보는 글",A.home.must,"#c/principle")+
+    secBlk("추천 포트폴리오 레시피","",A.home.recipe,"#c/recipe")+
+    secBlk("ISA·IRP·연금 관리","",A.home.pension,"#c/pension")+
+    secBlk("최신 투자 자료","",A.home.library,"#c/library")+
+    toolBlk+
+  '</div>';
+}
+
+/* ── 2. 카테고리 목록 / 저장한 콘텐츠 ── */
+function pageArcList(){
+  const saved = route==="saved";
+  const L2 = A.list;
+  const pages = Math.max(1, Math.ceil(L2.total/A_PAGE));
+  const SRT=[["new","최신순"],["old","오래된 순"],["view","조회순"],["like","공감순"]];
+  const head = saved ? "저장한 콘텐츠" : (aCat==="all" ? "전체 콘텐츠" : catOf(aCat));
+  const sub = saved
+    ? (live?'이 브라우저의 접속 정보로 저장한 글입니다. 기기나 브라우저가 바뀌면 이어지지 않습니다.'
+           :'데모 모드입니다.')
+    : L2.total+'개의 글이 있습니다. 제목과 미리보기 글귀에서 찾습니다.';
+  let body;
+  if(!L2.rows.length){
+    body = '<div class="empty slim">'+(saved?'아직 저장한 글이 없습니다.':
+           (aSearch?'찾는 글이 없습니다.':'아직 올라온 글이 없습니다.'))+'</div>';
+  } else {
+    body = aView==="card" ? '<div class="cgrid">'+L2.rows.map(pCard).join("")+'</div>'
+                          : L2.rows.map(p=>pRow(p)).join("");
+  }
+  let pager="";
+  if(pages>1){
+    const cur=L2.page, from=Math.max(0,Math.min(cur-2,pages-5)), to=Math.min(pages,from+5);
+    const btn=(i)=>'<button class="btn sm'+(i===cur?"":" ghost")+'" data-act="a-page" data-v="'+i+'">'+(i+1)+'</button>';
+    const list=[]; for(let i=from;i<to;i++) list.push(btn(i));
+    pager='<div class="pager">'+
+      (cur>0?'<button class="btn sm ghost" data-act="a-page" data-v="'+(cur-1)+'">이전</button>':'')+
+      list.join("")+
+      (cur<pages-1?'<button class="btn sm ghost" data-act="a-page" data-v="'+(cur+1)+'">다음</button>':'')+
+      '</div>';
+  }
+  return '<div class="page"><h1 class="ph">'+esc(head)+'</h1><p class="psub">'+esc(sub)+'</p>'+
+   '<div class="fbar">'+
+     '<input class="inp" style="max-width:240px" id="a-q" placeholder="제목·본문 검색" value="'+esc(aSearch)+'">'+
+     '<button class="btn sm" data-act="a-search">검색</button>'+
+     '<select class="inp" style="max-width:130px" id="a-sort">'+
+       SRT.map(s=>'<option value="'+s[0]+'"'+(aSort===s[0]?" selected":"")+'>'+s[1]+'</option>').join("")+'</select>'+
+     '<div class="vw"><button aria-pressed="'+(aView==="card")+'" data-act="a-vcard">카드형</button>'+
+     '<button aria-pressed="'+(aView==="list")+'" data-act="a-vlist">목록형</button></div></div>'+
+   (saved?'':'<div class="a-chips">'+[["all","전체"]].concat(CATS.map(c=>[c[0],c[1]]))
+     .map(c=>'<button aria-pressed="'+(aCat===c[0])+'" data-act="a-cat" data-v="'+c[0]+'">'+esc(c[1])+'</button>').join("")+'</div>')+
+   body+pager+'</div>';
+}
+
+/* ── 3. 게시글 상세 ── */
+function pageArcPost(){
+  const p=A.post;
+  if(!p) return '<div class="page"><div class="empty slim">글을 불러오는 중입니다…</div></div>';
+  if(p===404) return '<div class="page"><h1 class="ph">찾을 수 없습니다</h1>'+
+    '<p class="psub">지워졌거나 아직 공개되지 않은 글입니다.</p>'+
+    '<a class="btn ghost" href="#archive">아카이브로 돌아가기</a></div>';
+  const B=buildBody(p.body_html);
+  const st=ST_LABEL[p.status]||ST_LABEL.draft;
+  const FI={pdf:"PDF",xlsx:"XLS",xls:"XLS",csv:"CSV",zip:"ZIP"};
+  const kb=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+  return '<div class="page"><div class="art">'+
+   '<header class="art-h"><span class="cat">'+esc(catOf(p.category))+'</span>'+
+     (p.status!=="published"?' <span class="st-tag '+st[1]+'">'+st[0]+'</span>':'')+
+     '<h1>'+esc(p.title)+'</h1>'+
+     '<div class="by"><b>겨울잠</b><span>'+dOnly(p.publish_at||p.created_at)+' 발행</span>'+
+     (p.updated_at && dOnly(p.updated_at)!==dOnly(p.created_at)?'<span>'+dOnly(p.updated_at)+' 수정</span>':'')+
+     '<span>조회 '+fmtN(p.views)+'</span><span>공감 '+fmtN(p.likes)+'</span></div></header>'+
+   (p.cover_path?'<div class="art-cover"><img data-apath="'+esc(p.cover_path)+'" alt=""></div>':'')+
+   (B.toc.length>=3?'<nav class="toc"><b>이 글의 차례</b>'+
+     B.toc.map(t=>'<a href="#'+'" data-act="a-toc" data-v="'+t.id+'"'+(t.d===2?' class="d2"':'')+'>'+
+       esc(t.t)+'</a>').join("")+'</nav>':'')+
+   '<div class="abody" id="abody">'+B.html+'</div>'+
+   (A.files.length?'<div class="files"><div class="afh">첨부 자료 '+A.files.length+'개</div>'+
+     A.files.map(f=>'<button class="fi" data-act="a-file" data-id="'+f.id+'">'+
+       '<span class="ic">'+(FI[(f.ext||"").toLowerCase()]||"FILE")+'</span>'+
+       '<span><span class="nm">'+esc(f.name)+'</span><br><span class="sz">'+kb(f.bytes)+'</span></span>'+
+       '</button>').join("")+'</div>':'')+
+   '<div class="art-act">'+
+     '<button class="abtn'+(A.liked.has(p.id)?" on":"")+'" data-act="a-like" data-id="'+p.id+'">'+
+       svg("star",16)+' 공감 '+fmtN(p.likes)+'</button>'+
+     '<button class="abtn'+(A.marked.has(p.id)?" on":"")+'" data-act="a-mark" data-id="'+p.id+'">'+
+       svg("bmk",16)+' '+(A.marked.has(p.id)?"저장함":"저장")+'</button>'+
+     '<button class="abtn" data-act="a-copy" data-id="'+p.id+'">링크 복사</button>'+
+     (isAdmin?'<a class="abtn" href="#write/'+p.id+'" style="margin-left:auto">고치기</a>':'')+
+   '</div>'+
+   '<section class="a-sec"><div class="a-sech"><h3>댓글 '+A.comments.length+'</h3></div>'+
+     (A.comments.length?A.comments.map(c=>
+       '<div class="pbox"><div class="pb-h"><b>'+esc(c.nickname||"익명 구독자")+'</b>'+
+       '<span class="meta">'+dOnly(c.created_at)+'</span>'+
+       (isAdmin||c.author_id===AUTH.uid()?'<button class="lnk danger ml-auto" data-act="a-cdel" data-id="'+c.id+'">삭제</button>':'')+
+       '</div><p class="pb-x" style="margin:6px 0 0">'+esc(c.content)+'</p></div>').join("")
+      :'<div class="empty slim">첫 댓글을 남겨 주세요.</div>')+
+     '<textarea class="inp" rows="3" id="a-cmt" placeholder="댓글을 남겨 주세요" style="margin-top:10px"></textarea>'+
+     '<div class="row" style="justify-content:flex-end;margin-top:8px;gap:8px">'+
+       '<input class="inp" id="a-cnick" placeholder="닉네임 (선택)" style="max-width:160px" value="'+esc(myNick||"")+'">'+
+       '<button class="btn sm" data-act="a-csend">댓글 등록</button></div></section>'+
+   (A.nav&&(A.nav.prev||A.nav.next)?'<div class="pn">'+
+     (A.nav.prev?'<a href="#p/'+A.nav.prev.id+'"><div class="d">이전 글</div><div class="t">'+esc(A.nav.prev.title)+'</div></a>':'<span></span>')+
+     (A.nav.next?'<a class="nx" href="#p/'+A.nav.next.id+'"><div class="d">다음 글</div><div class="t">'+esc(A.nav.next.title)+'</div></a>':'<span></span>')+
+     '</div>':'')+
+   (A.rel&&A.rel.length?secBlk("같은 분류의 글","",A.rel,"#c/"+p.category):"")+
+  '</div></div>';
+}
+
+/* ═══════════ 4. 블로그 편집기 ═══════════ */
+const ED = { id:null, title:"", cat:"principle", status:"draft", at:"", pin:false, must:false,
+             cover:null, files:[], tags:[], saved:"", dirty:false, loading:false, sel:null,
+             live:null, liveTitle:null };
+function kstNow(plus){
+  const d=new Date(Date.now()+(plus||0));
+  const k=new Date(d.getTime()+ (9*60 + d.getTimezoneOffset())*60000);
+  const z=n=>String(n).padStart(2,"0");
+  return k.getFullYear()+"-"+z(k.getMonth()+1)+"-"+z(k.getDate())+" "+z(k.getHours())+":"+z(k.getMinutes());
+}
+/* 'YYYY-MM-DD HH:mm' (한국시간) → ISO. 서버는 어디에 있든 같은 순간으로 받습니다. */
+function kstToISO(s){
+  const m=String(s||"").trim().match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})/);
+  if(!m) return null;
+  return new Date(Date.UTC(+m[1],+m[2]-1,+m[3],+m[4]-9,+m[5])).toISOString();
+}
+function isoToKst(iso){
+  if(!iso) return "";
+  const d=new Date(iso); if(isNaN(d)) return "";
+  const k=new Date(d.getTime()+9*3600000); const z=n=>String(n).padStart(2,"0");
+  return k.getUTCFullYear()+"-"+z(k.getUTCMonth()+1)+"-"+z(k.getUTCDate())+" "+
+         z(k.getUTCHours())+":"+z(k.getUTCMinutes());
+}
+const DKEY = id => "a_draft_"+(id||"new");
+
+function pageArcWrite(){
+  if(!isAdmin) return admLock("콘텐츠 작성");
+  if(ED.loading) return '<div class="page"><div class="empty slim">불러오는 중입니다…</div></div>';
+  const TB=(k,l,t)=>'<button data-ed="'+k+'" title="'+esc(t||l)+'" type="button">'+l+'</button>';
+  return '<div class="page"><div class="row" style="align-items:center;margin-bottom:4px;flex-wrap:wrap;gap:8px">'+
+    '<h1 class="ph" style="margin:0">'+(ED.id?"콘텐츠 고치기":"새 콘텐츠 작성")+'</h1>'+
+    '<div class="ml-auto row" style="gap:7px;flex-wrap:wrap">'+
+      '<button class="btn sm ghost" data-act="e-preview">미리보기</button>'+
+      '<button class="btn sm ghost" data-act="e-save">임시저장</button>'+
+      '<button class="btn sm" data-act="e-publish">'+(ED.status==="scheduled"?"예약 발행":"발행")+'</button>'+
+    '</div></div>'+
+   '<p class="psub">작성 중인 내용은 이 브라우저에 자동으로 남습니다. 새로고침해도 사라지지 않습니다.</p>'+
+   '<div class="ed"><div class="ed-main">'+
+     '<textarea class="ed-tt" id="e-title" rows="1" placeholder="제목을 입력하세요">'+esc(ED.title)+'</textarea>'+
+     '<div class="tbx">'+
+       '<select data-ed="block" title="문단 모양"><option value="p">본문</option>'+
+         '<option value="h2">제목 H2</option><option value="h3">소제목 H3</option></select>'+
+       '<select data-ed="size" title="글자 크기"><option value="3">보통</option>'+
+         '<option value="2">작게</option><option value="4">크게</option><option value="5">아주 크게</option></select>'+
+       '<span class="asp"></span>'+
+       TB("bold","<b>B</b>","굵게")+TB("italic","<i>I</i>","기울임")+
+       TB("underline","<u>U</u>","밑줄")+TB("strike","<s>S</s>","취소선")+
+       '<button class="sw" data-ed="color" data-v="#151D2B" style="background:#151D2B" title="글자색 기본" type="button"></button>'+
+       '<button class="sw" data-ed="color" data-v="#B23B3B" style="background:#B23B3B" title="글자색 빨강" type="button"></button>'+
+       '<button class="sw" data-ed="color" data-v="#1C7C54" style="background:#1C7C54" title="글자색 초록" type="button"></button>'+
+       '<button class="sw" data-ed="hilite" style="background:#F3E9CC" title="형광펜" type="button"></button>'+
+       '<span class="asp"></span>'+
+       TB("justifyLeft","⇤","왼쪽 정렬")+TB("justifyCenter","↔","가운데 정렬")+TB("justifyRight","⇥","오른쪽 정렬")+
+       '<span class="asp"></span>'+
+       TB("insertOrderedList","1.","번호 목록")+TB("insertUnorderedList","•","글머리 목록")+
+       TB("quote","❝","인용문")+TB("boxed","▤","강조 박스")+TB("hr","—","구분선")+
+       '<span class="asp"></span>'+
+       TB("img","🖼","사진 넣기")+TB("table","▦","표 넣기")+TB("link","🔗","링크")+
+       TB("file","📎","첨부파일")+TB("tool","▣","투자 도구 링크")+
+       '<span class="asp"></span>'+
+       TB("rowAdd","＋행","행 추가")+TB("rowDel","－행","행 삭제")+
+       TB("colAdd","＋열","열 추가")+TB("colDel","－열","열 삭제")+
+       '<span class="asp"></span>'+TB("undo","↺","실행 취소")+TB("redo","↻","다시 실행")+
+     '</div>'+
+     '<div class="canvas" id="e-body" contenteditable="true"></div>'+
+     '<div class="save-st" id="e-st"><span class="dot"></span>준비되었습니다</div>'+
+     '<div class="ed-bar"><button class="btn sm ghost" data-act="e-preview">미리보기</button>'+
+       '<button class="btn sm ghost" data-act="e-save">임시저장</button>'+
+       '<button class="btn sm" data-act="e-publish">'+(ED.status==="scheduled"?"예약 발행":"발행")+'</button></div>'+
+     '<div class="row" style="gap:7px;margin-top:10px;flex-wrap:wrap">'+
+       (ED.id?'<button class="lnk danger" data-act="e-del">이 글 삭제</button>':'')+
+       (ED.id?'<button class="btn sm ghost" data-act="e-dup">기존 글 복제</button>':'')+
+       '<button class="btn sm ghost" data-act="e-drafts">임시저장 목록</button>'+
+     '</div>'+
+   '</div>'+
+   '<aside class="ed-side">'+
+     '<div class="ed-card" data-o="pub"><h5>발행 설정</h5>'+
+       '<div class="fld"><label class="fl">분류</label><select class="inp" id="e-cat">'+
+         CATS.map(c=>'<option value="'+c[0]+'"'+(ED.cat===c[0]?" selected":"")+'>'+c[1]+'</option>').join("")+'</select></div>'+
+       '<div class="fld"><label class="fl">공개 방식</label><select class="inp" id="e-status">'+
+         [["draft","임시저장"],["published","즉시 공개"],["scheduled","예약 발행"],["hidden","숨김"]]
+           .map(s=>'<option value="'+s[0]+'"'+(ED.status===s[0]?" selected":"")+'>'+s[1]+'</option>').join("")+
+         '</select></div>'+
+       '<div class="fld" id="e-atwrap"'+(ED.status==="scheduled"?"":' style="display:none"')+'>'+
+         '<label class="fl">예약 시각 (한국시간)</label>'+
+         '<input class="inp" id="e-at" placeholder="2026-12-24 07:00" value="'+esc(ED.at)+'"></div>'+
+       '<div class="fld"><label class="fl">태그 (쉼표로 구분)</label>'+
+         '<input class="inp" id="e-tags" placeholder="연금, 리밸런싱" value="'+
+         esc((ED.tags||[]).join(", "))+'"></div>'+
+       '<label class="chk"><input type="checkbox" id="e-pin"'+(ED.pin?" checked":"")+'><span>상단 고정</span></label>'+
+       '<label class="chk"><input type="checkbox" id="e-must"'+(ED.must?" checked":"")+'><span>필독 콘텐츠로 지정</span></label>'+
+     '</div>'+
+     '<div class="ed-card" data-o="cover"><h5>대표 이미지</h5>'+
+       '<div class="cover" data-act="e-cover">'+(ED.cover?
+         '<img data-apath="'+esc(ED.cover)+'" alt="">':'사진을 눌러서 선택')+'</div>'+
+       '<div class="row" style="gap:6px;margin-top:8px">'+
+         '<button class="btn sm ghost" data-act="e-cover-first">본문 첫 사진으로</button>'+
+         (ED.cover?'<button class="lnk danger" data-act="e-cover-clear">지우기</button>':'')+'</div></div>'+
+     '<div class="ed-card" data-o="files"><h5>첨부 자료</h5>'+
+       '<div id="e-files">'+edFileList()+'</div>'+
+       '<button class="btn sm ghost full" data-act="e-file" style="margin-top:8px">파일 고르기</button>'+
+       '<p class="meta" style="margin:8px 0 0">PDF · Excel · CSV · ZIP, 한 개 20 MB 까지</p></div>'+
+   '</aside></div>'+
+   '<input type="file" id="e-pick-img" accept="image/*" multiple style="display:none">'+
+   '<input type="file" id="e-pick-cov" accept="image/*" style="display:none">'+
+   '<input type="file" id="e-pick-file" accept=".pdf,.xlsx,.xls,.csv,.zip" multiple style="display:none">'+
+  '</div>';
+}
+function edFileList(){
+  if(!ED.files.length) return '<p class="meta" style="margin:0">첨부한 자료가 없습니다.</p>';
+  return ED.files.map((f,i)=>'<div class="atq"><span class="nm">'+esc(f.name)+'</span>'+
+    (f.up!=null&&f.up<1?'<span class="bar"><i style="width:'+Math.round(f.up*100)+'%"></i></span>':
+      '<span class="meta">'+(f.bytes>=1048576?(f.bytes/1048576).toFixed(1)+" MB":Math.round(f.bytes/1024)+" KB")+'</span>')+
+    (f.err?'<button class="btn sm" data-act="e-fretry" data-v="'+i+'">재시도</button>':'')+
+    '<button class="lnk danger" data-act="e-fdel" data-v="'+i+'">삭제</button></div>'+
+    (f.err?'<p class="meta" style="margin:-4px 0 6px;color:var(--down)">'+esc(f.err)+'</p>':'')).join("");
+}
+function edStatus(t,bad){
+  const el=$("#e-st"); if(!el) return;
+  el.innerHTML='<span class="dot" style="background:'+(bad?"var(--down)":"var(--up)")+'"></span>'+esc(t);
+}
+function edBody(){ return $("#e-body"); }
+function edExec(cmd,val){ document.execCommand(cmd,false,val); edBody().focus(); edTouch(); }
+function edTouch(){
+  ED.dirty=true;
+  /* 화면을 다시 그리더라도 쓰던 글이 옛것으로 돌아가지 않도록,
+     지금 글을 곧바로 들고 있습니다. 자동저장 주기를 기다리지 않습니다. */
+  const b=edBody();
+  if(b){ ED.live = b.innerHTML; ED.liveTitle = ($("#e-title")||{}).value||""; }
+  clearTimeout(window.__edT);
+  window.__edT=setTimeout(edAutoSave,2500);
+}
+function edAutoSave(){
+  const b=edBody(); if(!b) return false;
+  const payload={title:($("#e-title")||{}).value||"",body:b.innerHTML,
+    cat:ED.cat,status:ED.status,at:ED.at,pin:ED.pin,must:ED.must,cover:ED.cover,
+    tags:ED.tags||[], files:ED.files.filter(f=>f.path), at_t:Date.now()};
+  try{
+    LS.set(DKEY(ED.id),payload);
+    /* 정말로 적혔는지 되읽어 확인합니다. 저장 공간이 가득 차면 조용히 실패합니다. */
+    const back=LS.get(DKEY(ED.id),null);
+    if(!back || back.body!==payload.body) throw new Error("되읽기 불일치");
+    ED.dirty=false; ED.live=payload.body; ED.liveTitle=payload.title;
+    edStatus(kstNow().slice(11)+" 자동 저장됨");
+    return true;
+  }catch(e){
+    /* 실패했는데 성공했다고 하지 않습니다 */
+    edStatus("자동 저장에 실패했습니다 — 글을 복사해 두세요 ("+(e.message||"저장 공간 부족")+")", true);
+    return false;
+  }
+}
+function edInsertHTML(html){
+  edBody().focus();
+  document.execCommand("insertHTML",false,html);
+  edTouch();
+}
+async function edPickImages(files){
+  const b=edBody(); if(!b) return;
+  for(const f of Array.from(files)){
+    if(!/^image\//.test(f.type)) continue;
+    const ph="ph"+Math.random().toString(36).slice(2,9);
+    edInsertHTML('<figure id="'+ph+'" data-up="1"><div style="padding:22px;text-align:center;'+
+      'color:#8A93A3;background:#EFEBE2;border-radius:12px">사진 올리는 중…</div></figure>');
+    try{
+      const blob=await arcCompress(f);
+      const h=await blobHash(blob);
+      const path="p/"+(ED.id||"new")+"/"+h+".jpg";
+      await arcUpload(blob,path,"image/jpeg");
+      const tb=await arcThumb(blob);
+      if(tb){ try{ await arcUpload(tb,path.replace(/\.jpg$/,"_t.jpg"),"image/jpeg"); }catch(e){} }
+      const el=document.getElementById(ph);
+      if(el){
+        el.removeAttribute("id"); el.removeAttribute("data-up");
+        el.innerHTML='<img data-apath="'+esc(path)+'" alt="">'+
+          '<figcaption contenteditable="true">사진 설명을 적어 주세요</figcaption>';
+        await hydrateArc(el);
+      }
+      if(!ED.cover) ED.cover=path;
+    }catch(err){
+      const el=document.getElementById(ph);
+      if(el){
+        el.removeAttribute("data-up");
+        el.setAttribute("data-fail","1");
+        el.innerHTML='<div style="padding:16px;text-align:center;background:#F7E9E9;'+
+          'border-radius:12px;color:#B23B3B;font-size:13px">사진을 넣지 못했습니다 — '+
+          esc(err.message)+'<br><button type="button" data-act="e-imgretry" data-ph="'+ph+
+          '" class="btn sm" style="margin-top:8px">다시 시도</button></div>';
+        el.id=ph; el._f=f;
+      }
+      toast(err.message);
+    }
+  }
+  edTouch();
+}
+function edCurrentTable(){
+  const s=window.getSelection(); if(!s.rangeCount) return null;
+  let n=s.getRangeAt(0).startContainer;
+  while(n && n!==edBody()){ if(n.nodeName==="TABLE") return n; n=n.parentNode; }
+  return null;
+}
+function edCurrentCell(){
+  const s=window.getSelection(); if(!s.rangeCount) return null;
+  let n=s.getRangeAt(0).startContainer;
+  while(n && n!==edBody()){ if(n.nodeName==="TD"||n.nodeName==="TH") return n; n=n.parentNode; }
+  return null;
+}
+function edTableOp(op){
+  const t=edCurrentTable(), c=edCurrentCell();
+  if(!t){ toast("표 안에 커서를 두고 눌러 주세요"); return; }
+  const body=t.tBodies[0]||t;
+  const ci=c?c.cellIndex:0;
+  if(op==="rowAdd"){
+    const ref=c?c.parentNode:body.rows[body.rows.length-1];
+    const r=body.insertRow((ref&&ref.parentNode===body?ref.rowIndex- (t.tHead?t.tHead.rows.length:0) :body.rows.length-1)+1);
+    for(let i=0;i<(ref?ref.cells.length:2);i++){ r.insertCell(i).innerHTML="<br>"; }
+  } else if(op==="rowDel"){
+    if(!c){ toast("지울 행에 커서를 두세요"); return; }
+    const tr=c.parentNode;
+    if(tr.parentNode===t.tHead){ toast("머리글 행은 지울 수 없습니다"); return; }
+    if(body.rows.length<=1){ t.remove(); }
+    else tr.remove();
+  } else if(op==="colAdd"){
+    Array.from(t.rows).forEach(r=>{
+      const cell=r.insertCell(Math.min(ci+1,r.cells.length));
+      if(r.parentNode===t.tHead){ const th=document.createElement("th"); th.innerHTML="제목";
+        cell.replaceWith(th); } else cell.innerHTML="<br>";
+    });
+  } else if(op==="colDel"){
+    if(Array.from(t.rows)[0].cells.length<=1){ t.remove(); }
+    else Array.from(t.rows).forEach(r=>{ if(r.cells[ci]) r.deleteCell(ci); });
+  }
+  edTouch();
+}
+
+/* ── 편집기 동작 연결 ── */
+function edBind(){
+  const b=edBody(); if(!b) return;
+  /* 저장해 둔 초안이나 서버 글을 올립니다 */
+  /* 세 곳 중 가장 최신을 씁니다.
+     1) 방금까지 치던 글 (ED.live)  2) 브라우저에 남은 초안  3) 서버에서 받은 글
+     화면을 다시 그릴 때 2) 나 3) 이 1) 을 덮어쓰면 글이 과거로 돌아갑니다. */
+  const d=LS.get(DKEY(ED.id),null);
+  if(ED.live != null){
+    b.innerHTML = ED.live;
+    const t=$("#e-title"); if(t && ED.liveTitle!=null) t.value=ED.liveTitle;
+  } else if(d && (!ED.saved || d.at_t > (ED.loadedAt||0))){
+    b.innerHTML=d.body||""; const t=$("#e-title"); if(t) t.value=d.title||"";
+    ED.cat=d.cat||ED.cat; ED.status=d.status||ED.status; ED.at=d.at||ED.at;
+    ED.pin=!!d.pin; ED.must=!!d.must; ED.cover=d.cover||ED.cover;
+    if(Array.isArray(d.tags)) ED.tags=d.tags;
+    if(Array.isArray(d.files)) ED.files=d.files;
+    edStatus("이 브라우저에 남아 있던 내용을 불러왔습니다");
+  } else {
+    b.innerHTML = ED.saved || "";
+  }
+  normalizeFmt(b);
+  hydrateArc(b);
+  autoGrow($("#e-title"));
+  $("#e-title").addEventListener("input",e=>{ ED.title=e.target.value; autoGrow(e.target); edTouch(); });
+  b.addEventListener("input",edTouch);
+  b.addEventListener("paste",async e=>{
+    const items=Array.from((e.clipboardData||{}).items||[]);
+    const imgs=items.filter(i=>i.type.startsWith("image/")).map(i=>i.getAsFile()).filter(Boolean);
+    if(imgs.length){ e.preventDefault(); await edPickImages(imgs); return; }
+    const cd=e.clipboardData||{};
+    const html=cd.getData ? cd.getData("text/html") : "";
+    const txt =cd.getData ? cd.getData("text/plain") : "";
+    /* 엑셀·표가 들어오면 표 모양을 살려서 받습니다.
+       들어온 HTML 은 그대로 넣지 않고 허용 목록을 통과시킨 것만 씁니다. */
+    if(html && /<table[\s>]/i.test(html)){
+      e.preventDefault();
+      const safe=cleanHtml(html);
+      document.execCommand("insertHTML",false,safe||esc(txt));
+      edTouch(); return;
+    }
+    /* 탭으로 나뉜 글(엑셀에서 복사한 셀)도 표로 만듭니다 */
+    if(txt && txt.indexOf("\t")>=0 && txt.indexOf("\n")>=0){
+      e.preventDefault();
+      const rows=txt.replace(/\r/g,"").split("\n").filter(r=>r.length);
+      const cells=rows.map(r=>r.split("\t"));
+      let t='<table><thead><tr>'+cells[0].map(c=>'<th>'+esc(c)+'</th>').join("")+'</tr></thead><tbody>';
+      for(let i=1;i<cells.length;i++)
+        t+='<tr>'+cells[i].map(c=>'<td>'+esc(c)+'</td>').join("")+'</tr>';
+      t+='</tbody></table><p><br></p>';
+      document.execCommand("insertHTML",false,t);
+      edTouch(); return;
+    }
+    /* 그 밖의 글은 서식 없이 받습니다 */
+    if(txt){ e.preventDefault(); document.execCommand("insertText",false,txt); edTouch(); }
+  });
+  b.addEventListener("dragover",e=>{ e.preventDefault(); });
+  b.addEventListener("drop",async e=>{
+    const fs=Array.from((e.dataTransfer||{}).files||[]).filter(f=>/^image\//.test(f.type));
+    if(fs.length){ e.preventDefault(); await edPickImages(fs); }
+  });
+  b.addEventListener("click",e=>{
+    const fig=e.target.closest("figure");
+    b.querySelectorAll("figure.sel").forEach(f=>{ if(f!==fig){ f.classList.remove("sel"); edFigBar(f,false); } });
+    if(fig && e.target.tagName==="IMG"){
+      const on=!fig.classList.contains("sel");
+      fig.classList.toggle("sel",on); ED.sel=on?fig:null; edFigBar(fig,on);
+    }
+  });
+  document.querySelectorAll("[data-ed]").forEach(el=>{
+    const k=el.dataset.ed;
+    if(el.tagName==="SELECT"){ el.onchange=()=>{
+      if(k==="block") edExec("formatBlock", el.value==="p"?"<p>":"<"+el.value+">");
+      if(k==="size")  edExec("fontSize", el.value);
+      el.selectedIndex=0;
+    }; return; }
+    el.onclick=async ev=>{
+      ev.preventDefault();
+      switch(k){
+        case "bold": case "italic": case "underline":
+        case "justifyLeft": case "justifyCenter": case "justifyRight":
+        case "insertOrderedList": case "insertUnorderedList":
+        case "undo": case "redo": edExec(k); break;
+        case "strike": edExec("strikeThrough"); break;
+        case "color":  edExec("foreColor", el.dataset.v); break;
+        case "hilite": edExec("hiliteColor", "#F3E9CC"); break;
+        case "quote":  edExec("formatBlock","<blockquote>"); break;
+        case "boxed":  edInsertHTML('<div class="boxed">강조할 내용을 적어 주세요</div><p><br></p>'); break;
+        case "hr":     edInsertHTML('<hr><p><br></p>'); break;
+        case "img":    $("#e-pick-img").click(); break;
+        case "file":   $("#e-pick-file").click(); break;
+        case "table":  edInsertHTML('<table><thead><tr><th>구분</th><th>내용</th><th>비고</th></tr></thead>'+
+                         '<tbody><tr><td><br></td><td><br></td><td><br></td></tr>'+
+                         '<tr><td><br></td><td><br></td><td><br></td></tr></tbody></table><p><br></p>'); break;
+        case "rowAdd": case "rowDel": case "colAdd": case "colDel": edTableOp(k); break;
+        case "link": {
+          const u=prompt("링크 주소를 입력하세요 (http:// 또는 https://)","https://");
+          if(!u) return;
+          if(!/^https?:\/\//i.test(u)){ toast("http:// 또는 https:// 로 시작해야 합니다"); return; }
+          edExec("createLink",u); break; }
+        case "tool": {
+          if(!A.tools.length){ toast("등록된 투자 도구가 없습니다. 운영자 관리에서 먼저 등록하세요"); return; }
+          const names=A.tools.map((t,i)=>(i+1)+". "+t.name).join("\n");
+          const pick=prompt("넣을 도구 번호를 고르세요\n"+names,"1");
+          const t=A.tools[Number(pick)-1];
+          if(!t) return;
+          edInsertHTML('<p><a href="'+esc(t.url)+'">'+esc(t.name)+' 바로가기</a></p>'); break; }
+      }
+    };
+  });
+  $("#e-pick-img").onchange = e=>{ edPickImages(e.target.files); e.target.value=""; };
+  $("#e-pick-cov").onchange = async e=>{
+    const f=e.target.files[0]; e.target.value="";
+    if(!f) return;
+    try{
+      const blob=await arcCompress(f); const h=await blobHash(blob);
+      const path="p/"+(ED.id||"new")+"/cover_"+h+".jpg";
+      await arcUpload(blob,path,"image/jpeg");
+      ED.cover=path; edTouch(); draw();
+    }catch(err){ toast(err.message); }
+  };
+  $("#e-pick-file").onchange = e=>{ edAddFiles(e.target.files); e.target.value=""; };
+  const cat=$("#e-cat"), st=$("#e-status"), at=$("#e-at"), pin=$("#e-pin"), must=$("#e-must");
+  if(cat) cat.onchange=()=>{ ED.cat=cat.value; edTouch(); };
+  if(st)  st.onchange =()=>{ ED.status=st.value;
+    const w=$("#e-atwrap"); if(w) w.style.display = ED.status==="scheduled"?"":"none";
+    if(ED.status==="scheduled" && !ED.at){ ED.at=kstNow(3600000); const a=$("#e-at"); if(a) a.value=ED.at; }
+    edTouch(); };
+  if(at)  at.oninput=()=>{ ED.at=at.value; edTouch(); };
+  if(pin) pin.onchange=()=>{ ED.pin=pin.checked; edTouch(); };
+  if(must)must.onchange=()=>{ ED.must=must.checked; edTouch(); };
+  const tg=$("#e-tags");
+  if(tg) tg.oninput=()=>{ ED.tags=tg.value.split(",").map(x=>x.trim()).filter(Boolean).slice(0,12);
+                          edTouch(); };
+}
+
+/* 사진을 고르면 아래에 작은 도구 띠가 붙습니다 (PART 7) */
+function edFigBar(fig,on){
+  const old=fig.querySelector(":scope > .figtb");
+  if(old) old.remove();
+  if(!on) return;
+  const cap=fig.querySelector("figcaption");
+  const txt=(cap?cap.textContent:"")||"";
+  const m=txt.match(/^([\s\S]*?)\s*\u00b7\s*출처\s*:\s*(.*)$/);
+  const capV=(m?m[1]:txt).trim()==="사진 설명을 적어 주세요"?"":(m?m[1]:txt).trim();
+  const srcV=m?m[2].trim():"";
+  const bar=document.createElement("div");
+  bar.className="figtb"; bar.setAttribute("contenteditable","false");
+  bar.innerHTML=
+    '<button type="button" data-fig="w-50">작게</button>'+
+    '<button type="button" data-fig="w-75">보통</button>'+
+    '<button type="button" data-fig="w-100">크게</button>'+
+    '<button type="button" data-fig="al-l">왼쪽</button>'+
+    '<button type="button" data-fig="al-c">가운데</button>'+
+    '<button type="button" data-fig="al-r">오른쪽</button>'+
+    '<button type="button" data-fig="up">▲ 위로</button>'+
+    '<button type="button" data-fig="down">▼ 아래로</button>'+
+    '<button type="button" data-fig="cover">대표로</button>'+
+    '<button type="button" data-fig="del">삭제</button>'+
+    '<input data-fig="cap" placeholder="사진 설명" value="'+esc(capV)+'">'+
+    '<input data-fig="src" placeholder="출처 (선택)" value="'+esc(srcV)+'">';
+  fig.appendChild(bar);
+  const setCap=()=>{
+    const c=(bar.querySelector('[data-fig="cap"]').value||"").trim();
+    const r=(bar.querySelector('[data-fig="src"]').value||"").trim();
+    let cp=fig.querySelector("figcaption");
+    if(!cp){ cp=document.createElement("figcaption"); fig.insertBefore(cp,bar); }
+    cp.textContent = c + (r ? (c?" · ":"")+"출처: "+r : "");
+    if(!cp.textContent) cp.textContent="사진 설명을 적어 주세요";
+    edTouch();
+  };
+  bar.querySelectorAll("input").forEach(i=>i.addEventListener("input",setCap));
+  bar.querySelectorAll("button").forEach(btn=>btn.onclick=ev=>{
+    ev.preventDefault(); ev.stopPropagation();
+    const k=btn.dataset.fig;
+    if(["w-50","w-75","w-100"].includes(k)){
+      fig.classList.remove("w-50","w-75","w-100"); if(k!=="w-100") fig.classList.add(k);
+    } else if(["al-l","al-c","al-r"].includes(k)){
+      fig.classList.remove("al-l","al-c","al-r"); fig.classList.add(k);
+    } else if(k==="up"){
+      const pv=fig.previousElementSibling; if(pv) fig.parentNode.insertBefore(fig,pv);
+    } else if(k==="down"){
+      const nx=fig.nextElementSibling; if(nx) fig.parentNode.insertBefore(nx,fig);
+    } else if(k==="cover"){
+      const im=fig.querySelector("img[data-apath]");
+      if(im){ ED.cover=im.getAttribute("data-apath"); toast("대표 이미지로 정했습니다"); draw(); return; }
+    } else if(k==="del"){
+      const im=fig.querySelector("img[data-apath]");
+      if(im && ED.cover===im.getAttribute("data-apath")) ED.cover=null;
+      fig.remove();
+    }
+    edTouch();
+  });
+}
+function autoGrow(el){ if(!el) return; el.style.height="auto"; el.style.height=el.scrollHeight+"px"; }
+/* 쓰던 글이 있는데 창을 닫거나 새로고침하면 한 번 물어봅니다 */
+/* 다른 창에 갔다가 돌아오면 토큰부터 살펴봅니다 */
+document.addEventListener("visibilitychange", ()=>{
+  if(document.visibilityState==="visible" && typeof live!=="undefined" && live) AUTH.fresh();
+});
+window.addEventListener("online", ()=>{ if(typeof live!=="undefined" && live) AUTH.fresh(true); });
+window.addEventListener("beforeunload", e=>{
+  if(route==="write" && ED.dirty){ edAutoSave(); e.preventDefault(); e.returnValue=""; }
+});
+
+const F_EXT={pdf:"application/pdf",
+  xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+  xls:"application/vnd.ms-excel", csv:"text/csv",
+  zip:"application/zip"};
+/* 확장자만 믿지 않고 파일 앞머리(매직 바이트)를 읽어 확인합니다.
+   이름만 .pdf 로 바꾼 실행 파일을 막기 위한 것입니다. */
+async function sniffFile(file, ext){
+  const head=new Uint8Array(await file.slice(0,8).arrayBuffer());
+  const hex=[...head].map(b=>b.toString(16).padStart(2,"0")).join("");
+  const is=(p)=>hex.startsWith(p);
+  if(ext==="pdf")  return is("25504446") ? null : "PDF 파일이 아닙니다";
+  if(ext==="zip")  return (is("504b0304")||is("504b0506")||is("504b0708")) ? null : "ZIP 파일이 아닙니다";
+  if(ext==="xlsx") return (is("504b0304")||is("504b0506")) ? null : "엑셀(xlsx) 파일이 아닙니다";
+  if(ext==="xls")  return is("d0cf11e0a1b11ae1") ? null : "엑셀(xls) 파일이 아닙니다";
+  if(ext==="csv"){
+    /* 글자 파일이어야 합니다. 실행 파일 머리표가 보이면 거절합니다. */
+    if(is("4d5a")||is("7f454c46")||is("cffaedfe")||is("feedface")||is("504b0304"))
+      return "CSV 가 아니라 프로그램 파일로 보입니다";
+    const txt=new TextDecoder("utf-8",{fatal:false}).decode(head);
+    return /[\u0000-\u0008\u000e-\u001f]/.test(txt) ? "CSV 가 아닌 것 같습니다" : null;
+  }
+  return "허용하지 않는 형식입니다";
+}
+async function edAddFiles(list){
+  for(const f of Array.from(list)){
+    const ext=(f.name.split(".").pop()||"").toLowerCase();
+    if(!F_EXT[ext]){ toast(f.name+" : PDF·Excel·CSV·ZIP 만 올릴 수 있습니다"); continue; }
+    if(f.size>20*1024*1024){ toast(f.name+" : 20MB 를 넘습니다"); continue; }
+    if(f.size<=0){ toast(f.name+" : 빈 파일입니다"); continue; }
+    if(ED.files.some(x=>x.name===f.name && x.bytes===f.size)){
+      toast(f.name+" : 이미 넣은 파일입니다"); continue; }
+    let why=null;
+    try{ why = await sniffFile(f, ext); }
+    catch(e){ why = "파일을 읽지 못했습니다"; }
+    if(why){ toast(f.name+" : "+why); continue; }
+    const rec={name:f.name,ext,mime:F_EXT[ext],bytes:f.size,up:0,blob:f,path:null,err:null};
+    ED.files.push(rec);
+    draw();
+    await edUploadFile(ED.files.length-1);
+  }
+}
+async function edUploadFile(i){
+  const rec=ED.files[i]; if(!rec||!rec.blob) return;
+  rec.err=null; rec.up=0;
+  try{
+    const h=await blobHash(rec.blob);
+    const path="f/"+(ED.id||"new")+"/"+h+"."+rec.ext;
+    await arcUpload(rec.blob,path,rec.mime,p=>{ rec.up=p; const el=$("#e-files"); if(el) el.innerHTML=edFileList(); });
+    rec.path=path; rec.up=1; rec.blob=null;
+  }catch(err){ rec.err=err.message; rec.up=0; }
+  const el=$("#e-files"); if(el) el.innerHTML=edFileList();
+  edTouch();
+}
+
+/* ── 저장 ── */
+function edCollect(){
+  const t=($("#e-title")||{}).value||"";
+  let raw="";
+  if(edBody()){
+    const d=inertParse(edBody().innerHTML);
+    d.querySelectorAll(".figtb").forEach(x=>x.remove());      /* 도구 띠는 저장하지 않습니다 */
+    d.querySelectorAll("figure.sel").forEach(x=>x.classList.remove("sel"));
+    d.querySelectorAll("figure[data-up],figure[data-fail]").forEach(x=>x.remove());
+    raw=d.innerHTML;
+  }
+  return {title:t.trim(), body_html:cleanHtml(raw)};
+}
+let edSaving = false;          /* 중복 발행 방지 */
+function edPendingUploads(){
+  return ED.files.filter(f=>!f.path && !f.err).length +
+         (edBody()? edBody().querySelectorAll("figure[data-up]").length : 0);
+}
+function edFailedUploads(){ return ED.files.filter(f=>f.err).length; }
+/* 본문에서 실제로 쓰고 있는 이미지만 모읍니다 (설명·출처 포함) */
+function edImages(html){
+  const d=inertParse(html);
+  const out=[], seen=new Set();
+  d.querySelectorAll("figure").forEach(f=>{
+    const im=f.querySelector("img[data-apath]"); if(!im) return;
+    const p=im.getAttribute("data-apath"); if(!p||seen.has(p)) return;
+    seen.add(p);
+    const cap=f.querySelector("figcaption");
+    let caption="", source="";
+    if(cap){
+      const txt=cap.textContent||"";
+      const m=txt.match(/^([\s\S]*?)\s*\u00b7\s*출처\s*:\s*(.*)$/);
+      if(m){ caption=m[1].trim(); source=m[2].trim(); } else caption=txt.trim();
+      if(caption==="사진 설명을 적어 주세요") caption="";
+    }
+    out.push({path:p, thumb:p.replace(/\.jpg$/,"_t.jpg"), caption, source});
+  });
+  d.querySelectorAll("img[data-apath]").forEach(im=>{
+    const p=im.getAttribute("data-apath");
+    if(p && !seen.has(p)){ seen.add(p); out.push({path:p, thumb:p.replace(/\.jpg$/,"_t.jpg")}); }
+  });
+  if(ED.cover && !seen.has(ED.cover)) out.push({path:ED.cover, thumb:ED.cover.replace(/\.jpg$/,"_t.jpg")});
+  return out;
+}
+async function edPersist(status){
+  if(edSaving){ toast("저장하는 중입니다. 잠시만 기다려 주세요"); return null; }
+  const c=edCollect();
+  if(!c.title){ toast("제목을 적어 주세요"); return null; }
+  if(status!=="draft" && c.body_html.replace(/<[^>]*>/g,"").trim().length<10){
+    toast("본문을 조금만 더 적어 주세요"); return null; }
+  /* 올리는 중이거나 실패한 파일이 있으면 발행하지 않습니다.
+     사진이나 자료가 빠진 채로 "발행했습니다" 라고 하면 안 됩니다. */
+  if(status!=="draft"){
+    const up=edPendingUploads(), bad=edFailedUploads();
+    if(up>0){ toast("아직 올리는 중인 파일이 "+up+"개 있습니다. 끝난 뒤 발행해 주세요"); return null; }
+    if(bad>0){ toast("올리지 못한 파일이 "+bad+"개 있습니다. 재시도하거나 지운 뒤 발행해 주세요"); return null; }
+  }
+  let at=null;
+  if(status==="scheduled"){
+    at=kstToISO(ED.at);
+    if(!at){ toast("예약 시각을 2026-12-24 07:00 모양으로 적어 주세요"); return null; }
+    if(new Date(at) <= new Date()){ toast("예약 시각은 지금보다 뒤여야 합니다"); return null; }
+  }
+  const row={category:ED.cat, title:c.title, body_html:c.body_html, status,
+             publish_at:at, pinned:!!ED.pin, must_read:!!ED.must,
+             cover_path:ED.cover||null, tags:ED.tags||[]};
+  const imgs = edImages(c.body_html);
+  /* 발행 전에 사진 주소가 비어 있지 않은지 봅니다.
+     실제 존재 확인은 서버(save_post)가 한 번 더 합니다. */
+  if(status!=="draft"){
+    const bad = imgs.filter(x=>!x.path || /^blob:|^data:/i.test(x.path));
+    if(bad.length){ toast("아직 올라가지 않은 사진이 "+bad.length+"장 있습니다. 끝난 뒤 발행해 주세요");
+                    edSaving=false; return null; }
+  }
+  const files = ED.files.filter(f=>f.path)
+    .map(f=>({path:f.path,name:f.name,ext:f.ext,mime:f.mime,bytes:f.bytes}));
+
+  edSaving = true;
+  const btns=document.querySelectorAll('[data-act="e-publish"],[data-act="e-save"]');
+  btns.forEach(b=>b.disabled=true);
+  try{
+    let id=ED.id;
+    if(!live){
+      if(id){ const i=demo.posts.findIndex(p=>p.id===id);
+              demo.posts[i]={...demo.posts[i],...row,updated_at:nowISO()}; }
+      else { id="pd"+Date.now();
+             demo.posts.unshift({id,...row,views:0,likes:0,comment_n:0,bookmark_n:0,
+               excerpt:row.body_html.replace(/<[^>]*>/g," ").trim().slice(0,180),
+               created_at:nowISO(),updated_at:nowISO(),published_at:nowISO()}); }
+      demo.post_files=demo.post_files.filter(f=>f.post_id!==id);
+      files.forEach((f,i)=>demo.post_files.push({id:"fd"+i+Date.now(),post_id:id,...f,ord:i}));
+      demo.post_images=demo.post_images.filter(f=>f.post_id!==id);
+      imgs.forEach((f,i)=>demo.post_images.push({id:"id"+i+Date.now(),post_id:id,...f,ord:i}));
+    } else {
+      /* 글·이미지·첨부를 서버에서 한 트랜잭션으로 처리합니다.
+         중간에 어긋나면 통째로 되돌아가므로 멀쩡한 첨부가 사라지지 않습니다. */
+      const r = await sbFetch(BASE()+"/rest/v1/rpc/save_post",{method:"POST",
+        headers:{...H(),"Content-Type":"application/json"},
+        body:JSON.stringify({p_id:id||null, p_post:row, p_images:imgs, p_files:files})});
+      if(!r.ok){
+        let m=""; try{ const j=await r.json(); m=j.message||j.hint||j.details||""; }catch(e){}
+        throw new Error("저장하지 못했습니다 ("+r.status+")"+(m?" — "+m:"")+
+          ". 쓰시던 내용은 그대로 있습니다.");
+      }
+      const got = await r.json();
+      id = (typeof got==="string") ? got : (got && got.id) || null;
+      if(!id) throw new Error("저장 결과를 받지 못했습니다. 다시 시도해 주세요");
+    }
+    LS.set(DKEY(ED.id),null); LS.set(DKEY(null),null);
+    ED.id=id; ED.status=status; ED.dirty=false; ED.saved=c.body_html;
+    return id;
+  }catch(e){ toast(e.message); return null; }
+  finally{ edSaving=false; btns.forEach(b=>b.disabled=false); }
+}
+/* edSaveChildren 은 save_post RPC 로 대체되었습니다 (PART 2) */
+
+/* ═══════════ 5. 콘텐츠 관리 센터 ═══════════ */
+function pageArcManage(){
+  if(!isAdmin) return admLock("콘텐츠 관리");
+  const M=A.manage, s=M.stats||{};
+  const K=[["전체 게시글",s.total,""],["공개 중",s.published,""],["임시저장",s.draft,""],
+           ["예약",s.scheduled,""],["숨김",s.hidden,""],["7일 조회수",s.views7,"gold"]];
+  const pages=Math.max(1,Math.ceil(M.total/M_PAGE));
+  const row=p=>{
+    const st=ST_LABEL[p.status]||ST_LABEL.draft;
+    return '<tr><td><a class="ti" href="#p/'+p.id+'">'+(p.pinned?'<span class="pin">고정</span> ':'')+
+      esc(p.title)+'</a></td><td>'+esc(catOf(p.category))+'</td>'+
+      '<td><span class="st-tag '+st[1]+'">'+st[0]+'</span></td>'+
+      '<td class="num">'+dOnly(p.publish_at||p.created_at)+'</td>'+
+      '<td class="num">'+fmtN(p.views)+'</td><td class="num">'+fmtN(p.likes)+'</td>'+
+      '<td class="num">'+fmtN(p.comment_n)+'</td><td class="num">'+fmtN(p.bookmark_n)+'</td>'+
+      '<td><div class="row" style="gap:4px;flex-wrap:nowrap">'+
+        '<a class="btn sm ghost" href="#write/'+p.id+'">수정</a>'+
+        '<button class="btn sm ghost" data-act="m-toggle" data-id="'+p.id+'">'+
+          (p.status==="hidden"?"재공개":"숨김")+'</button></div></td></tr>';
+  };
+  const mcard=p=>{
+    const st=ST_LABEL[p.status]||ST_LABEL.draft;
+    return '<article class="mcard"><div class="t">'+(p.pinned?'<span class="pin">고정</span> ':'')+esc(p.title)+'</div>'+
+      '<div class="r1"><span>'+esc(catOf(p.category))+'</span>'+
+        '<span class="st-tag '+st[1]+'">'+st[0]+'</span>'+
+        '<span>'+dOnly(p.publish_at||p.created_at)+'</span>'+
+        '<span>조회 '+fmtN(p.views)+'</span><span>공감 '+fmtN(p.likes)+'</span>'+
+        '<span>댓글 '+fmtN(p.comment_n)+'</span><span>저장 '+fmtN(p.bookmark_n)+'</span></div>'+
+      '<div class="r2"><a class="btn sm" href="#write/'+p.id+'">수정</a>'+
+        '<button class="btn sm ghost" data-act="m-toggle" data-id="'+p.id+'">'+
+          (p.status==="hidden"?"재공개":"숨김")+'</button>'+
+        '<a class="btn sm ghost" href="#p/'+p.id+'">보기</a></div></article>';
+  };
+  let pager="";
+  if(pages>1){
+    const cur=M.page, from=Math.max(0,Math.min(cur-2,pages-5)), to=Math.min(pages,from+5);
+    const list=[]; for(let i=from;i<to;i++)
+      list.push('<button class="btn sm'+(i===cur?"":" ghost")+'" data-act="m-page" data-v="'+i+'">'+(i+1)+'</button>');
+    pager='<div class="pager">'+(cur>0?'<button class="btn sm ghost" data-act="m-page" data-v="'+(cur-1)+'">이전</button>':'')+
+      list.join("")+(cur<pages-1?'<button class="btn sm ghost" data-act="m-page" data-v="'+(cur+1)+'">다음</button>':'')+'</div>';
+  }
+  const bycat=s.bycat||{};
+  return '<div class="page"><div class="row" style="align-items:center;flex-wrap:wrap;gap:8px">'+
+    '<h1 class="ph" style="margin:0">콘텐츠 관리</h1>'+
+    '<a class="btn sm ml-auto" href="#write">새 콘텐츠 작성</a></div>'+
+   '<p class="psub">조회수는 같은 사람이 새로고침해도 하루 한 번만 올라갑니다.</p>'+
+   '<div class="kpis">'+K.map(k=>'<div class="kpi '+k[2]+'"><div class="an">'+
+     (k[1]==null?"—":fmtN(k[1]))+'</div><div class="l">'+k[0]+'</div></div>').join("")+'</div>'+
+   '<div class="fbar">'+
+     '<input class="inp" style="max-width:220px" id="m-q" placeholder="제목 검색" value="'+esc(mQ)+'">'+
+     '<button class="btn sm" data-act="m-search">검색</button>'+
+     '<select class="inp" style="max-width:150px" id="m-cat"><option value="">전체 분류</option>'+
+       CATS.map(c=>'<option value="'+c[0]+'"'+(mCat===c[0]?" selected":"")+'>'+c[1]+'</option>').join("")+'</select>'+
+     '<select class="inp" style="max-width:130px" id="m-status"><option value="">전체 상태</option>'+
+       Object.entries(ST_LABEL).map(([k,v])=>'<option value="'+k+'"'+(mStatus===k?" selected":"")+'>'+v[0]+'</option>').join("")+
+     '</select></div>'+
+   (M.rows.length
+     ? '<div class="tbl-wrap"><table class="tbl"><thead><tr><th>제목</th><th>분류</th><th>상태</th><th>게시일</th>'+
+       '<th class="num">조회</th><th class="num">공감</th><th class="num">댓글</th><th class="num">저장</th><th></th></tr></thead>'+
+       '<tbody>'+M.rows.map(row).join("")+'</tbody></table></div>'+
+       '<div class="mcards">'+M.rows.map(mcard).join("")+'</div>'
+     : '<div class="empty slim">조건에 맞는 글이 없습니다.</div>')+
+   pager+
+   (Object.keys(bycat).length?'<div class="a-sec" style="margin-top:26px"><div class="a-sech"><h3>분류별 게시글</h3></div>'+
+     '<div class="kpis">'+CATS.map(c=>'<div class="kpi"><div class="an">'+(bycat[c[0]]||0)+
+       '</div><div class="l">'+c[1]+'</div></div>').join("")+'</div></div>':'')+
+   (A.manage.recent.length?'<div class="a-sec"><div class="a-sech"><h3>최근 댓글</h3></div>'+
+     A.manage.recent.map(c=>'<div class="pbox"><div class="pb-h"><b>'+esc(c.nickname||"익명 구독자")+'</b>'+
+       '<span class="meta">'+dOnly(c.created_at)+'</span>'+
+       '<button class="lnk danger ml-auto" data-act="a-cdel" data-id="'+c.id+'">삭제</button></div>'+
+       '<p class="pb-x" style="margin:6px 0 0">'+esc(c.content)+'</p></div>').join("")+'</div>':'')+
+   '<div class="a-sec"><div class="a-sech"><h3>저장소 점검</h3></div>'+
+     '<p class="psub" style="margin-top:-6px">7일 넘게 어느 글도 쓰지 않는 파일을 <b>보기만</b> 합니다. '+
+     '이 판에서는 여기서 지우지 않습니다. 글을 쓰는 중이라 아직 글에 매이지 않은 사진이 '+
+     '섞일 수 있어, 자동 삭제의 안전을 보장할 수 없기 때문입니다.</p>'+
+     '<button class="btn sm ghost" data-act="m-orphans">안 쓰는 파일 목록 보기</button></div>'+
+   '<div class="a-sec"><div class="a-sech"><h3>투자 도구 링크</h3></div>'+
+     '<p class="psub" style="margin-top:-6px">여기에 등록한 도구가 아카이브 홈과 본문 링크 카드에 나옵니다.</p>'+
+     (A.tools.length?A.tools.map(t=>'<div class="atq"><span class="nm"><b>'+esc(t.name)+'</b> — '+esc(t.url)+'</span>'+
+       '<button class="lnk danger" data-act="t-del" data-id="'+t.id+'">삭제</button></div>').join("")
+      :'<p class="meta">아직 등록한 도구가 없습니다.</p>')+
+     '<div class="row" style="gap:7px;margin-top:10px;flex-wrap:wrap">'+
+       '<input class="inp" id="t-name" placeholder="도구 이름" style="max-width:180px">'+
+       '<input class="inp flex1" id="t-url" placeholder="https://">'+
+       '<button class="btn sm" data-act="t-add">등록</button></div></div>'+
+  '</div>';
+}
+async function loadManage(){
+  const M=A.manage;
+  const f=[];
+  if(mCat) f.push("category=eq."+mCat);
+  if(mStatus) f.push("status=eq."+mStatus);
+  if(mQ) f.push("search_text=ilike."+encodeURIComponent("*"+mQ.toLowerCase()+"*"));
+  const r = live
+    ? await page("v_post_list",{q:f.join("&"),order:"created_at.desc,id.desc",
+        offset:M.page*M_PAGE,limit:M_PAGE,select:LIST_COLS})
+    : demoManage(f,M.page);
+  M.rows=r.rows; M.total=r.total;
+  if(live){
+    try{ const s=await sbFetch(BASE()+"/rest/v1/rpc/post_stats",{method:"POST",headers:H(),body:"{}"});
+         if(s.ok) M.stats=await s.json(); }catch(e){}
+    try{ const c=await sbFetch(BASE()+"/rest/v1/post_comments?select=*&order=created_at.desc&limit=5",{headers:H()});
+         if(c.ok) M.recent=await c.json(); }catch(e){}
+  } else { M.stats=demoStats(); M.recent=demo.post_comments.slice(-5).reverse(); }
+}
+
+/* ═══════════ 데모 자료 (서버 없이 열어볼 때만) ═══════════ */
+Object.assign(demo,{posts:[],post_images:[],post_files:[],post_comments:[],tool_links:[]});
+function seedArcDemo(){
+  const t=n=>new Date(Date.now()-n*864e5).toISOString();
+  const mk=(id,cat,title,ex,body,d,v,l,c,pin,must)=>({id,category:cat,title,excerpt:ex,
+    body_html:body,cover_path:null,status:"published",publish_at:t(d),published_at:t(d),
+    pinned:!!pin,must_read:!!must,tags:[],views:v,likes:l,comment_n:c,bookmark_n:0,
+    created_at:t(d),updated_at:t(d)});
+  demo.posts=[
+    mk("d1","principle","예시 · 하락장에서 팔지 않기 위해 미리 정해 두는 세 가지",
+      "예시 글입니다. 비중 상한, 추가 매수 간격, 손실 허용선을 글로 적어 두는 방법.",
+      '<p>이 글은 <mark>화면 확인용 예시</mark>입니다. 실제 투자 조언이 아닙니다.</p>'+
+      '<h2>1. 내리기 전에 정해 두어야 하는 것</h2><p>세 가지면 충분합니다.</p>'+
+      '<h3>비중 상한</h3><p>한 종목이 차지할 최대치를 먼저 정합니다.</p>'+
+      '<blockquote>규칙은 지키기 쉬워야 합니다.</blockquote>'+
+      '<h2>2. 손실 허용선</h2><p>금액과 비율을 둘 다 적어 둡니다.</p>',2,0,0,0,1,1),
+    mk("d2","strategy","예시 · 분기 실적 발표 전후로 비중을 조절하는 기준",
+      "예시 글입니다.", '<p>예시 본문입니다.</p><h2>가이던스</h2><p>방향이 더 오래 갑니다.</p>',5,0,0,0,0,1),
+    mk("d3","recipe","예시 · 연금계좌 70 대 30 구성",
+      "예시 글입니다.", '<p>예시 본문입니다.</p>',9,0,0,0,0,0),
+    mk("d4","notice","예시 · 운영 안내",
+      "예시 공지입니다.", '<p>예시 공지 본문입니다.</p>',1,0,0,0,1,0)
+  ];
+}
+function demoArcList({cat,sort,q,offset,limit,ids}){
+  let a=[...demo.posts];
+  if(cat&&cat!=="all") a=a.filter(p=>p.category===cat);
+  if(ids) a=a.filter(p=>ids.includes(p.id));
+  if(q){ const s=q.toLowerCase();
+    a=a.filter(p=>((p.title||"")+" "+(p.excerpt||"")+" "+
+      String(p.body_html||"").replace(/<[^>]*>/g," ")+" "+
+      (Array.isArray(p.tags)?p.tags.join(" "):"")).toLowerCase().includes(s)); }
+  const cmp={new:(x,y)=>new Date(y.publish_at)-new Date(x.publish_at),
+             old:(x,y)=>new Date(x.publish_at)-new Date(y.publish_at),
+             view:(x,y)=>y.views-x.views, like:(x,y)=>y.likes-x.likes}[sort]||((x,y)=>0);
+  a.sort((x,y)=>(y.pinned?1:0)-(x.pinned?1:0)||cmp(x,y));
+  return {rows:a.slice(offset,offset+limit), total:a.length};
+}
+function demoManage(f,pg){
+  let a=[...demo.posts];
+  if(mCat) a=a.filter(p=>p.category===mCat);
+  if(mStatus) a=a.filter(p=>p.status===mStatus);
+  if(mQ){ const s=mQ.toLowerCase();
+    a=a.filter(p=>((p.title||"")+" "+String(p.body_html||"").replace(/<[^>]*>/g," ")+" "+
+      (Array.isArray(p.tags)?p.tags.join(" "):"")).toLowerCase().includes(s)); }
+  return {rows:a.slice(pg*M_PAGE,(pg+1)*M_PAGE), total:a.length};
+}
+if(!live) seedArcDemo();
+function demoStats(){
+  const by={}; demo.posts.forEach(p=>by[p.category]=(by[p.category]||0)+1);
+  return {total:demo.posts.length,
+    published:demo.posts.filter(p=>p.status==="published").length,
+    draft:demo.posts.filter(p=>p.status==="draft").length,
+    scheduled:demo.posts.filter(p=>p.status==="scheduled").length,
+    hidden:demo.posts.filter(p=>p.status==="hidden").length,
+    views7:0, views30:0, bycat:by};
+}
+
+/* ═══════════ 라우팅·동작 ═══════════ */
+async function loadArc(){
+  await loadMarks();
+  if(!A.tools.length) await loadTools();
+  if(route==="archive"){ await loadArcHome(); return; }
+  if(route==="saved"){
+    const ids=[...A.marked];
+    A.list = ids.length ? await arcList({ids,sort:aSort,offset:A.list.page*A_PAGE})
+                        : {rows:[],total:0};
+    A.list.page = A.list.page||0;
+    return;
+  }
+  if(route==="cat"){
+    const r=await arcList({cat:aCat,sort:aSort,q:aSearch,offset:A.list.page*A_PAGE});
+    A.list.rows=r.rows; A.list.total=r.total; return;
+  }
+  if(route==="post"){
+    const id=openP;
+    A.post=null; A.files=[]; A.comments=[]; A.nav=null; A.rel=[];
+    draw();
+    let p=null;
+    try{ p=await arcOne(id); }catch(e){ toast(e.message); }
+    if(!p){ A.post=404; draw(); return; }
+    A.post=p;
+    const ch=await arcChildren(id);
+    A.files=ch.files; A.comments=ch.comments;
+    draw(); hydrateArc();
+    try{ if(live) await sbFetch(BASE()+"/rest/v1/rpc/touch_post_view",{method:"POST",headers:H(),
+           body:JSON.stringify({p_id:id})}); }catch(e){}
+    /* 이전·다음 글과 같은 분류의 글 */
+    const near=await arcList({cat:p.category,limit:30});
+    const idx=near.rows.findIndex(x=>x.id===id);
+    A.nav={prev:idx>=0?near.rows[idx+1]||null:null, next:idx>0?near.rows[idx-1]||null:null};
+    A.rel=near.rows.filter(x=>x.id!==id).slice(0,3);
+    draw(); hydrateArc();
+    return;
+  }
+  if(route==="manage"){ await loadManage(); return; }
+  if(route==="write"){
+    if(ED.id !== (openW||null)) { ED.live=null; ED.liveTitle=null; }   /* 다른 글이면 비웁니다 */
+    if(!openW){
+      if(ED.id!==null) Object.assign(ED,{id:null,title:"",cat:"principle",status:"draft",at:"",
+        pin:false,must:false,cover:null,files:[],tags:[],saved:"",loadedAt:0,live:null,liveTitle:null});
+      return; }
+    ED.loading=true; draw();
+    const p=await arcOne(openW);
+    ED.loading=false;
+    if(!p){ toast("글을 찾지 못했습니다"); go("manage"); return; }
+    const ch=await arcChildren(openW);
+    Object.assign(ED,{id:p.id,title:p.title,cat:p.category,status:p.status,
+      at:isoToKst(p.publish_at),pin:p.pinned,must:p.must_read,cover:p.cover_path,
+      tags:Array.isArray(p.tags)?p.tags:[],
+      files:ch.files.map(f=>({...f,up:1})), saved:p.body_html, loadedAt:Date.now()});
+    return;
+  }
+}
+async function arcAct(act,el){
+  const id=el.dataset.id, v=el.dataset.v;
+  switch(act){
+    case "a-cat":   aCat=v; A.list.page=0; go("c/"+v); return true;
+    case "a-page":  A.list.page=Number(v); await loadArc(); draw(); window.scrollTo(0,0); return true;
+    case "m-page":  A.manage.page=Number(v); await loadManage(); draw(); window.scrollTo(0,0); return true;
+    case "a-vcard": aView="card"; LS.set("a_view","card"); draw(); return true;
+    case "a-vlist": aView="list"; LS.set("a_view","list"); draw(); return true;
+    case "a-search":aSearch=(($("#a-q")||{}).value||"").trim(); A.list.page=0;
+                    await loadArc(); draw(); return true;
+    case "m-search":mQ=(($("#m-q")||{}).value||"").trim(); A.manage.page=0;
+                    await loadManage(); draw(); return true;
+    case "a-toc": { const t=document.getElementById(v); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); return true; }
+    case "a-copy": {
+      const url=location.href.split("#")[0]+"#p/"+id;
+      try{ await navigator.clipboard.writeText(url); toast("링크를 복사했습니다"); }
+      catch(e){ prompt("이 주소를 복사하세요", url); }
+      return true; }
+    case "a-mark": {
+      if(!live){ A.marked.has(id)?A.marked.delete(id):A.marked.add(id); draw(); renderNav(); return true; }
+      const on=A.marked.has(id);
+      try{
+        if(on){ const r=await sbFetch(BASE()+"/rest/v1/post_bookmarks?post_id=eq."+id+"&user_id=eq."+AUTH.uid(),
+                  {method:"DELETE",headers:H()});
+                if(!r.ok) throw new Error("해제 실패 ("+r.status+")"); A.marked.delete(id); }
+        else  { const r=await sbFetch(BASE()+"/rest/v1/post_bookmarks",{method:"POST",
+                  headers:{...H(),Prefer:"return=minimal"},body:JSON.stringify({post_id:id})});
+                if(!r.ok) throw new Error("저장 실패 ("+r.status+")"); A.marked.add(id); }
+        if(A.post && A.post!==404 && A.post.id===id) A.post.bookmark_n=(A.post.bookmark_n||0)+(on?-1:1);
+        toast(on?"저장을 해제했습니다":"저장했습니다");
+      }catch(e){ toast(e.message); }
+      renderNav(); draw(); return true; }
+    case "a-like": {
+      if(!live){ A.liked.has(id)?A.liked.delete(id):A.liked.add(id); draw(); return true; }
+      const on=A.liked.has(id);
+      try{
+        if(on){ const r=await sbFetch(BASE()+"/rest/v1/post_likes?post_id=eq."+id+"&user_id=eq."+AUTH.uid(),
+                  {method:"DELETE",headers:H()});
+                if(!r.ok) throw new Error("취소 실패 ("+r.status+")"); A.liked.delete(id); }
+        else  { const r=await sbFetch(BASE()+"/rest/v1/post_likes",{method:"POST",
+                  headers:{...H(),Prefer:"return=minimal"},body:JSON.stringify({post_id:id})});
+                if(!r.ok) throw new Error("공감 실패 ("+r.status+")"); A.liked.add(id); }
+        if(A.post && A.post!==404) A.post.likes=Math.max(0,(A.post.likes||0)+(on?-1:1));
+      }catch(e){ toast(e.message); }
+      draw(); return true; }
+    case "a-csend": {
+      const t=(($("#a-cmt")||{}).value||"").trim();
+      const nk=(($("#a-cnick")||{}).value||"").trim();
+      if(t.length<2){ toast("댓글을 조금만 더 적어 주세요"); return true; }
+      if(nk) setNick(nk);
+      try{
+        if(!live){ demo.post_comments.push({id:"cd"+Date.now(),post_id:A.post.id,content:t,
+                     nickname:nk||null,author_id:AUTH.uid(),created_at:nowISO()}); }
+        else{
+          const r=await sbFetch(BASE()+"/rest/v1/post_comments",{method:"POST",
+            headers:{...H(),Prefer:"return=minimal"},
+            body:JSON.stringify({post_id:A.post.id,content:t,nickname:nk||null})});
+          if(!r.ok){ let m=""; try{ m=(await r.json()).message||""; }catch(e){}
+                     throw new Error("등록 실패 ("+r.status+")"+(m?" — "+m:"")); }
+        }
+        const ch=await arcChildren(A.post.id); A.comments=ch.comments;
+        A.post.comment_n=A.comments.length;
+        toast("댓글을 남겼습니다"); draw();
+      }catch(e){ toast(e.message); }
+      return true; }
+    case "a-cdel": {
+      if(!confirm("이 댓글을 지울까요?")) return true;
+      try{
+        if(!live) demo.post_comments=demo.post_comments.filter(c=>c.id!==id);
+        else{ const r=await sbFetch(BASE()+"/rest/v1/post_comments?id=eq."+id,{method:"DELETE",headers:H()});
+              if(!r.ok) throw new Error("삭제 실패 ("+r.status+")"); }
+        if(route==="manage"){ await loadManage(); }
+        else if(A.post && A.post!==404){ const ch=await arcChildren(A.post.id);
+          A.comments=ch.comments; A.post.comment_n=A.comments.length; }
+        toast("지웠습니다"); draw();
+      }catch(e){ toast(e.message); }
+      return true; }
+    case "a-file": {
+      const f=A.files.find(x=>x.id===id); if(!f) return true;
+      const u=await arcSignedUrl(f.path);
+      if(!u){ toast("이 자료를 열 권한이 없습니다"); return true; }
+      const a=document.createElement("a"); a.href=u; a.download=f.name;
+      a.rel="noopener"; a.target="_blank"; document.body.appendChild(a); a.click(); a.remove();
+      return true; }
+    /* ── 편집기 ── */
+    case "e-cover":       $("#e-pick-cov").click(); return true;
+    case "e-cover-clear": ED.cover=null; edTouch(); draw(); return true;
+    case "e-cover-first": {
+      const im=edBody()?edBody().querySelector("img[data-apath],img[src]"):null;
+      const p=im?im.getAttribute("data-apath"):null;
+      if(!p){ toast("본문에 넣은 사진이 없습니다"); return true; }
+      ED.cover=p; edTouch(); draw(); return true; }
+    case "e-file":   $("#e-pick-file").click(); return true;
+    case "e-imgretry": {
+      const ph=el.dataset.ph, fig=document.getElementById(ph);
+      if(!fig || !fig._f) { toast("사진을 다시 골라 주세요"); return true; }
+      const f=fig._f; fig.remove();
+      await edPickImages([f]); return true; }
+    case "m-orphans": {
+      /* V3.4.0 에서는 지우지 않습니다. 목록만 보여 줍니다.
+         글을 쓰는 중이라 아직 어느 글에도 매이지 않은 사진이 섞일 수 있어서,
+         자동 삭제의 안전을 보장할 수 없습니다. */
+      if(!live){ toast("데모 모드에서는 쓰지 않습니다"); return true; }
+      try{
+        const r=await sbFetch(BASE()+"/rest/v1/rpc/archive_orphans",{method:"POST",headers:H(),body:"{}"});
+        if(!r.ok) throw new Error("목록을 받지 못했습니다 ("+r.status+")");
+        const list=await r.json();
+        if(!list.length){ toast("7일 넘게 안 쓰인 파일이 없습니다"); return true; }
+        const mb=(list.reduce((a,b)=>a+(b.bytes||0),0)/1048576).toFixed(1);
+        alert("7일 넘게 어느 글도 쓰지 않는 파일 "+list.length+"개 ("+mb+" MB)\n\n"+
+          list.slice(0,30).map(x=>"· "+x.name+"  ("+x.age_days+"일)").join("\n")+
+          (list.length>30?"\n… 외 "+(list.length-30)+"개":"")+
+          "\n\n이 판에서는 여기서 지우지 않습니다.\n"+
+          "글을 쓰는 중이라 아직 글에 매이지 않은 사진이 섞일 수 있기 때문입니다.\n"+
+          "정말 지우시려면 Supabase 대시보드의 Storage 에서 하나씩 확인하고 지우세요.");
+      }catch(e){ toast(e.message); }
+      return true; }
+    case "e-fdel":   ED.files.splice(Number(v),1); edTouch(); draw(); return true;
+    case "e-fretry": await edUploadFile(Number(v)); return true;
+    case "e-save": {
+      const id2=await edPersist("draft");
+      if(id2){ toast("임시저장했습니다"); edStatus("서버에 임시저장했습니다");
+               if(!openW) go("write/"+id2); }
+      return true; }
+    case "e-publish": {
+      const st=ED.status==="draft"?"published":ED.status;
+      const id2=await edPersist(st);
+      if(id2){ toast(st==="scheduled"?"예약했습니다":st==="hidden"?"숨김으로 저장했습니다":"발행했습니다");
+               go("p/"+id2); }
+      return true; }
+    case "e-preview": {
+      const c=edCollect();
+      const B=buildBody(c.body_html);
+      const w=document.createElement("div");
+      w.className="lightbox on"; w.style.overflow="auto"; w.style.alignItems="flex-start";
+      w.innerHTML='<button class="x" aria-label="닫기">×</button>'+
+        '<div style="background:var(--ivory);max-width:780px;width:100%;margin:40px auto;'+
+        'padding:26px;border-radius:16px"><div class="art">'+
+        '<header class="art-h"><span class="cat">'+esc(catOf(ED.cat))+'</span>'+
+        '<h1>'+esc(c.title||"제목 없음")+'</h1><div class="by"><b>겨울잠</b>'+
+        '<span>'+kstNow().slice(0,10)+' 발행 예정</span></div></header>'+
+        '<div class="abody">'+B.html+'</div></div></div>';
+      document.body.appendChild(w);
+      await hydrateArc(w);
+      w.onclick=e=>{ if(e.target===w||e.target.classList.contains("x")) w.remove(); };
+      return true; }
+    case "e-del": {
+      if(!ED.id) return true;
+      if(!confirm("이 글을 지울까요? 되돌릴 수 없습니다.")) return true;
+      try{
+        if(!live) demo.posts=demo.posts.filter(p=>p.id!==ED.id);
+        else{ const r=await sbFetch(BASE()+"/rest/v1/posts?id=eq."+ED.id,{method:"DELETE",headers:H()});
+              if(!r.ok) throw new Error("삭제 실패 ("+r.status+")"); }
+        LS.set(DKEY(ED.id),null); toast("지웠습니다"); go("manage");
+      }catch(e){ toast(e.message); }
+      return true; }
+    case "e-dup": {
+      ED.id=null; ED.title=(ED.title||"")+" (사본)"; ED.status="draft";
+      const t=$("#e-title"); if(t) t.value=ED.title;
+      toast("사본으로 바꿨습니다. 저장하면 새 글이 됩니다."); edTouch(); return true; }
+    case "e-drafts": {
+      const keys=Object.keys(localStorage).filter(k=>k.indexOf(LS.P+"a_draft_")===0);
+      if(!keys.length){ toast("이 브라우저에 남은 초안이 없습니다"); return true; }
+      const lines=keys.map(k=>{ let d={}; try{ d=JSON.parse(localStorage[k]).v||{}; }catch(e){}
+        return (d.title||"제목 없음")+" — "+(d.at_t?new Date(d.at_t).toLocaleString("ko-KR"):""); });
+      alert("이 브라우저에 남은 초안\n\n"+lines.join("\n"));
+      return true; }
+    /* ── 관리 ── */
+    case "m-toggle": {
+      const p=A.manage.rows.find(x=>x.id===id); if(!p) return true;
+      const next = p.status==="hidden" ? "published" : "hidden";
+      try{
+        if(!live){ const i=demo.posts.findIndex(x=>x.id===id); demo.posts[i].status=next; }
+        else{ const r=await sbFetch(BASE()+"/rest/v1/posts?id=eq."+id,{method:"PATCH",
+                headers:{...H(),Prefer:"return=minimal"},body:JSON.stringify({status:next})});
+              if(!r.ok) throw new Error("바꾸지 못했습니다 ("+r.status+")"); }
+        await loadManage(); toast(next==="hidden"?"숨겼습니다":"다시 공개했습니다"); draw();
+      }catch(e){ toast(e.message); }
+      return true; }
+    case "t-add": {
+      const n=(($("#t-name")||{}).value||"").trim(), u=(($("#t-url")||{}).value||"").trim();
+      if(!n){ toast("도구 이름을 적어 주세요"); return true; }
+      if(!/^https?:\/\//i.test(u)){ toast("주소는 http:// 또는 https:// 로 시작해야 합니다"); return true; }
+      try{
+        if(!live) demo.tool_links.push({id:"t"+Date.now(),name:n,url:u,visible:true,ord:A.tools.length});
+        else{ const r=await sbFetch(BASE()+"/rest/v1/tool_links",{method:"POST",
+                headers:{...H(),Prefer:"return=minimal"},
+                body:JSON.stringify({name:n,url:u,ord:A.tools.length})});
+              if(!r.ok) throw new Error("등록 실패 ("+r.status+")"); }
+        await loadTools(); toast("등록했습니다"); draw();
+      }catch(e){ toast(e.message); }
+      return true; }
+    case "t-del": {
+      try{
+        if(!live) demo.tool_links=demo.tool_links.filter(t=>t.id!==id);
+        else{ const r=await sbFetch(BASE()+"/rest/v1/tool_links?id=eq."+id,{method:"DELETE",headers:H()});
+              if(!r.ok) throw new Error("삭제 실패 ("+r.status+")"); }
+        await loadTools(); draw();
+      }catch(e){ toast(e.message); }
+      return true; }
+  }
+  return false;
+}
+/* 본문 사진 확대 */
+function arcLightbox(){
+  let lb=$("#alb");
+  if(!lb){ lb=document.createElement("div"); lb.id="alb"; lb.className="lightbox";
+    lb.innerHTML='<button class="x" aria-label="닫기">×</button><img alt="">';
+    document.body.appendChild(lb);
+    lb.onclick=e=>{ if(e.target===lb||e.target.classList.contains("x")) lb.classList.remove("on"); };
+  }
+  document.querySelectorAll(".abody img").forEach(im=>{
+    im.style.cursor="zoom-in";
+    im.onclick=()=>{ lb.querySelector("img").src=im.src; lb.classList.add("on"); };
+  });
+}
+
 const MENU = [
+  /* 운영자 항목을 맨 위에 둡니다. 메뉴가 길어져도 바로 닿습니다. */
+  {g:"운영자 전용", admin:true},
+  {k:"manage",    t:"콘텐츠 관리",   i:"gear",  admin:true},
+  {k:"write",     t:"새 콘텐츠 작성", i:"pen",   admin:true},
+  {k:"rv-admin",  t:"후기 관리",     i:"star",  admin:true, c:()=>rvCounts.pending||null},
+  {k:"promo",     t:"홍보 보관함",   i:"star",  admin:true, c:()=>rvCounts.bookmarked||null},
+  {k:"make",      t:"이미지 제작",   i:"star",  admin:true},
+  {k:"carousel",  t:"캐러셀 제작",   i:"star",  admin:true, c:()=>mkPick.size||null},
+  {k:"admin",     t:"운영자 관리",   i:"shield",admin:true},
+  {g:"겨울잠 투자 아카이브"},
+  {k:"archive",   t:"아카이브 홈",  i:"grid"},
+  ...CATS.map(c=>({k:"c/"+c[0], t:c[1], i:c[2]})),
   {g:"커뮤니티"},
   {k:"home",      t:"커뮤니티 홈", i:"home"},
   {k:"ask",       t:"질문 남기기", i:"pen"},
@@ -1054,24 +2942,24 @@ const MENU = [
   {k:"stories",   t:"회원 이야기", i:"chat", c:()=>stat.stories||null},
   {g:"오피니언 후기"},
   {k:"reviews",   t:"회원 후기",   i:"star", c:()=>stat.reviews||null},
-  {k:"rv-admin",  t:"후기 관리",   i:"star", c:()=>rvCounts.pending||null, admin:true},
-  {k:"promo",     t:"홍보 보관함", i:"star", c:()=>rvCounts.bookmarked||null, admin:true},
-  {k:"make",      t:"이미지 제작", i:"star", admin:true},
-  {k:"carousel",  t:"캐러셀 제작", i:"star", c:()=>mkPick.size||null, admin:true},
   {k:"review-new",t:"후기 남기기", i:"pen"},
   {g:"개인 메뉴"},
   {k:"me",        t:"나의 활동",   i:"user"},
-  {k:"admin",     t:"운영자 관리", i:"shield", admin:true}
+  {k:"saved",     t:"저장한 콘텐츠", i:"bmk", c:()=>A.marked.size||null}
 ];
 /* =============== 7. 사이드바 / 라우팅 =============== */
 function renderNav(){
   $("#nav").innerHTML = MENU.filter(m=>!m.admin||isAdmin).map(m=>{
     if(m.g) return '<div class="grp">'+esc(m.g)+'</div>';
     const c = m.c ? m.c() : null;
-    return '<a class="item'+(route===m.k?" on":"")+'" href="#'+m.k+'" data-k="'+m.k+'" title="'+esc(m.t)+'">'+
+    const on = (route===m.k) || (route==="cat" && m.k==="c/"+aCat);
+    return '<a class="item'+(on?" on":"")+'" href="#'+m.k+'" data-k="'+m.k+'" title="'+esc(m.t)+'">'+
       svg(m.i)+'<span class="lb">'+esc(m.t)+'</span>'+(c?'<span class="cnt">'+c+'</span>':'')+'</a>';
   }).join("");
-  const cur = MENU.find(m=>m.k===route);
+  let cur = MENU.find(m=>m.k===route);
+  if(!cur && route==="cat") cur={t: aCat==="all"?"전체 콘텐츠":(CATN[aCat]||"아카이브")};
+  if(!cur && route==="post") cur={t:"투자 콘텐츠"};
+  if(!cur && route==="write") cur={t:"콘텐츠 작성"};
   $("#mo-title").textContent = cur?cur.t:"커뮤니티";
   const lab=$("#acct-label"), act=$("#acct-act");
   if(lab) lab.textContent = !live ? "데모 모드" : isAdmin ? "운영자" : "겨울잠 오피니언";
@@ -1079,8 +2967,8 @@ function renderNav(){
   if(act) act.innerHTML = isAdmin
     ? '<button data-act="sign-out">로그아웃</button>'
     : '<a href="#admin" class="adm-link">운영자</a>';
-  const BOT=[["home","홈","home"],["questions","질문","list"],["ask","쓰기","pen"],
-             ["reviews","후기","star"],["me","내 활동","user"]];
+  const BOT=[["archive","아카이브","grid"],["home","커뮤니티","home"],["ask","쓰기","pen"],
+             ["saved","저장함","bmk"],["me","내 활동","user"]];
   $("#botnav").innerHTML = BOT.map(b=>'<a href="#'+b[0]+'" class="'+(route===b[0]?"on":"")+'">'+
     svg(b[2],20)+'<span>'+b[1]+'</span></a>').join("");
 }
@@ -1093,16 +2981,33 @@ function onHash(){
   openS = parts[0]==="s" ? parts[1] : null;
   if(openQ) route="questions";
   if(openS) route="stories";
+  /* V3.4.0 : #c/<분류> · #p/<글> · #write/<글> */
+  openP = parts[0]==="p" ? parts[1] : null;
+  openW = parts[0]==="write" ? (parts[1]||null) : null;
+  if(parts[0]==="c"){ route="cat"; aCat=parts[1]||"all";
+    if(aCat!==A.list.cat){ A.list.page=0; A.list.cat=aCat; } }
+  if(openP) route="post";
+  if(route==="saved"){ A.list.page=0; }
   if(route==="admin" && !isAdmin) { /* 잠금 화면 표시 */ }
-  if(!MENU.some(m=>m.k===route)) route="home";
+  const okRoute = MENU.some(m=>m.k===route) ||
+                  ["cat","post","write","manage","archive","saved"].includes(route);
+  if(!okRoute) route="home";
   closeDrawer(); renderNav(); draw(); window.scrollTo(0,0);
   if(loaded) load(true);
 }
 function closeDrawer(){ $("#sb").classList.remove("open"); $("#scrim").classList.remove("on"); }
 $("#mo-open").onclick=()=>{ $("#sb").classList.add("open"); $("#scrim").classList.add("on"); };
 $("#scrim").onclick=closeDrawer;
-$("#sb-toggle").onclick=()=>{ const a=$("#app"); a.classList.toggle("narrow"); LS.set("narrow",a.classList.contains("narrow")); };
-if(LS.get("narrow",false)) $("#app").classList.add("narrow");
+function setNarrow(on){
+  const a=$("#app"); a.classList.toggle("narrow", on);
+  LS.set("narrow", on);
+  const t=$("#sb-toggle");
+  if(t){ t.title = on ? "메뉴 펼치기" : "메뉴 접기";
+         t.setAttribute("aria-label", t.title);
+         t.setAttribute("aria-expanded", String(!on)); }
+}
+$("#sb-toggle").onclick=()=>setNarrow(!$("#app").classList.contains("narrow"));
+setNarrow(!!LS.get("narrow",false));
 window.addEventListener("hashchange", onHash);
 
 /* =============== 8. 조각 =============== */
@@ -1291,7 +3196,8 @@ function rvCard(v){
 function detailMiss(kind){
   if(window.__detail==="loading") return '<div class="empty slim">불러오는 중입니다…</div>';
   if(window.__detail==="error")
-    return '<div class="empty err">불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침해 주세요.</div>';
+    return '<div class="empty err">불러오지 못했습니다. 네트워크를 확인한 뒤 새로고침해 주세요.'+
+      '<br><button class="btn sm ghost" style="margin-top:10px" data-act="reload">새로고침</button></div>';
   return '<div class="empty slim">삭제되었거나 볼 수 없는 글입니다.'+
     ' <a class="elink" href="#'+(kind==="stories"?"stories":"questions")+'">목록으로</a></div>';
 }
@@ -2066,7 +3972,7 @@ async function renderMake(target){
     try{
       const u=await signedUrl(path);
       if(!u) throw new Error("사진 주소를 받지 못했습니다");
-      img=await loadImg(u);
+      img=await loadImgSafe(u);
     }catch(e){ img=null; mkPhotoErr="사진을 불러오지 못했습니다"; }
   }
   if(seq!==mkSeq) return 0;             /* 더 최근 렌더가 있으면 버립니다 */
@@ -2183,7 +4089,7 @@ async function logExports(ids, kind, spec, template, batch, used){
   const list=[...new Set(ids.filter(Boolean))];
   if(!list.length) throw new Error("기록할 후기가 없습니다");
   if(!live) return list.length;
-  const r=await fetch(BASE()+"/rest/v1/rpc/log_exports",
+  const r=await sbFetch(BASE()+"/rest/v1/rpc/log_exports",
     {method:"POST",headers:H(),body:JSON.stringify({
       p_ids:list, p_kind:kind, p_spec:spec, p_template:template,
       p_batch:batch||null, p_photo:!!(used&&used.photo), p_nick:!!(used&&used.nick)})});
@@ -2198,21 +4104,60 @@ function mkItemIds(){
   const picked=L.pb.rows.filter(x=>mkPick.has(x.review_id)&&x.exportable).map(x=>x.review_id);
   return (picked.length?picked:[mk.id]).slice(0,mk.count||3);
 }
+/* 내 후기 기본 동의 설정 (본인 것만, 앞으로 쓰는 후기에만 적용) */
+let RP = {auto_photo:false, auto_nick:false, loaded:false};
+async function loadReviewPrefs(){
+  if(!live || !AUTH.uid()){ RP.loaded=true; return; }
+  try{
+    const r = await sbFetch(BASE()+"/rest/v1/review_prefs?select=auto_photo,auto_nick",{headers:H()});
+    if(r.ok){ const j=await r.json(); if(j[0]){ RP.auto_photo=!!j[0].auto_photo; RP.auto_nick=!!j[0].auto_nick; } }
+  }catch(e){}
+  RP.loaded=true;
+}
+async function saveReviewPrefs(patch){
+  const before={...RP}; Object.assign(RP,patch);
+  if(!live){ return true; }
+  try{
+    const r = await sbFetch(BASE()+"/rest/v1/review_prefs",
+      {method:"POST",headers:{...H(),Prefer:"resolution=merge-duplicates,return=minimal"},
+       body:JSON.stringify({auto_photo:RP.auto_photo, auto_nick:RP.auto_nick})});
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    return true;
+  }catch(e){ Object.assign(RP,before); toast("설정을 저장하지 못했습니다. "+e.message); return false; }
+}
+function autoConsentBox(){
+  const sw=(key,label,desc)=>
+    '<div class="cr-sub"><div class="cr-s1"><b>'+label+'</b>'+
+      (RP[key]?'<span class="tag gold">켜짐</span>':'<span class="tag">꺼짐</span>')+
+      '<button class="btn sm '+(RP[key]?'ghost':'')+' ml-auto" data-act="auto-'+key+'">'+
+      (RP[key]?'끄기':'켜기')+'</button></div><p class="cr-s2">'+desc+'</p></div>';
+  return '<div class="consent-box mt18">'+
+    '<p class="cr-s1" style="margin:0 0 6px"><b>앞으로 쓰는 내 후기 기본 동의</b></p>'+
+    '<p class="consent-note" style="margin:0 0 10px">켜 두면 다음에 후기를 쓸 때 사진과 닉네임 동의가 자동으로 함께 켜집니다. '+
+    '후기마다 따로 끌 수 있고, 이미 쓴 후기에는 적용되지 않습니다. 홍보 활용에 동의한 후기에만 해당합니다.</p>'+
+    '<div class="cr-subs">'+
+      sw("auto_photo","첨부 사진 사용","다음 후기부터 인증 사진을 홍보물에 쓸 수 있게 합니다.")+
+      sw("auto_nick","닉네임 공개","다음 후기부터 닉네임이 홍보물에 나갑니다. 끄면 익명 구독자로 나갑니다.")+
+    '</div></div>';
+}
+
 /* 제작 설정 기억 */
 async function savePrefs(){
   if(!live||!isAdmin) return;
-  try{ await fetch(BASE()+"/rest/v1/promo_prefs",
+  try{ await sbFetch(BASE()+"/rest/v1/promo_prefs",
     {method:"POST",headers:{...H(),Prefer:"resolution=merge-duplicates,return=minimal"},
-     body:JSON.stringify({prefs:{tpl:mk.tpl,spec:mk.spec}})}); }catch(e){}
+     body:JSON.stringify({prefs:{tpl:mk.tpl,spec:mk.spec,nick:!!mk.nick,photo:!!mk.photo}})}); }catch(e){}
 }
 async function loadPrefs(){
   if(!live||!isAdmin) return;
   try{
-    const r=await fetch(BASE()+"/rest/v1/promo_prefs?select=prefs",{headers:H()});
+    const r=await sbFetch(BASE()+"/rest/v1/promo_prefs?select=prefs",{headers:H()});
     if(!r.ok) return; const j=await r.json();
     const pf=(j[0]||{}).prefs||{};
     if(pf.tpl && TPLS.some(t=>t[0]===pf.tpl)) mk.tpl=pf.tpl;
     if(pf.spec && SPECS.some(x=>x[0]===pf.spec)) mk.spec=pf.spec;
+    if(typeof pf.nick ==="boolean") mk.nick =pf.nick;
+    if(typeof pf.photo==="boolean") mk.photo=pf.photo;
   }catch(e){}
 }
 
@@ -2329,7 +4274,7 @@ async function renderOne(id, canvas){
     try{
       const u=await signedUrl(arr(r.images)[0]);
       if(!u) throw new Error("no url");
-      img=await loadImg(u);
+      img=await loadImgSafe(u);
     }catch(e){ img=null; photoFailed=true; }
   }
   const who=[(cr.nick && r.promo_nick_consent)?(r.nickname||"익명 구독자"):"익명 구독자"];
@@ -2661,6 +4606,7 @@ function pageMe(){
     blk("내 질문",q.length,q.map(qRow).join(""))+
     blk("내 이야기",ss.length,ss.map(sRow).join(""))+
     blk("내 후기",vv.length,vv.map(v=>rvCard(v)+consentRow(v)).join(""))+
+    autoConsentBox()+
   '</div>';
 }
 
@@ -2792,12 +4738,19 @@ function pageAdmin(){
 
 const PAGES = {home:pageHome, ask:pageAsk, questions:pageQuestions, stories:pageStories,
                 reviews:pageReviews, "review-new":pageReviewNew, me:pageMe, admin:pageAdmin,
-                "rv-admin":pageReviewAdmin, promo:pagePromo, make:pageMake, carousel:pageCarousel};
+                "rv-admin":pageReviewAdmin, promo:pagePromo, make:pageMake, carousel:pageCarousel,
+                /* V3.4.0 */
+                archive:pageArcHome, cat:pageArcList, saved:pageArcList, post:pageArcPost,
+                write:pageArcWrite, manage:pageArcManage};
 function draw(){
   $("#view").innerHTML = (PAGES[route]||pageHome)();
   bind();
   hydrateImages();
   if(route==="make") renderMake();
+  /* V3.4.0 */
+  if(route==="write") edBind();
+  if(["archive","cat","saved","post","manage"].includes(route)){ hydrateArc(); }
+  if(route==="post") arcLightbox();
 }
 
 /* =============== 10. 바인딩 =============== */
@@ -2852,7 +4805,7 @@ function bind(){
       const r=L.pb.rows.find(x=>x.review_id===mk.id); if(!r) return;
       try{
         const u=await signedUrl(arr(r.images)[mk.imgIdx]||arr(r.images)[0]);
-        const im=await loadImg(u);
+        const im=await loadImgSafe(u);
         const w=520, h=Math.round(im.height*(w/im.width));
         mc.width=w; mc.height=h;
         const g=mc.getContext("2d");
@@ -2917,7 +4870,7 @@ document.addEventListener("keydown",e=>{ if(e.key==="Escape"){ closeLightbox(); 
 async function openMask(ns,id){
   const att = ATT[ns]();
   const it = att.items.find(x=>x.id===id); if(!it) return;
-  const img = await loadImg(it.url);
+  const img = await loadImgSafe(it.url);
   const ov=document.createElement("div"); ov.className="ov"; ov.id="mask";
   ov.innerHTML='<div class="mask-wrap"><p class="mh">가릴 부분을 드래그하세요</p>'+
     '<p class="ms">계좌번호, 실명, 연락처 위를 끌면 검게 덮입니다. 덮은 부분은 복구되지 않습니다.</p>'+
@@ -3055,6 +5008,9 @@ document.addEventListener("click", async e=>{
   const el=e.target.closest("[data-act]"); if(!el) return;
   const act=el.dataset.act, id=el.dataset.id, ns=el.dataset.ns;
   try{
+    /* V3.4.0 아카이브 동작을 먼저 봅니다. 처리하면 여기서 끝냅니다. */
+    if(act==="reload"){ location.reload(); return; }
+    if(typeof arcAct==="function" && await arcAct(act, el)) return;
     switch(act){
       case "pick-cat": askCat=el.dataset.c; $$("#cats .chip").forEach(c=>c.setAttribute("aria-pressed", c===el)); return;
       case "pick-star": rvRating=Number(el.dataset.n); $$("#stars button").forEach(b=>b.dataset.on=(Number(b.dataset.n)<=rvRating?1:0)); return;
@@ -3207,7 +5163,13 @@ document.addEventListener("click", async e=>{
         return; }
       case "cr-one": { await downloadOne(el.dataset.id); return; }
 
-      case "consent-photo": case "consent-nick": {
+      case "auto-auto_photo": case "auto-auto_nick": {
+    const k = act==="auto-auto_photo" ? "auto_photo" : "auto_nick";
+    const ok = await saveReviewPrefs({[k]: !RP[k]});
+    render();
+    if(ok) toast(RP[k] ? "다음 후기부터 자동으로 동의합니다" : "껐습니다");
+    return; }
+  case "consent-photo": case "consent-nick": {
         const v = rvFind(id); if(!v){ toast("후기를 찾지 못했습니다"); return; }
         const key = (act==="consent-photo") ? "promo_photo_consent" : "promo_nick_consent";
         const now = !v[key];
@@ -3289,7 +5251,7 @@ document.addEventListener("click", async e=>{
         svoted.add(id); LS.set("svoted",[...svoted]); targets.forEach(x=>x.votes=prev+1); draw();
         try{
           if(!live){ const o=(demo.stories||[]).find(x=>x.id===id); if(o) o.votes=(o.votes||0)+1; }
-          if(live){ const r=await fetch(BASE()+"/rest/v1/story_votes",{method:"POST",headers:H(),
+          if(live){ const r=await sbFetch(BASE()+"/rest/v1/story_votes",{method:"POST",headers:H(),
             body:JSON.stringify({story_id:id,user_id:AUTH.uid()})});
             if(r.status===409) throw new Error("이미 누르셨습니다");
             if(!r.ok) throw new Error("반영 실패 ("+r.status+")"); }
@@ -3325,7 +5287,7 @@ document.addEventListener("click", async e=>{
         if(reason===null) return;
         if(!live){ toast("데모 모드에서는 신고가 저장되지 않습니다"); return; }
         try{
-          const r = await fetch(BASE()+"/rest/v1/reports",{method:"POST",headers:{...H(),Prefer:"return=minimal"},
+          const r = await sbFetch(BASE()+"/rest/v1/reports",{method:"POST",headers:{...H(),Prefer:"return=minimal"},
             body:JSON.stringify({target_type:el.dataset.type, target_id:id, reporter_id:AUTH.uid(), reason:reason||null})});
           if(!r.ok) throw new Error("접수 실패 ("+r.status+")");
           toast("신고를 접수했습니다. 운영자가 확인합니다");
@@ -3426,7 +5388,7 @@ function rvQuery(){
 }
 async function rpcRows(fn, args){
   if(!live) return [];
-  const r = await fetch(BASE()+"/rest/v1/rpc/"+fn,{method:"POST",headers:H(),body:JSON.stringify(args||{})});
+  const r = await sbFetch(BASE()+"/rest/v1/rpc/"+fn,{method:"POST",headers:H(),body:JSON.stringify(args||{})});
   if(!r.ok) throw new Error(fn+" 실패 ("+r.status+")");
   const j = await r.json();
   return Array.isArray(j)? j : [j];
@@ -3455,18 +5417,18 @@ function rvFind(id){
 const PB = {
   async add(id){
     if(!live){ demo.promo=demo.promo||[]; demo.promo.push({review_id:id,status:"candidate",tags:[],bookmarked_at:nowISO()}); return; }
-    const r=await fetch(BASE()+"/rest/v1/review_promo",
+    const r=await sbFetch(BASE()+"/rest/v1/review_promo",
       {method:"POST",headers:{...H(),Prefer:"return=minimal"},body:JSON.stringify({review_id:id})});
     if(!r.ok && r.status!==409) throw new Error("담기 실패 ("+r.status+")");
   },
   async remove(id){
     if(!live){ demo.promo=(demo.promo||[]).filter(x=>x.review_id!==id); return; }
-    const r=await fetch(BASE()+"/rest/v1/review_promo?review_id=eq."+id,{method:"DELETE",headers:H()});
+    const r=await sbFetch(BASE()+"/rest/v1/review_promo?review_id=eq."+id,{method:"DELETE",headers:H()});
     if(!r.ok) throw new Error("빼기 실패 ("+r.status+")");
   },
   async patch(id,patch){
     if(!live){ const x=(demo.promo||[]).find(y=>y.review_id===id); if(x) Object.assign(x,patch); return; }
-    const r=await fetch(BASE()+"/rest/v1/review_promo?review_id=eq."+id,
+    const r=await sbFetch(BASE()+"/rest/v1/review_promo?review_id=eq."+id,
       {method:"PATCH",headers:{...H(),Prefer:"return=minimal"},body:JSON.stringify(patch)});
     if(!r.ok) throw new Error("저장 실패 ("+r.status+")");
   }
@@ -3474,7 +5436,7 @@ const PB = {
 /* 내보내기 직전 서버 재확인. 화면 표시가 아니라 이 답으로 막습니다. */
 async function promoCheck(ids){
   if(!live) return ids.map(id=>({review_id:id, ok:true, reason:"ok"}));
-  const r=await fetch(BASE()+"/rest/v1/rpc/promo_check",
+  const r=await sbFetch(BASE()+"/rest/v1/rpc/promo_check",
     {method:"POST",headers:H(),body:JSON.stringify({p_ids:ids})});
   if(!r.ok) throw new Error("확인 실패 ("+r.status+")");
   return await r.json();
@@ -3501,7 +5463,7 @@ async function loadPromo(){
     return;
   }
   try{
-    const r=await fetch(BASE()+"/rest/v1/v_promo_box?select=*&order=bookmarked_at.desc",{headers:H()});
+    const r=await sbFetch(BASE()+"/rest/v1/v_promo_box?select=*&order=bookmarked_at.desc",{headers:H()});
     if(!r.ok) throw new Error("보관함 불러오기 실패 ("+r.status+")");
     L.pb.rows=await r.json(); L.pb.total=L.pb.rows.length;
     bookmarks.clear(); L.pb.rows.forEach(x=>bookmarks.add(x.review_id));
@@ -3521,7 +5483,7 @@ async function loadReviewCounts(){
     return;
   }
   try{
-    const r=await fetch(BASE()+"/rest/v1/rpc/review_counts",{method:"POST",headers:H()});
+    const r=await sbFetch(BASE()+"/rest/v1/rpc/review_counts",{method:"POST",headers:H()});
     if(!r.ok) return;
     const j=await r.json(); const c=Array.isArray(j)?j[0]:j;
     if(c) Object.assign(rvCounts,{pending:+c.pending||0,approved:+c.approved||0,
@@ -3556,7 +5518,7 @@ async function fetchStats(){
     stat.dist = ok.reduce((d,v)=>{ const k=v.rating||5; d[k]=(d[k]||0)+1; return d; },{});
     return; }
   try{
-    const r = await fetch(BASE()+"/rest/v1/v_stats?select=*&limit=1",{headers:H()});
+    const r = await sbFetch(BASE()+"/rest/v1/v_stats?select=*&limit=1",{headers:H()});
     if(!r.ok) return;
     const j = (await r.json())[0]; if(!j) return;
     Object.assign(stat, j, {avg: j.avg});
@@ -3583,7 +5545,7 @@ async function fetchComments(sid){
 }
 async function fetchOne(table,id){
   if(!live){ const f=(demoSrc(table)||[]).find(x=>x.id===id); return f?{...f}:null; }  // 사본으로 돌려줍니다
-  const r = await fetch(BASE()+"/rest/v1/"+table+"?select=*&id=eq."+id,{headers:H()});
+  const r = await sbFetch(BASE()+"/rest/v1/"+table+"?select=*&id=eq."+id,{headers:H()});
   if(!r.ok) return null;
   return (await r.json())[0]||null;
 }
@@ -3591,6 +5553,12 @@ async function fetchOne(table,id){
 /* 화면에 필요한 것만, 아직 없을 때만 받습니다 */
 async function load(silent, force){
   try{
+    /* V3.4.0 */
+    if(["archive","cat","saved","post","write","manage"].includes(route)){
+      await loadArc(); loaded=true; renderNav(); draw(); hydrateArc();
+      if(route==="post") arcLightbox();
+      return;
+    }
     if(route==="home"){
       await Promise.all([
         fetchStats(), fetchNotices(),
@@ -3635,6 +5603,7 @@ async function load(silent, force){
     } else if(route==="me"){
       /* 최근 50개를 받아 거르는 게 아니라, 작성자 ID로 서버에서 직접 조회합니다 */
       const mineQ = live ? ("author_id=eq."+AUTH.uid()) : "";
+      if(!RP.loaded) await loadReviewPrefs();
       await Promise.all([
         fetchList("mq","v_question_list",mineQ,QSORT.new,false,CONFIG.PAGE),
         fetchList("ms","v_story_list",  mineQ,SSORT.new,false,CONFIG.PAGE),
