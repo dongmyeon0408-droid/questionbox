@@ -737,6 +737,9 @@
   .arc-lessons a{display:grid;grid-template-columns:31px minmax(0,1fr);gap:8px;padding:18px 0;border-bottom:1px solid var(--line);line-height:1.5}
   .arc-lessons b{font-size:17px;letter-spacing:-.015em}
   .arc-lessons small{display:block;margin-top:4px;font-size:14px;color:var(--body)}
+  .arc-help a{line-height:1.65}
+  .abody .tw:has(tr>:nth-child(5)){border-bottom:1px solid var(--line)}
+  .abody .tw table:has(tr>:nth-child(5)){min-width:560px;font-variant-numeric:tabular-nums}
   .arc-num{font-size:13px;line-height:26px;font-weight:650;color:#806222;font-variant-numeric:tabular-nums}
   .art-h a.cat{font-size:14px;letter-spacing:0;color:#236553}
   .abody figcaption,.abody .c-muted{color:#5b6471}
@@ -1411,7 +1414,7 @@ const ARC_BUCKET = "archive";          /* 후기 사진(community)과 분리합�
 /* 저장된 분류 키와 글 주소는 그대로 유지합니다. */
 const SUBJECTS=[["recipe","주식","chart"],["strategy","부동산","home"],["principle","월급관리(가계부 작성)","book"]];
 const CATS=[...SUBJECTS,["notice","이용 안내","flag"]];
-const topicOrder={recipe:[6,5,21,19,12,14,18,8,7,17,16],strategy:[10,20,11,22],principle:[4,15,9,13],notice:[1,2,3]};
+const topicOrder={recipe:[6,25,5,21,24,12,19,26,14,18,27,8,7,17,16],strategy:[10,28,20,29,30,11,22,31],principle:[4,32,15,9,13],notice:[1,23,2,3]};
 function articleNumber(p){return Number((/^(\d+)\./.exec(p.title||"")||[])[1]);}
 function articleName(p){return (p.title||"").replace(/^\d+\.\s*/,"");}
 function readingRows(rows){
@@ -1445,7 +1448,7 @@ const A = {
 };
 let aCat="all", aView=LS.get("a_view","list"), aSort="new", aSearch="", aBmOnly=false;
 let mQ="", mCat="", mStatus="";
-const A_PAGE = 12, M_PAGE = 20;
+const A_PAGE = 16, M_PAGE = 20;
 
 /* ── 서버 ── */
 /* 목록에서 받을 칸. search_text 와 본문은 빼서 가볍게 유지합니다. */
@@ -1559,7 +1562,7 @@ async function hydrateArc(root){
   for(const el of els){
     let u = await arcSignedUrl(el.dataset.apath);
     if(!u && el.dataset.afall) u = await arcSignedUrl(el.dataset.afall);
-    if(u){ el.src=u; el.removeAttribute("data-apath"); }
+    if(u){ el.src=u; if(!el.closest("#e-body")) el.removeAttribute("data-apath"); }
     else { const f=el.closest("figure")||el; f.style.display="none"; }
   }
 }
@@ -1816,11 +1819,11 @@ function pageArcHome(){
         (starter?postLink(starter,null,"arc-first")+
         (starter.excerpt?'<p>'+esc(starter.excerpt)+'</p>':'')+postLink(more,label,"arc-more"):'')+'</section>';
     }).join("")+
-    (intro.length>1?'<div class="arc-help"><b>이용 안내</b>'+intro.slice(1,3).map(p=>postLink(p,null,"")).join("")+
-      (intro.length>3?'<a href="#c/notice">안내 전체 보기</a>':'')+'</div>':'')+toolBlk+'</div>';
+    (intro.length>1?'<div class="arc-help"><b>이용 안내</b>'+intro.slice(1,4).map(p=>postLink(p,null,"")).join("")+
+      (intro.length>4?'<a href="#c/notice">안내 전체 보기</a>':'')+'</div>':'')+toolBlk+'</div>';
 }
 function studyList(rows,cat,sections){
-  const labels={6:"처음 시작할 때",19:"사고팔 때",8:"다른 구성과 비교할 때"};
+  const labels={6:"처음 시작할 때",24:"사고팔 때",18:"계좌와 세금",8:"다른 구성과 비교할 때"};
   return '<div class="arc-lessons">'+rows.map((p,i)=>{
     const no=articleNumber(p), label=sections&&cat==="recipe"?labels[no]:null;
     return (label?'<h2>'+esc(label)+'</h2>':'')+
