@@ -552,6 +552,20 @@
   [data-reading],[data-reading] *{-webkit-user-select:none;user-select:none}
   [data-reading] img,[data-reading] a,a[data-reading]{-webkit-user-drag:none}
   [data-reading] img{-webkit-touch-callout:none}
+  /* 열람자의 화면에만 표시합니다. 원고·편집기·저장소 원본에는 넣지 않습니다. */
+  :is(#abody,.art-cover,.phil-intro,.phil-list,.arc-lessons,.reader-photo){
+    position:relative;isolation:isolate
+  }
+  :is(#abody,.art-cover,.phil-intro,.phil-list,.arc-lessons,.reader-photo)::after{
+    content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+    -webkit-user-select:none;user-select:none;
+    background-image:var(--reader-tile,none);background-repeat:repeat;
+    background-position:center -13px;background-size:276px 316px;
+    opacity:.15;-webkit-print-color-adjust:exact;print-color-adjust:exact
+  }
+  #alb .reader-photo{min-width:0;max-width:100%;width:fit-content;border-radius:var(--r-sm);overflow:hidden}
+  #alb .reader-photo img{display:block}
+  #alb .x{z-index:2}
   .abody{font-size:16.5px;line-height:1.85;color:#28303D;overflow-wrap:anywhere}
   .abody h2{font-size:20px;margin:36px 0 12px;font-weight:700;letter-spacing:-.01em;line-height:1.4;scroll-margin-top:70px}
   .abody h3{font-size:17px;margin:28px 0 9px;font-weight:650;scroll-margin-top:70px}
@@ -931,7 +945,7 @@ const AUTH = {
     if(!SB) return "demo";
     const { data } = await SB.auth.getSession();
     this.session = data.session;                                 // 기존 세션이 있으면 재사용
-    SB.auth.onAuthStateChange((_e,s)=>{ this.session = s; });
+    SB.auth.onAuthStateChange((_e,s)=>{ this.session = s; syncReaderMark(); });
     if(!this.session){                                           // 없을 때만 새로 만듭니다
       const { data:a, error } = await SB.auth.signInAnonymously();
       if(error) return "error:"+error.message;
@@ -4072,17 +4086,51 @@ async function arcAct(act,el){
   }
   return false;
 }
+/* 회원 코드 규칙은 서버에서도 같은 계산으로 대조 가능합니다.
+   upper(left(encode(sha256(convert_to('winter-reader-v1|' || user_id::text,'UTF8')),'hex'),10))
+   원본 회원 ID, 닉네임, 이메일은 화면에 삽입하거나 복제하지 않습니다. */
+let markedUser=null;
+function readerTile(code){
+  const stamp=(x,y)=>'<g transform="translate('+x+' '+y+') rotate(-18)">'+
+    '<text y="-3" font-family="Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="13" font-weight="600">겨울잠 오피니언</text>'+
+    '<text y="14" font-family="Menlo,Consolas,monospace" font-size="13" font-weight="600" letter-spacing="1">'+code+'</text></g>';
+  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="276" height="316" viewBox="0 0 276 316">'+
+    '<g text-anchor="middle" fill="#758397">'+stamp(69,79)+stamp(207,237)+'</g></svg>';
+  return 'url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")';
+}
+async function syncReaderMark(){
+  const uid=live?AUTH.uid():null;
+  if(markedUser===uid)return;
+  markedUser=uid;
+  const overlay=document.getElementById("alb");
+  if(overlay){overlay.classList.remove("on");overlay.querySelector("img")?.removeAttribute("src");}
+  const style=document.body.style;
+  style.removeProperty("--reader-tile");
+  if(!uid)return;
+  try{
+    const data=new TextEncoder().encode("winter-reader-v1|"+uid);
+    const bytes=new Uint8Array(await crypto.subtle.digest("SHA-256",data));
+    if(markedUser!==uid||AUTH.uid()!==uid)return;
+    const code=Array.from(bytes.slice(0,5),x=>x.toString(16).padStart(2,"0")).join("").toUpperCase();
+    style.setProperty("--reader-tile",readerTile(code.slice(0,5)+"-"+code.slice(5)));
+  }catch{
+    if(markedUser===uid)style.setProperty("--reader-tile",readerTile(""));
+  }
+}
 /* 본문 사진 확대 */
 function arcLightbox(){
   let lb=$("#alb");
   if(!lb){ lb=document.createElement("div"); lb.id="alb"; lb.className="lightbox"; lb.setAttribute("data-reading","");
-    lb.innerHTML='<button class="x" aria-label="닫기">×</button><img alt="">';
+    lb.innerHTML='<button class="x" aria-label="닫기">×</button><div class="reader-photo"><img alt=""></div>';
     document.body.appendChild(lb);
     lb.onclick=e=>{ if(e.target===lb||e.target.classList.contains("x")) lb.classList.remove("on"); };
   }
   document.querySelectorAll(".abody img").forEach(im=>{
     im.style.cursor="zoom-in";
-    im.onclick=()=>{ lb.querySelector("img").src=im.src; lb.classList.add("on"); };
+    im.onclick=()=>{
+      const photo=lb.querySelector("img");
+      photo.alt=im.alt||""; photo.src=im.src; lb.classList.add("on");
+    };
   });
 }
 
@@ -4139,6 +4187,7 @@ function renderNav(){
 }
 function go(k){ location.hash = "#"+k; }
 function onHash(){
+  document.getElementById("alb")?.classList.remove("on");
   if(route==="write" && ED.dirty && !ED.loading && edBody()){clearTimeout(window.__edT);edAutoSave();}
   if(route==="write")++edSid;
   const h=(location.hash||"#home").slice(1);
@@ -5918,6 +5967,7 @@ const PAGES = {home:pageHome, ask:pageAsk, questions:pageQuestions, stories:page
                 /* V3.5.4 — 투자 철학 전용 주소 (#philosophy) */
                 philosophy:pagePhil};
 function draw(){
+  syncReaderMark();
   $("#view").innerHTML = (PAGES[route]||pageHome)();
   bind();
   hydrateImages();
