@@ -559,7 +559,7 @@
   :is(#abody,.art-cover,.phil-intro,.phil-list,.arc-lessons,.reader-photo)::after{
     content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
     -webkit-user-select:none;user-select:none;
-    background-image:var(--reader-tile,none);background-repeat:repeat;
+    background-image:url("data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22276%22%20height%3D%22316%22%20viewBox%3D%220%200%20276%20316%22%3E%3Cg%20text-anchor%3D%22middle%22%20fill%3D%22%23758397%22%20font-family%3D%22Apple%20SD%20Gothic%20Neo%2CMalgun%20Gothic%2CNoto%20Sans%20CJK%20KR%2Csans-serif%22%20font-size%3D%2214%22%20font-weight%3D%22600%22%3E%3Ctext%20transform%3D%22translate(69%2079)%20rotate(-18)%22%3E%EA%B2%A8%EC%9A%B8%EC%9E%A0%20%EC%98%A4%ED%94%BC%EB%8B%88%EC%96%B8%3C%2Ftext%3E%3Ctext%20transform%3D%22translate(207%20237)%20rotate(-18)%22%3E%EA%B2%A8%EC%9A%B8%EC%9E%A0%20%EC%98%A4%ED%94%BC%EB%8B%88%EC%96%B8%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E");background-repeat:repeat;
     background-position:center -13px;background-size:276px 316px;
     opacity:.15;-webkit-print-color-adjust:exact;print-color-adjust:exact
   }
@@ -945,7 +945,7 @@ const AUTH = {
     if(!SB) return "demo";
     const { data } = await SB.auth.getSession();
     this.session = data.session;                                 // 기존 세션이 있으면 재사용
-    SB.auth.onAuthStateChange((_e,s)=>{ this.session = s; syncReaderMark(); });
+    SB.auth.onAuthStateChange((_e,s)=>{ this.session = s; });
     if(!this.session){                                           // 없을 때만 새로 만듭니다
       const { data:a, error } = await SB.auth.signInAnonymously();
       if(error) return "error:"+error.message;
@@ -4086,37 +4086,6 @@ async function arcAct(act,el){
   }
   return false;
 }
-/* 회원 코드 규칙은 서버에서도 같은 계산으로 대조 가능합니다.
-   upper(left(encode(sha256(convert_to('winter-reader-v1|' || user_id::text,'UTF8')),'hex'),10))
-   원본 회원 ID, 닉네임, 이메일은 화면에 삽입하거나 복제하지 않습니다. */
-let markedUser=null;
-function readerTile(code){
-  const stamp=(x,y)=>'<g transform="translate('+x+' '+y+') rotate(-18)">'+
-    '<text y="-3" font-family="Apple SD Gothic Neo,Malgun Gothic,Noto Sans CJK KR,sans-serif" font-size="13" font-weight="600">겨울잠 오피니언</text>'+
-    '<text y="14" font-family="Menlo,Consolas,monospace" font-size="13" font-weight="600" letter-spacing="1">'+code+'</text></g>';
-  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="276" height="316" viewBox="0 0 276 316">'+
-    '<g text-anchor="middle" fill="#758397">'+stamp(69,79)+stamp(207,237)+'</g></svg>';
-  return 'url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'")';
-}
-async function syncReaderMark(){
-  const uid=live?AUTH.uid():null;
-  if(markedUser===uid)return;
-  markedUser=uid;
-  const overlay=document.getElementById("alb");
-  if(overlay){overlay.classList.remove("on");overlay.querySelector("img")?.removeAttribute("src");}
-  const style=document.body.style;
-  style.removeProperty("--reader-tile");
-  if(!uid)return;
-  try{
-    const data=new TextEncoder().encode("winter-reader-v1|"+uid);
-    const bytes=new Uint8Array(await crypto.subtle.digest("SHA-256",data));
-    if(markedUser!==uid||AUTH.uid()!==uid)return;
-    const code=Array.from(bytes.slice(0,5),x=>x.toString(16).padStart(2,"0")).join("").toUpperCase();
-    style.setProperty("--reader-tile",readerTile(code.slice(0,5)+"-"+code.slice(5)));
-  }catch{
-    if(markedUser===uid)style.setProperty("--reader-tile",readerTile(""));
-  }
-}
 /* 본문 사진 확대 */
 function arcLightbox(){
   let lb=$("#alb");
@@ -5967,7 +5936,6 @@ const PAGES = {home:pageHome, ask:pageAsk, questions:pageQuestions, stories:page
                 /* V3.5.4 — 투자 철학 전용 주소 (#philosophy) */
                 philosophy:pagePhil};
 function draw(){
-  syncReaderMark();
   $("#view").innerHTML = (PAGES[route]||pageHome)();
   bind();
   hydrateImages();
