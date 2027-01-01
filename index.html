@@ -733,6 +733,13 @@
   .arc-subject p{font-size:15px;color:var(--body);margin:5px 0 8px;line-height:1.6}
   .arc-subject .arc-more{font-size:14px;color:#18634e;font-weight:650;text-decoration:underline;text-underline-offset:4px}
   .arc-help{font-size:14px;gap:10px 22px;flex-wrap:wrap;padding:20px 0}
+  .first-three{margin:0 0 20px;border-top:2px solid var(--navy);border-bottom:1px solid var(--line);word-break:keep-all;overflow-wrap:anywhere}
+  .first-three h2{margin:14px 0 6px;font-size:17px;font-weight:750;color:var(--navy)}
+  .first-three a{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:9px;min-height:46px;padding:10px 0;text-decoration:none;line-height:1.5;font-size:15px;font-weight:600;color:var(--navy)}
+  .first-three a+a{border-top:1px solid var(--line)}
+  .first-three a:hover{text-decoration:underline;text-underline-offset:4px}
+  .first-three span{color:#795b1a;font-size:14px;font-weight:700}
+  .first-three i{font-style:normal;color:#23554c}
   .arc-lessons h2{font-size:17px;letter-spacing:-.02em;margin:29px 0 0;padding-bottom:10px;border-bottom:1px solid var(--navy)}
   .arc-lessons a{display:grid;grid-template-columns:31px minmax(0,1fr);gap:8px;padding:18px 0;border-bottom:1px solid var(--line);line-height:1.5}
   .arc-lessons b{font-size:17px;letter-spacing:-.015em}
@@ -1414,7 +1421,8 @@ const ARC_BUCKET = "archive";          /* 후기 사진(community)과 분리합�
 /* 저장된 분류 키와 글 주소는 그대로 유지합니다. */
 const SUBJECTS=[["recipe","주식","chart"],["strategy","부동산","home"],["principle","월급관리(가계부 작성)","book"]];
 const CATS=[...SUBJECTS,["notice","이용 안내","flag"]];
-const topicOrder={recipe:[6,25,5,21,24,12,19,26,14,18,27,8,7,17,16],strategy:[10,28,20,29,30,11,22,31],principle:[4,32,15,9,13],notice:[1,23,2,3]};
+const firstThree=[33,25,34];
+const topicOrder={recipe:[...firstThree,6,5,21,24,12,19,26,14,18,27,8,7,17,16],strategy:[10,28,20,29,30,11,22,31],principle:[4,32,15,9,13],notice:[1,23,2,3]};
 function articleNumber(p){return Number((/^(\d+)\./.exec(p.title||"")||[])[1]);}
 function articleName(p){return (p.title||"").replace(/^\d+\.\s*/,"");}
 function readingRows(rows){
@@ -1791,6 +1799,22 @@ function secBlk(title,sub,rows,href,asRow){
 }
 
 /* ── 1. 아카이브 홈 ── */
+let homeReading=[];
+async function loadHomeReading(){
+  homeReading=[];
+  if(!live) return;
+  try{
+    const r=await page("v_post_list",{q:"category=eq.recipe&status=eq.published",
+      select:"id,title,category",order:"publish_at.asc,id.asc",limit:60});
+    homeReading=r.rows;
+  }catch(e){ homeReading=[]; }
+}
+function firstThreeLinks(rows){
+  const posts=firstThree.map(n=>rows.find(p=>p.category==="recipe"&&articleNumber(p)===n)).filter(Boolean);
+  if(!posts.length)return "";
+  return '<section class="first-three"><h2>먼저 읽는 투자 상식</h2>'+
+    posts.map(p=>'<a href="#p/'+esc(p.id)+'"><span>'+articleNumber(p)+'.</span><b>'+esc(articleName(p))+'</b><i aria-hidden="true">→</i></a>').join("")+'</section>';
+}
 function pageArcHome(){
   if(!A.homeLoaded) return '<div class="page"><div class="empty slim">불러오는 중입니다…</div></div>';
   const intro=A.home.notice, first=intro[0];
@@ -1810,9 +1834,10 @@ function pageArcHome(){
   const quick={recipe:[16,"7가지 포트폴리오 비교"],strategy:[11,"갈아타기 비용 계산"],principle:[15,"가계부 양식 복사하기"]};
   return '<div class="page arc-start"><div class="arc-lead"><h1 class="ph">겨울잠 투자 아카이브</h1>'+
     '<a href="#c/all">전체 글 검색</a></div>'+
+    firstThreeLinks(A.home.topics.find(t=>t.cat==="recipe")?.rows||[])+
     (first?'<div class="arc-intro">'+svg("flag",16)+(first.pinned?'<b>고정</b>':'')+postLink(first,null,"")+'</div>':'')+
     A.home.topics.map(t=>{
-      const starter=t.rows[0], [no,label]=quick[t.cat];
+      const starter=t.cat==="recipe"?t.rows.find(p=>!firstThree.includes(articleNumber(p))):t.rows[0], [no,label]=quick[t.cat];
       const more=t.rows.find(p=>articleNumber(p)===no && p!==starter);
       return '<section class="arc-subject"><h2><a href="#c/'+t.cat+'">'+svg(t.icon,21)+esc(catOf(t.cat))+
         '<span>전체 '+fmtN(t.total)+'편  →</span></a></h2>'+
@@ -1823,7 +1848,7 @@ function pageArcHome(){
       (intro.length>4?'<a href="#c/notice">안내 전체 보기</a>':'')+'</div>':'')+toolBlk+'</div>';
 }
 function studyList(rows,cat,sections){
-  const labels={6:"처음 시작할 때",24:"사고팔 때",18:"계좌와 세금",8:"다른 구성과 비교할 때"};
+  const labels={33:"먼저 읽는 투자 상식",6:"처음 시작할 때",24:"사고팔 때",18:"계좌와 세금",8:"다른 구성과 비교할 때"};
   return '<div class="arc-lessons">'+rows.map((p,i)=>{
     const no=articleNumber(p), label=sections&&cat==="recipe"?labels[no]:null;
     return (label?'<h2>'+esc(label)+'</h2>':'')+
@@ -3286,6 +3311,7 @@ function pageHome(){
     (live?'':'<div class="banner">데모 모드입니다. 아래 내용은 예시이며 실제 데이터가 아닙니다.</div>')+
     '<div class="hero2"><div><h1 class="ph">커뮤니티 홈</h1>'+
     '<p class="psub">질문을 남기고, 서로 답하고, 후기를 나누는 공간입니다.</p></div></div>'+
+    firstThreeLinks(homeReading)+
     '<div class="acts">'+
       '<a class="act" href="#ask">'+svg("pen",20)+'<b>질문 남기기</b><span>겨울잠에게 직접 묻기</span></a>'+
       '<a class="act" href="#stories">'+svg("chat",20)+'<b>회원끼리 이야기</b><span>토론·경험·복기 나누기</span></a>'+
@@ -5641,7 +5667,7 @@ async function load(silent, force){
     }
     if(route==="home"){
       await Promise.all([
-        fetchStats(), fetchNotices(),
+        fetchStats(), fetchNotices(), loadHomeReading(),
         fetchList("hq","v_question_list","", QSORT.hot, false, 4),
         fetchList("hs","v_story_list","", SSORT.new, false, 3),
         fetchList("hv","reviews","approved=eq.true", RSORT.new, false, 2)
