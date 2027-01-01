@@ -535,9 +535,23 @@
   .art-cover{border-radius:var(--r-lg);overflow:hidden;margin:0 0 24px;background:var(--ivory-2)}
   .art-cover img{width:100%;display:block}
   .toc{background:var(--white);border:1px solid var(--line-2);border-left:3px solid var(--gold);border-radius:var(--r-sm);padding:14px 16px;margin:0 0 26px}
-  .toc b{font-size:12px;color:var(--muted);letter-spacing:.06em;display:block;margin-bottom:7px}
-  .toc a{display:block;font-size:13.5px;color:var(--body);text-decoration:none;padding:3px 0}
-  .toc a.d2{padding-left:14px;font-size:13px;color:var(--muted)}
+  .toc-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 12px;margin-bottom:7px}
+  .toc-head b{font-size:13px;color:var(--navy)}
+  .toc-head span{font-size:12px;color:#5b6471}
+  .toc button{display:block;width:100%;appearance:none;border:0;background:transparent;color:var(--body);
+    font-size:14px;line-height:1.55;text-align:left;cursor:pointer;word-break:keep-all;overflow-wrap:anywhere;padding:5px 0}
+  .toc button.d2{padding-left:15px;font-size:13.5px;color:#5b6471}
+  .toc button:hover,.toc button:focus-visible{color:#18634e;text-decoration:underline;text-underline-offset:3px}
+  .toc button:focus-visible,#abody [tabindex="-1"]:focus-visible{outline:2px solid #18634e;outline-offset:3px}
+  @media(pointer:coarse){.toc button{min-height:44px}}
+  @media(prefers-reduced-motion:no-preference){
+    #abody .toc-landed{animation:tocLanding 1.4s ease-out}
+    @keyframes tocLanding{0%,25%{background:var(--gold-soft)}100%{background:transparent}}
+  }
+  /* 읽기 전용 영역에만 적용합니다. 글 편집, 댓글 및 양식 복사 버튼은 해당하지 않습니다. */
+  [data-reading],[data-reading] *{-webkit-user-select:none;user-select:none}
+  [data-reading] img,[data-reading] a,a[data-reading]{-webkit-user-drag:none}
+  [data-reading] img{-webkit-touch-callout:none}
   .abody{font-size:16.5px;line-height:1.85;color:#28303D;overflow-wrap:anywhere}
   .abody h2{font-size:20px;margin:36px 0 12px;font-weight:700;letter-spacing:-.01em;line-height:1.4;scroll-margin-top:70px}
   .abody h3{font-size:17px;margin:28px 0 9px;font-weight:650;scroll-margin-top:70px}
@@ -1987,7 +2001,7 @@ function bmBtnA(id){
          '" aria-label="저장" aria-pressed="'+A.marked.has(id)+'">'+svg("bmk",15)+'</button>';
 }
 function pCard(p){
-  return '<a class="pcard" href="#p/'+p.id+'">'+coverTag(p)+
+  return '<a class="pcard" data-reading href="#p/'+p.id+'">'+coverTag(p)+
     '<div class="bd"><span class="cat">'+esc(catOf(p.category))+
       (p.pinned?' <span class="pin">상단 고정</span>':'')+'</span>'+
     '<h4>'+esc(p.title)+'</h4>'+
@@ -1995,7 +2009,7 @@ function pCard(p){
     '<div class="amt">'+metaOf(p)+bmBtnA(p.id)+'</div></div></a>';
 }
 function pRow(p,lite){
-  return '<a class="prow'+(lite?" lite":"")+'" href="#p/'+p.id+'">'+coverTag(p)+
+  return '<a class="prow'+(lite?" lite":"")+'" data-reading href="#p/'+p.id+'">'+coverTag(p)+
     '<div class="bd"><h4>'+(p.pinned?'<span class="pin">고정</span> ':'')+esc(p.title)+'</h4>'+
     (p.excerpt?'<p class="ex">'+esc(p.excerpt)+'</p>':'')+
     '<div class="amt">'+esc(catOf(p.category))+'</div></div>'+
@@ -2017,7 +2031,7 @@ function firstThreeLinks(rows){
   if(A.phil.error)return philError();
   const posts=A.phil.rows.filter(p=>p.philLead);
   if(!posts.length)return "";
-  return '<section class="first-three"><h2>먼저 읽는 투자 철학</h2>'+
+  return '<section class="first-three" data-reading><h2>먼저 읽는 투자 철학</h2>'+
     posts.map((p,i)=>'<a href="#p/'+esc(p.id)+'"><span>'+String(i+1).padStart(2,'0')+'.</span><b>'+esc(articleName(p))+'</b><i aria-hidden="true">→</i></a>').join("")+
     '<a class="ft-all" href="#philosophy">투자 철학 전체 보기<i aria-hidden="true">→</i></a>'+
     '</section>';
@@ -2030,7 +2044,7 @@ function pagePhil(){
   if(!A.philLoaded) return '<div class="page"><div class="empty slim">불러오는 중입니다…</div></div>';
   const rows = A.phil.rows;
   const body = rows.length
-    ? '<ol class="phil-list">'+rows.map((p,i)=>
+    ? '<ol class="phil-list" data-reading>'+rows.map((p,i)=>
         '<li><a href="#p/'+esc(p.id)+'">'+
           '<span class="phil-no">'+String(i+1).padStart(2,"0")+'</span>'+
           '<span class="phil-body"><b>'+esc(articleName(p))+'</b>'+
@@ -2040,10 +2054,10 @@ function pagePhil(){
   return '<div class="page phil">'+
     '<header class="phil-h"><p class="phil-kicker">겨울잠 투자 아카이브</p>'+
       '<h1 class="ph">투자 철학</h1>'+
-      '<div class="phil-intro">'+PHIL.intro.map((t,i)=>i===3?'<p><strong>'+esc(t)+'</strong></p>':'<p>'+esc(t)+'</p>').join("")+'</div>'+
+      '<div class="phil-intro" data-reading>'+PHIL.intro.map((t,i)=>i===3?'<p><strong>'+esc(t)+'</strong></p>':'<p>'+esc(t)+'</p>').join("")+'</div>'+
     '</header>'+
     '<div class="phil-sec"><h2>'+(rows.filter(p=>p.philLead).length===5?'처음 오셨다면 이 다섯 편부터 읽어보세요.':'처음 읽는 투자 철학')+'</h2>'+body+
-    (rows.some(p=>p.philLead)?'<p class="phil-note">목돈 투자와 월급 투자 비교에는 1993년 2월부터 2026년 12월까지의 SPY 자료를 사용했습니다. 대기자금 이자는 0%로 가정했습니다. 비교 구간이 서로 겹치므로 과거에 앞선 비율을 미래의 성공 확률로 볼 수는 없습니다.</p>':'')+'</div>'+
+    (rows.some(p=>p.philLead)?'<p class="phil-note" data-reading>목돈 투자와 월급 투자 비교에는 1993년 2월부터 2026년 12월까지의 SPY 자료를 사용했습니다. 대기자금 이자는 0%로 가정했습니다. 비교 구간이 서로 겹치므로 과거에 앞선 비율을 미래의 성공 확률로 볼 수는 없습니다.</p>':'')+'</div>'+
     '<div class="phil-foot"><a href="#c/all">전체 글 검색</a>'+
       '<a href="#c/recipe">주식 전체 보기</a><a href="#archive">아카이브 홈</a></div>'+
   '</div>';
@@ -2069,7 +2083,7 @@ function pageArcHome(){
   return '<div class="page arc-start"><div class="arc-lead"><h1 class="ph">겨울잠 투자 아카이브</h1>'+
     '<a href="#c/all">전체 글 검색</a></div>'+
     firstThreeLinks(A.home.topics.find(t=>t.cat==="recipe")?.rows||[])+
-    (first?'<div class="arc-intro">'+svg("flag",16)+(first.pinned?'<b>고정</b>':'')+postLink(first,null,"")+'</div>':'')+
+    (first?'<div class="arc-intro" data-reading>'+svg("flag",16)+(first.pinned?'<b>고정</b>':'')+postLink(first,null,"")+'</div>':'')+
     A.home.topics.map(t=>{
       /* 투자 철학은 전용 화면으로 보내고, 첫 글과 편수만 보여 줍니다.
          quick 에 없는 주제도 있으므로 기본값을 둡니다. */
@@ -2077,7 +2091,7 @@ function pageArcHome(){
       const starter=t.cat==="recipe"?t.rows.find(p=>!A.phil.rows.some(x=>x.id===p.id)):t.rows[0];
       const [no,label]=quick[t.cat]||[null,null];
       const more=no?t.rows.find(p=>articleNumber(p)===no && p!==starter && !A.phil.rows.some(x=>x.id===p.id)):null;
-      return '<section class="arc-subject"><h2><a href="'+href+'">'+svg(t.icon,21)+esc(catOf(t.cat))+
+      return '<section class="arc-subject" data-reading><h2><a href="'+href+'">'+svg(t.icon,21)+esc(catOf(t.cat))+
         '<span>전체 '+fmtN(t.total)+'편  →</span></a></h2>'+
         (t.cat==="philosophy"
           ? '<p>'+esc(PHIL.intro.slice(-2).join(" "))+'</p>'+
@@ -2091,7 +2105,7 @@ function pageArcHome(){
 }
 function studyList(rows,cat,sections){
   const labels={33:"먼저 읽는 투자 상식",6:"처음 시작할 때",24:"사고팔 때",18:"계좌와 세금",8:"다른 구성과 비교할 때"};
-  return '<div class="arc-lessons">'+rows.map((p,i)=>{
+  return '<div class="arc-lessons" data-reading>'+rows.map((p,i)=>{
     const no=articleNumber(p), label=sections&&cat==="recipe"?labels[no]:null;
     return (label?'<h2>'+esc(label)+'</h2>':'')+
       '<a href="#p/'+esc(p.id)+'"><span class="arc-num">'+(p.title.match(/^\d+\./)?.[0]||"→")+'</span><span>'+
@@ -2174,19 +2188,20 @@ function pageArcPost(){
   const FI={pdf:"PDF",xlsx:"XLS",xls:"XLS",csv:"CSV",zip:"ZIP"};
   const kb=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
   return '<div class="page"><div class="art">'+
-   '<header class="art-h"><a class="cat" href="#c/'+esc(p.category)+'">'+esc(catOf(p.category))+' 전체 보기</a>'+
+   '<header class="art-h" data-reading><a class="cat" href="#c/'+esc(p.category)+'">'+esc(catOf(p.category))+' 전체 보기</a>'+
      (p.status!=="published"?' <span class="st-tag '+st[1]+'">'+st[0]+'</span>':'')+
      '<h1>'+esc(p.title)+'</h1>'+
      '<div class="by"><b>겨울잠</b><span>'+dOnly(p.publish_at||p.created_at)+' 발행</span>'+
      (p.updated_at && dOnly(p.updated_at)!==dOnly(p.created_at)?'<span>'+dOnly(p.updated_at)+' 수정</span>':'')+
      '<span>조회 '+fmtN(p.views)+'</span><span>공감 '+fmtN(p.likes)+'</span></div></header>'+
-   (p.cover_path?'<div class="art-cover"><img data-apath="'+esc(p.cover_path)+'" alt=""></div>':'')+
-   (!p.pinned && B.toc.length>=3?'<nav class="toc"><b>이 글의 차례</b>'+
-     B.toc.map(t=>'<a href="#'+'" data-act="a-toc" data-v="'+t.id+'"'+(t.d===2?' class="d2"':'')+'>'+
-       esc(t.t)+'</a>').join("")+'</nav>':'')+
+   (p.cover_path?'<div class="art-cover" data-reading><img data-apath="'+esc(p.cover_path)+'" alt=""></div>':'')+
+   (!p.pinned && B.toc.length>=3?'<nav class="toc" aria-label="이 글의 차례" data-reading>'+
+     '<div class="toc-head"><b>이 글의 차례</b><span>누르면 해당 문단으로 이동합니다.</span></div>'+
+     B.toc.map(t=>'<button type="button" data-act="a-toc" data-v="'+t.id+'" aria-controls="'+t.id+'"'+(t.d===2?' class="d2"':'')+'>'+
+       esc(t.t)+'</button>').join("")+'</nav>':'')+
    (p.category==="principle"&&articleNumber(p)===15&&B.html.includes("<blockquote")?
      '<button type="button" class="btn arc-copy" data-act="a-template">가계부 양식 전체 복사</button>':'')+
-   '<div class="abody" id="abody">'+B.html+'</div>'+
+   '<div class="abody" id="abody" data-reading>'+B.html+'</div>'+
    (A.files.length?'<div class="files"><div class="afh">첨부 자료 '+A.files.length+'개</div>'+
      A.files.map(f=>'<button class="fi" data-act="a-file" data-id="'+f.id+'">'+
        '<span class="ic">'+(FI[(f.ext||"").toLowerCase()]||"FILE")+'</span>'+
@@ -2211,7 +2226,7 @@ function pageArcPost(){
      '<div class="row" style="justify-content:flex-end;margin-top:8px;gap:8px">'+
        '<input class="inp" id="a-cnick" placeholder="닉네임 (선택)" style="max-width:160px" value="'+esc(myNick||"")+'">'+
        '<button class="btn sm" data-act="a-csend">댓글 등록</button></div></section>'+
-   (A.nav&&(A.nav.prev||A.nav.next)?'<div class="pn">'+
+   (A.nav&&(A.nav.prev||A.nav.next)?'<div class="pn" data-reading>'+
      (A.nav.prev?'<a href="#p/'+A.nav.prev.id+'"><div class="d">이전 글</div><div class="t">'+esc(A.nav.prev.title)+'</div></a>':'<span></span>')+
      (A.nav.next?'<a class="nx" href="#p/'+A.nav.next.id+'"><div class="d">다음 글</div><div class="t">'+esc(A.nav.next.title)+'</div></a>':'<span></span>')+
      '</div>':'')+
@@ -3517,6 +3532,57 @@ async function edReload(id){
   await loadArc();
   draw();
 }
+/* 차례는 게시물 주소를 바꾸지 않습니다. 그림이 늦게 뜨면 위치만 보정하고,
+   독자가 다시 움직이면 즉시 보정을 멈춥니다. */
+let stopSectionJump=()=>{};
+function jumpToSection(id){
+  stopSectionJump();
+  const post=openP;
+  const find=()=>document.getElementById("abody")?.querySelector("h2#"+id+",h3#"+id);
+  const heading=find();
+  if(!heading)return;
+  heading.tabIndex=-1;
+  heading.focus({preventScroll:true});
+  heading.scrollIntoView({block:"start",behavior:"instant"});
+  heading.classList.add("toc-landed");
+  heading.addEventListener("animationend",()=>heading.classList.remove("toc-landed"),{once:true});
+  if(!window.ResizeObserver)return;
+  const events=["pointerdown","touchstart","wheel","keydown","hashchange"];
+  const end=()=>{
+    observer.disconnect(); clearTimeout(timer);
+    for(const name of events)window.removeEventListener(name,end,true);
+    stopSectionJump=()=>{};
+  };
+  const observer=new ResizeObserver(()=>{
+    const target=route==="post" && openP===post && find();
+    if(!target){end();return;}
+    target.scrollIntoView({block:"start",behavior:"instant"});
+  });
+  const timer=setTimeout(end,7000);
+  stopSectionJump=end;
+  for(const name of events)window.addEventListener(name,end,{capture:true,passive:true});
+  observer.observe($("#view"));
+}
+
+/* 본문과 글 소개에서만 선택·끌어내기·범위 복사를 제한합니다. */
+const readingArea="[data-reading]";
+const canEditHere=el=>el?.isContentEditable||el?.closest?.("input,textarea,select");
+for(const name of ["selectstart","dragstart","contextmenu"]){
+  document.addEventListener(name,e=>{
+    const el=e.target.nodeType===1?e.target:e.target.parentElement;
+    if(!el?.closest(readingArea)||canEditHere(el))return;
+    if(name!=="contextmenu"||el.closest("img"))e.preventDefault();
+  });
+}
+document.addEventListener("copy",e=>{
+  if(canEditHere(e.target)||canEditHere(document.activeElement))return;
+  const selection=window.getSelection();
+  if(!selection||selection.isCollapsed)return;
+  for(const area of document.querySelectorAll(readingArea)){
+    if(selection.containsNode(area,true)){e.preventDefault();return;}
+  }
+});
+
 async function arcAct(act,el){
   const id=el.dataset.id, v=el.dataset.v;
   switch(act){
@@ -3529,14 +3595,21 @@ async function arcAct(act,el){
                     await loadArc(); draw(); return true;
     case "m-search":mQ=(($("#m-q")||{}).value||"").trim(); A.manage.page=0;
                     await loadManage(); draw(); return true;
-    case "a-toc": { const t=document.getElementById(v); if(t) t.scrollIntoView({behavior:"smooth",block:"start"}); return true; }
+    case "a-toc": jumpToSection(v); return true;
     case "a-template": {
       const txt=Array.from(document.querySelectorAll("#abody blockquote"),q=>
         (q.previousElementSibling?.tagName==="H2"?q.previousElementSibling.textContent+"\n":"")+q.innerText).join("\n\n");
       if(!txt) return true;
       try{ await navigator.clipboard.writeText(txt); toast("가계부 양식을 복사했습니다. 메모장에 붙여 넣으세요."); }
-      catch(e){const range=document.createRange();range.selectNodeContents($("#abody"));const sel=window.getSelection();
-        sel.removeAllRanges();sel.addRange(range);toast("본문을 선택했습니다. 복사해 주세요.");}
+      catch(e){
+        let box=$("#template-text");
+        if(!box){
+          box=document.createElement("textarea"); box.id="template-text"; box.className="inp";
+          box.rows=6; box.readOnly=true; box.setAttribute("aria-label","복사할 가계부 양식");
+          el.after(box);
+        }
+        box.value=txt; box.focus(); box.select(); toast("양식만 선택했습니다. 복사해 주세요.");
+      }
       return true; }
     case "a-copy": {
       const url=location.href.split("#")[0]+"#p/"+id;
@@ -4002,7 +4075,7 @@ async function arcAct(act,el){
 /* 본문 사진 확대 */
 function arcLightbox(){
   let lb=$("#alb");
-  if(!lb){ lb=document.createElement("div"); lb.id="alb"; lb.className="lightbox";
+  if(!lb){ lb=document.createElement("div"); lb.id="alb"; lb.className="lightbox"; lb.setAttribute("data-reading","");
     lb.innerHTML='<button class="x" aria-label="닫기">×</button><img alt="">';
     document.body.appendChild(lb);
     lb.onclick=e=>{ if(e.target===lb||e.target.classList.contains("x")) lb.classList.remove("on"); };
