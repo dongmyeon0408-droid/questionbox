@@ -899,6 +899,109 @@
     #alb .wide-actions{padding:4px 6px max(4px,env(safe-area-inset-bottom))}
     #alb .wide-actions button{min-height:36px}
   }
+  /* 게시글 열람 화면. 편집기와 저장된 본문에는 적용하지 않습니다. */
+  .pn .t,.pcard h4{display:block;overflow:visible;overflow-wrap:anywhere;-webkit-line-clamp:unset}
+  .tw-tools,.figure-open{display:none}
+  #abody table{font-variant-numeric:tabular-nums;line-height:1.55}
+  #abody .tw{overscroll-behavior-x:contain;position:relative}
+  #abody .tw:not(.stacked) .unit-cell{white-space:nowrap}
+  #abody .tw:not(.stacked) :is(th,td){overflow-wrap:normal}
+  #abody .tw:not(.stacked) :is(th,td).long-cell{overflow-wrap:anywhere;min-width:7em}
+  #abody .tw.has-scroll:not(.stacked) :is(th,td).pin-field{
+    position:sticky;left:0;background:#f2f5f7;color:#142e46;box-shadow:1px 0 #cbd5df,inset 1px 0 #d7dfe6;
+  }
+  #abody .tw.has-scroll:not(.stacked) th.pin-field{background:#e5ebf0}
+  #abody .tw-tools:not([hidden]){
+    display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    margin:0 0 6px;font-size:14px;line-height:1.4;color:#485a6a
+  }
+  #abody .tw-tools button,#abody .figure-open{
+    align-items:center;justify-content:center;gap:6px;color:#145b4c;background:white;
+    border:1px solid #bccdc6;border-radius:8px;font:600 14px/1.35 var(--sans);
+    padding:7px 12px;min-height:44px;cursor:pointer
+  }
+  #abody .tw-tools button:focus-visible,#abody .tw:focus-visible,#abody .figure-open:focus-visible{
+    outline:2px solid #18634e;outline-offset:2px
+  }
+  #abody .tw.stacked{border:0;overflow:visible}
+  #abody .tw.stacked :is(table,tbody,tr){display:block;min-width:0;width:100%}
+  #abody .tw.stacked thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #abody .tw.stacked tbody tr{border-top:2px solid #405a70;margin-bottom:16px;background:white}
+  #abody .tw.stacked td{
+    display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);text-align:right;
+    padding:10px;gap:12px;border:0;border-bottom:1px solid #dce2e6;
+    font-size:16px;color:#172c3d;overflow-wrap:anywhere;align-items:baseline
+  }
+  #abody .tw.stacked td::before{content:attr(data-field);font-size:15px;color:#485a6a;text-align:left;font-weight:500}
+  #abody .tw.stacked td:first-child{background:#ebf0f4;font-weight:700}
+  #abody .tw.stacked .cell-content{min-width:0}
+  #alb .pan-hint{display:none}
+  @media(max-width:860px){
+    .art-h[data-reading] h1{font-size:clamp(22px,6vw,25px);line-height:1.42;letter-spacing:-.03em;text-wrap:balance}
+    .art-h[data-reading] h1 .title-detail{display:block;font-size:17px;line-height:1.55;margin-top:6px;color:#36566e;font-weight:600;letter-spacing:-.015em}
+    .art-h .by{font-size:13px;gap:4px 10px;color:#576674}
+    .art-h a.cat{display:inline-block;line-height:1.6;padding:6px 0;font-size:15px}
+    .toc{padding:14px}
+    .toc-head b{font-size:16px}
+    .toc-head span{font-size:13px;line-height:1.55}
+    .toc button{font-size:16px;min-height:44px;padding:9px 0}
+    .toc button+button{border-top:1px solid var(--line-2)}
+    .toc button.d2{font-size:15px}
+    #abody{font-size:clamp(17px,5vw,18px);line-height:1.8;letter-spacing:-.012em}
+    #abody h2,#abody h3{line-height:1.5;text-wrap:pretty;scroll-margin-top:calc(76px + env(safe-area-inset-top))}
+    #abody h2{font-size:1.19em}
+    #abody h3{font-size:1.08em}
+    #abody :is(p,li,blockquote,.boxed){text-wrap:pretty}
+    #abody blockquote,#abody .boxed{font-size:1em;padding:14px 15px;line-height:1.75}
+    #abody .fs-sm{font-size:16px}
+    #abody a{color:#145b4c;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+    #abody :is(ul,ol){padding-left:1.2em}
+    #abody li{margin-bottom:10px}
+    #abody table{font-size:15px}
+    #abody th,#abody td{padding:10px 7px;letter-spacing:-.015em;font-size:15px;vertical-align:middle}
+    #abody th{color:#193044;background:#eaf0f4}
+    #abody .tw:not(.stacked) tbody tr:nth-child(even){background:#fff}
+    #abody .tw:not(.stacked) table.many td.pin-field{font-weight:600}
+    #abody .tw:not(.stacked) table.many :is(th,td){min-width:5em}
+    #abody .tw:not(.stacked) table.many .pin-field{min-width:4em;max-width:8.5em;white-space:normal;overflow-wrap:anywhere}
+    #abody .tw:not(.stacked) table.many.roomy-key .pin-field{min-width:min(8.4em,36vw)}
+    #abody figcaption{font-size:15px;line-height:1.55;text-align:left;text-wrap:pretty;color:#475869;margin-top:9px}
+    #abody .figure-open{display:flex;margin:10px auto 0;font-size:15px}
+    .pn .t,.first-three a,.prow h4,.pcard h4{font-size:16px;line-height:1.55}
+    .pn .d,.pcard .cat,.prow .amt,.pcard .amt{font-size:13px;color:#576674}
+    .pcard .amt{flex-wrap:wrap;gap:4px 8px}
+    .prow .ex,.pcard .ex{font-size:15px;line-height:1.6}
+    :is(.first-three,.phil-body,.arc-lessons) b .title-detail{
+      display:block;font-size:15px;line-height:1.5;color:#34566b;font-weight:600;letter-spacing:-.015em;margin-top:2px;text-wrap:balance
+    }
+    :is(.first-three,.phil-body,.arc-lessons) b{overflow-wrap:anywhere}
+    .phil-intro p,.phil-body b,.arc-lessons b{font-size:17px}
+    .phil-note,.phil-lead,.arc-lessons small,.arc-help,.arc-subject .arc-more{font-size:15px}
+    .art .abtn{min-height:44px;font-size:14px}
+    .art :is(textarea,input){font-size:16px}
+    #alb .x{width:44px;height:44px;top:calc(6px + env(safe-area-inset-top))}
+    #alb .wide-actions{font-size:15px}
+    #alb .wide-actions button{min-height:44px}
+    #alb .pan-hint:not([hidden]){display:block;position:absolute;left:calc(14px + env(safe-area-inset-left));top:calc(18px + env(safe-area-inset-top));color:#e5eefa;font-size:14px;line-height:1.4;pointer-events:none}
+  }
+  @media(max-width:760px){
+    .botnav a{font-size:12px;color:#4e5e6d}
+    .botnav{padding-inline:max(4px,env(safe-area-inset-left)) max(4px,env(safe-area-inset-right))}
+    .topbar{padding:calc(9px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 9px max(16px,env(safe-area-inset-left))}
+    .topbar button{min-width:44px;min-height:44px}
+    .page{padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))}
+    main{padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+    html{scroll-padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  }
+  @media(max-width:349px){
+    #abody th,#abody td{padding:9px 5px}
+    #abody .tw.stacked td{gap:7px;padding:9px}
+    .art-h[data-reading] h1 .title-detail{font-size:16px}
+  }
+  @media(max-height:470px) and (orientation:landscape){
+    #alb .pan-hint:not([hidden]){display:none}
+    #alb .wide-frame{margin-inline:max(54px,env(safe-area-inset-left)) max(60px,calc(56px + env(safe-area-inset-right)))}
+  }
 </style>
 </head>
 <body>
@@ -2078,7 +2181,7 @@ function firstThreeLinks(rows){
   const posts=A.phil.rows.filter(p=>p.philLead);
   if(!posts.length)return "";
   return '<section class="first-three" data-reading><h2>먼저 읽는 투자 철학</h2>'+
-    posts.map((p,i)=>'<a href="#p/'+esc(p.id)+'"><span>'+String(i+1).padStart(2,'0')+'.</span><b>'+esc(articleName(p))+'</b><i aria-hidden="true">→</i></a>').join("")+
+    posts.map((p,i)=>'<a href="#p/'+esc(p.id)+'"><span>'+String(i+1).padStart(2,'0')+'.</span><b>'+readerTitle(articleName(p))+'</b><i aria-hidden="true">→</i></a>').join("")+
     '<a class="ft-all" href="#philosophy">투자 철학 전체 보기<i aria-hidden="true">→</i></a>'+
     '</section>';
 }
@@ -2093,7 +2196,7 @@ function pagePhil(){
     ? '<ol class="phil-list" data-reading>'+rows.map((p,i)=>
         '<li><a href="#p/'+esc(p.id)+'">'+
           '<span class="phil-no">'+String(i+1).padStart(2,"0")+'</span>'+
-          '<span class="phil-body"><b>'+esc(articleName(p))+'</b>'+
+          '<span class="phil-body"><b>'+readerTitle(articleName(p))+'</b>'+
           (p.philLead?'<span class="phil-lead">'+esc(p.philLead)+'</span>':'')+
           '</span><i aria-hidden="true">→</i></a></li>').join("")+'</ol>'
     : '<p class="psub">아직 연결된 글이 없습니다.</p>';
@@ -2125,7 +2228,7 @@ function pageArcHome(){
     return p?'<a class="'+cls+'" href="#p/'+esc(p.id)+'">'+esc(label||articleName(p))+'</a>':'';
   }
   /* 주제마다 "바로 써먹을 글" 하나. 없는 주제도 있으므로 반드시 기본값을 둡니다. */
-  const quick={recipe:[16,"7가지 포트폴리오 비교"],strategy:[11,"갈아타기 비용 계산"],principle:[15,"가계부 양식 복사하기"]};
+  const quick={recipe:[16,"15가지 포트폴리오 비교"],strategy:[11,"갈아타기 비용 계산"],principle:[15,"가계부 양식 복사하기"]};
   return '<div class="page arc-start"><div class="arc-lead"><h1 class="ph">겨울잠 투자 아카이브</h1>'+
     '<a href="#c/all">전체 글 검색</a></div>'+
     firstThreeLinks(A.home.topics.find(t=>t.cat==="recipe")?.rows||[])+
@@ -2155,7 +2258,7 @@ function studyList(rows,cat,sections){
     const no=articleNumber(p), label=sections&&cat==="recipe"?labels[no]:null;
     return (label?'<h2>'+esc(label)+'</h2>':'')+
       '<a href="#p/'+esc(p.id)+'"><span class="arc-num">'+(p.title.match(/^\d+\./)?.[0]||"→")+'</span><span>'+
-      '<b>'+esc(articleName(p))+'</b>'+(p.excerpt?'<small>'+esc(p.excerpt)+'</small>':'')+'</span></a>';
+      '<b>'+readerTitle(articleName(p))+'</b>'+(p.excerpt?'<small>'+esc(p.excerpt)+'</small>':'')+'</span></a>';
   }).join("")+'</div>';
 }
 
@@ -2236,7 +2339,7 @@ function pageArcPost(){
   return '<div class="page"><div class="art">'+
    '<header class="art-h" data-reading><a class="cat" href="#c/'+esc(p.category)+'">'+esc(catOf(p.category))+' 전체 보기</a>'+
      (p.status!=="published"?' <span class="st-tag '+st[1]+'">'+st[0]+'</span>':'')+
-     '<h1>'+esc(p.title)+'</h1>'+
+     '<h1>'+readerTitle(p.title)+'</h1>'+
      '<div class="by"><b>겨울잠</b><span>'+dOnly(p.publish_at||p.created_at)+' 발행</span>'+
      (p.updated_at && dOnly(p.updated_at)!==dOnly(p.created_at)?'<span>'+dOnly(p.updated_at)+' 수정</span>':'')+
      '<span>조회 '+fmtN(p.views)+'</span><span>공감 '+fmtN(p.likes)+'</span></div></header>'+
@@ -4392,7 +4495,109 @@ function closeArcViewer(){
   const lb=document.getElementById("alb");
   if(lb)lb.closeViewer();
 }
-function showArcViewer(im,view){
+/* 본문의 원래 표를 유지하고, 열이 화면을 넘어갈 때만 읽기 방식을 선택하게 합니다. */
+let readerObserver;
+function readerTitle(title){
+  const parts=title.match(/^(.*) (\([^()]+\))$/);
+  return parts?esc(parts[1])+' <span class="title-detail">'+esc(parts[2])+'</span>':esc(title);
+}
+function initReading(){
+  const body=document.getElementById("abody");
+  if(!body)return;
+  const tables=new Map();
+  body.querySelectorAll(".tw").forEach((wrap,idx)=>{
+    const table=wrap.querySelector("table");
+    if(!table||!table.rows.length)return;
+    const columns=Array.from(table.rows[0].cells,th=>th.textContent.trim());
+    const simple=table.tHead?.rows.length===1 && columns.length>1 &&
+      columns.every(Boolean) && !table.tFoot &&
+      Array.from(table.rows).every(row=>row.cells.length===columns.length &&
+        Array.from(row.cells).every(cell=>cell.colSpan===1&&cell.rowSpan===1&&(row.rowIndex===0||cell.tagName==="TD")));
+    // 순위·지역 표는 지명으로 행을 구별합니다.
+    const key=columns[0]==="순위"&&columns[1]==="지역"?1:0;
+    if(columns.length>=4)table.classList.add("many");
+    if(simple&&columns.length>=4&&Array.from(table.rows).some(row=>row.cells[key].textContent.trim().length>=7))table.classList.add("roomy-key");
+    for(const row of table.rows){
+      for(const cell of row.cells){
+        const s=cell.textContent.trim();
+        if(cell.cellIndex===key&&simple)cell.classList.add("pin-field");
+        if(s.length<=13&&/^[+−–-]?\d[\d,.~: /%·년월일억천백만원배개곳건회p㎡개월]*$/.test(s))cell.classList.add("unit-cell");
+        else if(/[^\s]{11}/.test(s))cell.classList.add("long-cell");
+        if(row.rowIndex===0&&simple)cell.scope="col";
+      }
+    }
+    const tools=document.createElement("div"),hint=document.createElement("span");
+    tools.className="tw-tools";tools.hidden=true;tools.append(hint);
+    hint.textContent="↔ 좌우로 밀어 보세요";
+    wrap.id="reader-table-"+idx;
+    wrap.before(tools);
+    const check=()=>{
+      const stacked=wrap.classList.contains("stacked");
+      const overflow=!stacked&&wrap.scrollWidth>wrap.clientWidth+1;
+      tools.hidden=!stacked&&!overflow;
+      wrap.classList.toggle("has-scroll",overflow);
+      if(overflow){
+        wrap.tabIndex=0;wrap.setAttribute("role","region");
+        wrap.setAttribute("aria-label","표 "+(idx+1)+", 좌우로 스크롤");
+      }else{
+        wrap.removeAttribute("tabindex");wrap.removeAttribute("role");wrap.removeAttribute("aria-label");
+      }
+    };
+    if(simple){
+      const button=document.createElement("button");
+      button.type="button";button.textContent="세로로 보기";
+      button.setAttribute("aria-controls",wrap.id);
+      tools.append(button);
+      let prepared=false;
+      button.onclick=()=>{
+        if(!prepared){
+          for(const row of table.rows){
+            if(!row.rowIndex)continue;
+            for(const cell of row.cells){
+              const i=cell.cellIndex;
+              // 대출 등 중복 열은 앞의 조건까지 표시합니다.
+              cell.dataset.field=columns.indexOf(columns[i])!==columns.lastIndexOf(columns[i])&&i>0?
+                columns[i-1]+" · "+columns[i]:columns[i];
+              const content=document.createElement("span");
+              content.className="cell-content";
+              content.append(...cell.childNodes);cell.append(content);
+            }
+          }
+          prepared=true;
+        }
+        wrap.scrollLeft=0;
+        const stacked=wrap.classList.toggle("stacked");
+        hint.textContent=stacked?"한 행씩 읽는 중":"↔ 좌우로 밀어 보세요";
+        button.textContent=stacked?"표로 보기":"세로로 보기";
+        check();
+      };
+    }
+    tables.set(wrap,check);
+  });
+  for(const check of tables.values())check();
+  if(tables.size&&window.ResizeObserver){
+    readerObserver=new ResizeObserver(entries=>{
+      for(const {target} of entries)if(target.isConnected)tables.get(target)?.();
+    });
+    for(const wrap of tables.keys())readerObserver.observe(wrap);
+  }
+  if(tables.size)document.fonts?.ready.then(()=>{
+    if(body.isConnected)for(const check of tables.values())check();
+  });
+}
+function addFigureButton(im,view){
+  const figure=im.closest("figure");
+  if(!figure)return;
+  const button=document.createElement("button");
+  button.className="figure-open";button.type="button";
+  button.setAttribute("aria-haspopup","dialog");
+  button.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M7 10h6m-3-3v6"/></svg>그림 크게 보기';
+  button.disabled=!im.naturalWidth;
+  if(button.disabled)im.addEventListener("load",()=>{button.disabled=false;},{once:true});
+  button.onclick=()=>showArcViewer(im,view,button);
+  figure.append(button);
+}
+function showArcViewer(im,view,opener=im,point){
   if(!im.naturalWidth||!im.naturalHeight)return;
   closeArcViewer();
   const lb=document.createElement("div");
@@ -4400,6 +4605,7 @@ function showArcViewer(im,view){
   lb.setAttribute("role","dialog");lb.setAttribute("aria-modal","true");
   lb.setAttribute("aria-label",im.alt||"그림 확대");
   lb.innerHTML='<button type="button" class="x" aria-label="닫기">×</button>'+
+    '<span class="pan-hint" hidden>손가락으로 밀어서 이동</span>'+
     '<div class="wide-frame"><div class="reader-photo"></div></div>'+
     '<div class="wide-actions"><button type="button" class="wide-size">확대</button><button type="button" class="wide-source">원본 보기</button></div>';
   const photo=lb.querySelector(".reader-photo"),frame=lb.querySelector(".wide-frame");
@@ -4407,10 +4613,12 @@ function showArcViewer(im,view){
   const source=lb.querySelector(".wide-source"),x=lb.querySelector(".x");
   const {canvas}=view;
   const img=im.cloneNode(false);
+  img.removeAttribute("role");img.removeAttribute("aria-haspopup");
   img.removeAttribute("id");img.removeAttribute("tabindex");img.removeAttribute("data-apath");img.removeAttribute("title");
   const panel=document.createElement("canvas");panel.setAttribute("aria-hidden","true");
   photo.append(img,panel);
-  let wide=!!canvas, big=false;
+  let wide=!!canvas, big=matchMedia("(max-width:860px)").matches;
+  const hint=lb.querySelector(".pan-hint");
   source.hidden=!canvas;
   const fit=()=>{
     const ratio=wide?16/9:im.naturalWidth/im.naturalHeight;
@@ -4419,6 +4627,7 @@ function showArcViewer(im,view){
     photo.style.width=Math.max(1,Math.floor(big?Math.max(920,limit*1.65):limit))+"px";
     photo.classList.toggle("big",big);
     size.textContent=big?"화면 맞춤":"확대";
+    hint.hidden=!big;
     frame.scrollTop=0;frame.scrollLeft=0;
   };
   const refresh=()=>{
@@ -4437,7 +4646,7 @@ function showArcViewer(im,view){
   lb.closeViewer=()=>{
     window.removeEventListener("resize",fit);
     lb.remove();
-    if(im.isConnected)im.focus({preventScroll:true});
+    if(opener.isConnected)opener.focus({preventScroll:true});
   };
   lb.onclick=e=>{if(e.target===lb||e.target===frame||e.target===x)lb.closeViewer();};
   lb.onkeydown=e=>{
@@ -4453,19 +4662,42 @@ function showArcViewer(im,view){
     }
   };
   document.body.append(lb);refresh();
+  if(big&&point){
+    const r=im.getBoundingClientRect();
+    if(r.width&&r.height){
+      frame.scrollLeft=photo.offsetWidth*(point.clientX-r.left)/r.width-frame.clientWidth/2;
+      frame.scrollTop=photo.offsetHeight*(point.clientY-r.top)/r.height-frame.clientHeight/2;
+    }
+  }
   window.addEventListener("resize",fit);x.focus({preventScroll:true});
 }
+const nativeRatios={
+  "11B.png": "1600 / 1568",
+  "16.png": "1600 / 1560",
+  "16B.png": "1600 / 1778",
+  "20B.png": "1600 / 1648",
+  "entry27-25a.png": "1800 / 3012",
+  "sp500-33-01.png": "1800 / 2619",
+  "sp500-33-focus-01.png": "1800 / 2736",
+  "sp500-33-focus-02.png": "1800 / 2736"
+};
 function arcLightbox(){
   document.querySelectorAll("#abody img").forEach(im=>{
     if(chartViews.has(im))return;
     const layout=readerLayout(im),view={};
     chartViews.set(im,view);
     im.tabIndex=0;im.title="그림 확대";im.style.cursor="zoom-in";
-    im.onclick=()=>showArcViewer(im,view);
+    im.setAttribute("role","button");im.setAttribute("aria-haspopup","dialog");
+    addFigureButton(im,view);
+    im.onclick=e=>showArcViewer(im,view,im,e.detail?e:null);
     im.onkeydown=e=>{
       if(e.key==="Enter"||e.key===" "){e.preventDefault();im.click();}
     };
-    if(!layout)return;
+    if(!layout){
+      const reserved=nativeRatios[im.getAttribute("data-apath")?.split("/").pop()];
+      if(reserved&&!im.naturalWidth)im.style.aspectRatio="auto "+reserved;
+      return;
+    }
     im.style.aspectRatio="16 / 9";im.style.objectFit="contain";
     const loaded=()=>{
       im.style.removeProperty("aspect-ratio");im.style.removeProperty("object-fit");
@@ -6308,6 +6540,7 @@ const PAGES = {home:pageHome, ask:pageAsk, questions:pageQuestions, stories:page
                 /* V3.5.4 — 투자 철학 전용 주소 (#philosophy) */
                 philosophy:pagePhil};
 function draw(){
+  readerObserver?.disconnect();readerObserver=null;
   closeArcViewer();
   $("#view").innerHTML = (PAGES[route]||pageHome)();
   bind();
@@ -6315,7 +6548,7 @@ function draw(){
   if(route==="make") renderMake();
   /* V3.4.0 */
   if(route==="write") edBind();
-  if(route==="post") arcLightbox();
+  if(route==="post"){arcLightbox();initReading();}
   if(["archive","cat","saved","post","manage","philosophy"].includes(route)){ hydrateArc(); }
 }
 
