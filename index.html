@@ -1002,6 +1002,11 @@
     #alb .pan-hint:not([hidden]){display:none}
     #alb .wide-frame{margin-inline:max(54px,env(safe-area-inset-left)) max(60px,calc(56px + env(safe-area-inset-right)))}
   }
+  #abody .plot-table{margin:-13px 0 28px}
+  #abody .plot-table summary{width:fit-content;margin-inline:auto;font-size:15px;line-height:1.5;font-weight:600;padding:11px 18px;color:#165c52;cursor:pointer}
+  #abody .plot-table[open] summary{margin-bottom:8px}
+  #abody .plot-table summary:focus-visible{outline:2px solid #18634e}
+  #abody .plot-table .tw{margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -1723,6 +1728,12 @@ const PHIL = {
       "id": "afd4b1d7-9abb-4b72-b66d-6be8cc0b9402",
       "demo": "d23",
       "lead": "집값에서 대출과 돌려줄 보증금을 뺀 뒤, 부동산과 금융자산의 비중을 어떻게 정하는지 설명합니다."
+    },
+    {
+      "no": 36,
+      "id": "11bd546d-af0b-4145-892e-22aec0f0f9c9",
+      "demo": "d36",
+      "lead": "둔촌주공 사업비 대출과 코로나19 때의 연준 대책을 통해 정책이 어디까지 투자자를 보호하는지 살펴봅니다."
     }
   ],
   "intro": [
@@ -2205,7 +2216,7 @@ function pagePhil(){
       '<h1 class="ph">투자 철학</h1>'+
       '<div class="phil-intro" data-reading>'+PHIL.intro.map((t,i)=>i===3?'<p><strong>'+esc(t)+'</strong></p>':'<p>'+esc(t)+'</p>').join("")+'</div>'+
     '</header>'+
-    '<div class="phil-sec"><h2>'+(rows.filter(p=>p.philLead).length===5?'처음 오셨다면 이 다섯 편부터 읽어보세요.':'처음 읽는 투자 철학')+'</h2>'+body+
+    '<div class="phil-sec"><h2>'+(rows.filter(p=>p.philLead).length===PHIL.items.length?'처음 오셨다면 이 여섯 편부터 읽어보세요.':'처음 읽는 투자 철학')+'</h2>'+body+
     (rows.some(p=>p.philLead)?'<p class="phil-note" data-reading>목돈 투자와 월급 투자 비교에는 1993년 2월부터 2026년 12월까지의 SPY 자료를 사용했습니다. 대기자금 이자는 0%로 가정했습니다. 비교 구간이 서로 겹치므로 과거에 앞선 비율을 미래의 성공 확률로 볼 수는 없습니다.</p>':'')+'</div>'+
     '<div class="phil-foot"><a href="#c/all">전체 글 검색</a>'+
       '<a href="#c/recipe">주식 전체 보기</a><a href="#archive">아카이브 홈</a></div>'+
@@ -3496,7 +3507,7 @@ async function loadArc(){
   /* 투자 철학 — 원래 글을 번호로 찾아 잇습니다 */
   if(route==="philosophy"){ await philLoad(); return; }
   /* 글을 바로 열었을 때도 앞뒤를 보여 주려면 차례를 알아야 합니다 (한 번만 받습니다) */
-  if(route==="post" && (philContext || PHIL.items.some(x=>x.no===35 && (x.id===openP||(!live&&x.demo===openP))))){
+  if(route==="post" && (philContext || PHIL.items.some(x=>[35,36].includes(x.no) && (x.id===openP||(!live&&x.demo===openP))))){
     const readingId=openP;
     await philLoad();
     if(epoch!==arcEpoch || route!=="post" || openP!==readingId)return;
@@ -4681,6 +4692,123 @@ const nativeRatios={
   "sp500-33-focus-01.png": "1800 / 2736",
   "sp500-33-focus-02.png": "1800 / 2736"
 };
+/* 본문 표에서 직접 그리는 도표. 데이터와 출처는 글 안에만 저장합니다.
+   렌더링을 지원하지 않는 화면이나 편집기에서는 원래 표를 그대로 읽습니다. */
+function plotResearch(type,n,head,sub,values,source){
+  const c=document.createElement('canvas');
+  c.width=1920;c.height=1080;
+  const g=c.getContext('2d');
+  const navy='#102f4a',blue='#1e5f80',gold='#906a2c',muted='#4c6575',line='#ced9e0',teal='#006f6c';
+  const sans='"Apple SD Gothic Neo","Malgun Gothic","Noto Sans CJK KR","Noto Sans KR",sans-serif';
+  function label(s,x,y,font,max,w=550,color=navy,align='left',face=sans){
+    g.fillStyle=color;g.textAlign=align;g.textBaseline='middle';
+    let size=font;
+    do{g.font=w+' '+size+'px '+face;if(g.measureText(s).width<=max)break;}while(--size>=font*.66);
+    if(g.measureText(s).width>max)throw Error('표로 표시합니다');
+    g.fillText(s,x,y);
+  }
+  function rule(x,y,x2,y2,color=line,lw=2){
+    g.beginPath();g.moveTo(x,y);g.lineTo(x2,y2);g.strokeStyle=color;g.lineWidth=lw;g.stroke();
+  }
+  function dot(x,y,r,fill,border='#fff'){
+    g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle=fill;g.fill();g.lineWidth=4;g.strokeStyle=border;g.stroke();
+  }
+  g.fillStyle='#fff';g.fillRect(0,0,1920,1080);
+  label('EXHIBIT  '+String(n).padStart(2,'0'),76,74,39,312,700,gold,'left','Arial,sans-serif');
+  rule(384,74,1462,74,navy,3);
+  label('겨울잠 오피니언',1844,74,39,334,700,navy,'right');
+  label(head,76,183,81,1764,700,navy,'left','"Noto Serif CJK KR","AppleMyungjo","Batang",serif');
+  label(sub,79,290,46,1760,500,muted);
+  if(type==='bars'){
+    if(values.length!==3)throw Error('표 행 수 확인');
+    const x=531,bar=997;
+    for(const pct of [0,25,50,75,100]){
+      const tx=x+bar*pct/100;
+      rule(tx,411,tx,907,'#dde5e9');
+      label(pct+'%',tx,376,34,136,600,muted,'center','Arial,sans-serif');
+    }
+    for(const [i,[name,note,s]] of values.entries()){
+      const a=Number(s.replace('%','')),y=487+i*171;
+      if(!(a>=0&&a<=100&&s.endsWith('%')))throw Error('비중 확인');
+      const color=i===0?navy:i===1?blue:teal;
+      label(name,80,y-31,57,426,700,navy);
+      label(note,81,y+42,43,426,500,muted);
+      g.fillStyle=color;g.fillRect(x,y-34,bar*a/100,68);
+      label(s,1844,y,74,277,700,color,'right','Arial,sans-serif');
+    }
+  }else if(type==='timeline'){
+    if(values.length!==5)throw Error('일정 확인');
+    rule(453,410,453,876,'#acbeca',6);
+    for(const [i,[date,who,event]] of values.entries()){
+      const y=410+i*116,em=i===3;
+      if(em){g.fillStyle='#e7f4f1';g.fillRect(68,y-54,1784,108);}
+      label(date,89,y,53,328,600,em?teal:muted,'left','Arial,sans-serif');
+      dot(453,y,em?18:13,em?teal:'#ab8548');
+      label(who,516,y,51,330,700,em?teal:navy);
+      label(event,873,y,48,951,em?700:500,em?teal:navy);
+      if(i===3||i===2||i===4)continue;
+      rule(510,y+58,1840,y+58);
+    }
+  }else if(type==='series'){
+    const dates=values.map(([s])=>{const [m,d]=s.split('/').map(Number);return Date.UTC(2020,m-1,d);});
+    const px=values.map(row=>Number(row[1].replace(/,/g,'')));
+    if(px.length!==24||!px.every(v=>v>=2000&&v<=3500)||!dates.every((v,i)=>i===0||v>dates[i-1]))throw Error('시계열 확인');
+    const x=t=>244+1470*(t-dates[0])/(dates[dates.length-1]-dates[0]),y=v=>838-(v-2000)*.302;
+    for(const v of [2000,2500,3000,3500]){
+      rule(229,y(v),1817,y(v),'#d3dee4',2);
+      label(v.toLocaleString('en-US'),195,y(v),40,123,600,muted,'right','Arial,sans-serif');
+    }
+    function trace(){
+      g.beginPath();dates.forEach((t,i)=>{if(i===0)g.moveTo(x(t),y(px[i]));else g.lineTo(x(t),y(px[i]));});
+    }
+    const shade=g.createLinearGradient(0,384,0,839);
+    shade.addColorStop(0,'#d2e7f2');shade.addColorStop(1,'#eef5f977');
+    trace();g.lineTo(x(dates[23]),838);g.lineTo(x(dates[0]),838);g.closePath();g.fillStyle=shade;g.fill();
+    trace();g.lineJoin='round';g.strokeStyle=blue;g.lineWidth=9;g.stroke();
+    const event=x(Date.UTC(2020,2,15));
+    g.setLineDash([9,10]);rule(event,448,event,838,gold,4);g.setLineDash([]);
+    label('3/15  제로금리 발표',event,409,47,595,700,gold,'center');
+    for(const i of [0,9,18,23]){
+      const xpos=x(dates[i]),h=y(px[i]);
+      dot(xpos,h,13,i===18?'#a53c30':blue);
+      label(values[i][0],xpos,896,44,218,600,navy,'center','Arial,sans-serif');
+      if(i===0)label(values[i][1],xpos+22,h-41,46,236,700,navy);
+      if(i===18)label(values[i][2],xpos-43,h+34,54,322,700,'#a53c30','right');
+      if(i===23)label(values[i][1],xpos+87,h-91,46,250,700,navy,'right');
+    }
+  }else throw Error('표 형식 확인');
+  rule(76,960,1844,960,navy,3);
+  label('자료   '+source,79,1014,39,1760,500,muted);
+  const png=c.toDataURL('image/png');
+  c.width=c.height=0;
+  if(!png.startsWith('data:image/png'))throw Error('도표 변환 실패');
+  return png;
+}
+function articleExhibits(){
+  const blocks=document.querySelectorAll('#abody div[data-src^="research-"]');
+  blocks.forEach((el,i)=>{
+    const table=el.querySelector('table'),tw=table?.closest('.tw');
+    const notes=Array.from(el.querySelectorAll(':scope > p'),p=>p.textContent.trim());
+    if(!tw||!table.tBodies.length||notes.length!==4||i>7)return;
+    const [head,sub,source,caption]=notes;
+    const rows=Array.from(table.tBodies[0].rows,row=>Array.from(row.cells,c=>c.textContent.trim()));
+    if(rows.some(r=>r.length!==3))return;
+    let url;
+    try{url=plotResearch(el.dataset.src.slice(9),i+1,head,sub,rows,source);}
+    catch{return;}
+    const fig=document.createElement('figure'),img=document.createElement('img'),cap=document.createElement('figcaption');
+    img.width=1920;img.height=1080;img.alt=head+'. '+sub;
+    img.src=url;cap.textContent=caption;
+    fig.append(img,cap);
+    const detail=document.createElement('details'),summary=document.createElement('summary');
+    detail.className='plot-table';summary.textContent='표로 보기';
+    detail.ontoggle=()=>{summary.textContent=detail.open?'표 접기':'표로 보기';};
+    const foot=document.createElement('p');foot.className='fs-sm c-muted';foot.textContent=sub+' · '+source;
+    detail.append(summary,tw,foot);
+    el.replaceWith(fig,detail);
+  });
+}
+
 function arcLightbox(){
   document.querySelectorAll("#abody img").forEach(im=>{
     if(chartViews.has(im))return;
@@ -6548,7 +6676,7 @@ function draw(){
   if(route==="make") renderMake();
   /* V3.4.0 */
   if(route==="write") edBind();
-  if(route==="post"){arcLightbox();initReading();}
+  if(route==="post"){articleExhibits();arcLightbox();initReading();}
   if(["archive","cat","saved","post","manage","philosophy"].includes(route)){ hydrateArc(); }
 }
 
