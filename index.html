@@ -851,6 +851,10 @@
   .art-h a.cat{font-size:14px;letter-spacing:0;color:#236553}
   .abody figcaption,.abody .c-muted{color:#5b6471}
   .abody blockquote{line-height:1.9}
+  /* 상자 가장자리만 기본 여백을 걷어내고 문단 사이는 유지합니다. */
+  :is(.abody,.canvas) :is(blockquote,.boxed) > :first-child{margin-top:0}
+  :is(.abody,.canvas) :is(blockquote,.boxed) > :last-child,
+  :is(.abody,.canvas) :is(blockquote,.boxed) > :is(ol,ul):last-child > li:last-child{margin-bottom:0}
   .arc-copy{margin:0 0 20px}
   .abody table:not(:has(tr>:nth-child(4))){min-width:0}
   @media(max-width:580px){
@@ -867,18 +871,14 @@
     .abody blockquote{padding:12px 13px}
     .prow>.amt{display:none}
   }
-  /* 회원 글의 도표는 열람 시에만 가로형으로 배치합니다. */
+  /* 한 화면에 들어가는 도표만 가로형으로 배치합니다. */
   .wide-sheet{display:block;position:relative;width:100%;overflow:hidden;border-radius:var(--r-md);background:white}
   .wide-sheet>img{aspect-ratio:16/9;object-fit:contain;cursor:zoom-in}
   .wide-sheet>canvas{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
   .wide-sheet:focus-within{outline:2px solid #176d62;outline-offset:2px}
-  .wide-pager,.wide-actions{display:flex;align-items:center;justify-content:center;gap:10px;font:500 14px/1.25 var(--sans);color:#153957}
-  .wide-pager{margin-top:6px;font-variant-numeric:tabular-nums}
-  .wide-pager button,.wide-actions button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;border-radius:6px;min-height:42px;padding:0 13px;white-space:nowrap}
-  .wide-pager button:hover:not(:disabled){background:#e7eeef}
-  .wide-pager button:disabled,.wide-actions button:disabled{opacity:.42;cursor:default}
-  .wide-pager span{min-width:40px;text-align:center}
-  .wide-pager button:focus-visible,.wide-actions button:focus-visible,#alb .x:focus-visible{outline:2px solid var(--gold)}
+  .wide-actions{display:flex;align-items:center;justify-content:center;gap:10px;font:500 14px/1.25 var(--sans);color:#153957}
+  .wide-actions button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;border-radius:6px;min-height:42px;padding:0 13px;white-space:nowrap}
+  .wide-actions button:focus-visible,#alb .x:focus-visible{outline:2px solid var(--gold)}
   #alb.on{padding:0;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;place-items:stretch;background:rgba(10,18,29,.96);overscroll-behavior:contain}
   #alb .x{top:max(9px,env(safe-area-inset-top));right:max(10px,env(safe-area-inset-right));width:40px;height:40px;background:#26394e}
   #alb .wide-frame{padding:0;overflow:auto;overscroll-behavior:contain;min-width:0;min-height:0;margin:calc(56px + env(safe-area-inset-top)) 10px 6px;display:flex;-webkit-overflow-scrolling:touch}
@@ -888,14 +888,11 @@
   #alb .wide-actions{color:white;flex-wrap:wrap;gap:6px;padding:6px 4px max(12px,env(safe-area-inset-bottom))}
   #alb .wide-actions button{background:#253549;padding:0 14px}
   #alb .wide-actions button:hover:not(:disabled){background:#3a5068}
-  #alb .wide-actions button[hidden],#alb .wide-actions .wide-pager[hidden]{display:none}
-  #alb .wide-pager{margin:0;color:inherit;gap:5px}
+  #alb .wide-actions button[hidden]{display:none}
   html:has(#alb.on){overflow:hidden}
   @media(max-width:560px){
     #alb .wide-actions{gap:5px;font-size:13px}
     #alb .wide-actions button{padding:0 10px}
-    #alb .wide-pager span{min-width:32px}
-    #alb .wide-pager button{padding:0 9px}
   }
   @media(max-height:500px){
     #alb .wide-frame{margin:6px 50px 0}
@@ -4127,7 +4124,7 @@ const wideLayouts={
   const layouts={};
   // 원본 머리말의 도표 번호를 제목 오른쪽으로 옮겨 그래프 영역을 확보합니다.
   const regular = (k,h,titleEnd,plotY,plotEnd,noteY,spacing=0)=>{
-    layouts[k]={width:1600,height:h,pages:[g=>{
+    layouts[k]={width:1600,height:h,draw:g=>{
       const labelWidth=/[AB]$/.test(k)?258:239;
       const labelX=1574-labelWidth;
       g.part(22,88,titleEnd-22,85,22,16,titleEnd-22,85);
@@ -4163,7 +4160,7 @@ const wideLayouts={
         const bottom=footY-18;
         g.part(15,plotY,1570,plotEnd-plotY,15,167,1570,bottom-167);
       }
-    }]};
+    }};
   };
   [
     ['04',1024,1177,293,888,952],['05',1047,1245,287,921,975],
@@ -4177,42 +4174,24 @@ const wideLayouts={
     ['30A',1011,1000,260,898,936],['30B',724,1029,0,0,656,64]
   ].forEach(a=>regular(...a));
   for(const key of ['24','26','29','32']){
-    layouts[key]={width:1600,height:920,pages:[g=>g.part(0,10,1600,900,0,0,1600,900)]};
+    layouts[key]={width:1600,height:920,draw:g=>g.part(0,10,1600,900,0,0,1600,900)};
   }
   return layouts;
 })(),
-...(()=>{
-  // Preserve the width of the quantitative scales. Remove only padding inside rows.
-  const table=(height,foot,centers,counts,step)=>{
-    const pages=counts.map((count,page)=>g=>{
-      const last=page?counts[0]:0, single=counts.length===1;
-      const pitch=single?57:step===116?106:count===8?66:75;
-      const row=single?56:step===116?104:count===8?64:70;
-      const top=single?248:252;
-      g.part(30,28,1540,36,30,15,1540,36);
-      g.part(30,90,1270,80,30,60,1270,68,'left');
-      g.part(30,178,1120,55,30,134,1120,48,'left');
-      g.part(30,269,1540,60,30,top-60,1540,60);
-      for(let r=0;r<count;r++){
-        const mid=centers[last+r],dy=top+r*pitch;
-        if(r)g.line(30,dy,1570,dy,'#cad5de',2);
-        g.part(30,mid-row/2,1540,row,30,dy+Math.floor((pitch-row)/2),1540,row);
-      }
-      const cut=top+count*pitch;
-      g.line(30,cut,1570,cut,'#103651',3);
-      g.part(30,foot,1540,single?44:90,30,cut+12,1540,single?44:90);
-    });
-    return {width:1600,height,pages};
-  };
-  const series=(first,n,step)=>Array.from({length:n},(_,i)=>first+i*step);
-  return {
-    '11B':table(1568,1450,series(364,15,72),[8,7],72),
-    '16':table(1560,1442,[360,...series(428,14,72)],[8,7],72),
-    '20B':table(1648,1530,series(386,10,116),[5,5],116),
-    '28':table(1162,1090,series(364,10,72),[10],72),
-  };
-})(),
-'12A': {width:1600,height:1252,pages:[g=>{
+'28':{width:1600,height:1162,draw:g=>{
+  g.part(30,28,1540,36,30,15,1540,36);
+  g.part(30,90,1270,80,30,60,1270,68,'left');
+  g.part(30,178,1120,55,30,134,1120,48,'left');
+  g.part(30,269,1540,60,30,188,1540,60);
+  for(let r=0;r<10;r++){
+    const dy=248+r*57;
+    if(r)g.line(30,dy,1570,dy,'#cad5de',2);
+    g.part(30,336+r*72,1540,56,30,dy,1540,56);
+  }
+  g.line(30,818,1570,818,'#103651',3);
+  g.part(30,1090,1540,44,30,830,1540,44);
+}},
+'12A': {width:1600,height:1252,draw:g=>{
   g.part(29,21,1542,40,29,15,1542,40);
   g.part(28,88,966,78,28,65,966,72,'left');
   g.part(29,181,1230,51,29,144,1230,44,'left');
@@ -4228,70 +4207,9 @@ const wideLayouts={
   g.part(40,1082,1520,40,370,778,1200,32);
   g.line(30,830,1570,830,'#103651',3);
   g.part(28,1183,1070,50,30,839,1070,44,'left');
-}]},
+}},
 
-'16B':{width:1600,height:1778,pages:[0,11].map(start=>g=>{
-  g.part(27,91,1034,76,31,16,885,65,'left');
-  g.part(27,177,936,54,32,81,780,44,'left');
-  g.part(27,24,240,42,1328,27,236,41,'right');
-  g.line(962,47,1299,47,'#233b52',2);
-  g.part(25,270,1550,95,25,128,1550,95);
-  g.part(25,365+57*start,1550,624,25,223,1550,624);
-  g.line(30,850,1570,850,'#233b52',2);
-  g.part(25,1661,998,44,25,855,872,39,'left');
-  g.part(25,1706,688,44,956,855,619,39,'right');
-})},
-'sp500-33-01':{width:1800,height:2619,pages:[0,10].map(start=>g=>{
-  g.line(243,31,1141,31,"#233b52",2);
-  g.part(80,96,290,62,37,12,190,39,'left');
-  g.part(1115,96,605,62,1183,12,382,39,'right');
-  g.part(80,197,1310,105,34,52,955,76,'left');
-  g.part(80,316,1500,72,35,121,1150,50,'left');
-  g.part(80,442,1640,93,35,167,1530,93*58/63);
-  for(let i=0;i<10;i++)g.part(80,545+88*(start+i),1640,63,35,254+i*58,1530,58);
-  g.line(40,836,1560,836,'#233b52',2);
-  g.part(80,2437,1170,59,34,846,752,41,'left');
-  g.part(80,2508,1120,59,833,846,732,41,'right');
-})},
-...Object.fromEntries(['sp500-33-focus-01','sp500-33-focus-02'].map((key,b)=>[key,{width:1800,height:2736,pages:[0,10].map(start=>g=>{
-  g.part(80,93,266,63,38,9,171,39,'left');
-  g.line(237,28,1162,28,'#233b52',2);
-  g.part(1115,93,605,63,1191,9,374,39,'right');
-  g.part(80,202,1380,99,35,47,850,61,'left');
-  g.part(80,321,1460,61,35,109,873,37,'left');
-  g.part(80,440,b?402:650,165,932,45,327,102,'right');
-  g.part(1170,440,550,165,1264,45,301,102,'right');
-  g.line(40,154,1560,154,'#233b52',2);
-  g.part(80,703,1640,58,35,157,1530,58*57/62);
-  g.line(40,212,1560,212,'#bdcad3',2);
-  for(let i=0;i<10;i++)g.part(80,806+78*(start+i),1640,62,35,214+i*57,1530,57);
-  g.line(40,786,1560,786,'#233b52',2);
-  g.part(80,2408,1422,76,35,789,850,45,'left');
-  g.part(80,2554,1370,56,35,835,846,35,'left');
-  g.part(80,2627,1428,55,35,865,865,34,'left');
-})}])),
-'entry27-25a':{width:1800,height:3012,pages:[[0,11],[11,12],[23,11]].map(([start,count])=>g=>{
-  g.part(80,93,326,63,36,10,201,39,'left');
-  g.line(266,28,1158,28,'#233b52',2);
-  g.part(1115,93,605,63,1191,10,374,39,'right');
-  g.part(78,202,1360,99,36,50,841,61,'left');
-  g.part(80,320,1526,65,36,113,870,39,'left');
-  g.part(77,446,645,160,946,50,335,101,'right');
-  g.part(1238,446,480,160,1287,50,278,101,'right');
-  g.line(40,158,1560,158,'#233b52',2);
-  g.part(80,698,1640,64,35,162,1530,49);
-  const s=1530/1640;
-  g.part(80,802,1640,82,35,215,1530,82*s);
-  for(let i=0;i<count;i++){
-    const y=904+Math.round(54.303*(start+i));
-    g.part(80,y-2,1640,45,35,296+i*43,1530,45*s);
-  }
-  g.line(40,819,1560,819,'#233b52',2);
-  g.part(80,2831,1290,52,35,824,891,36,'left');
-  g.part(80,2900,1370,61,35,856,948,42,'left');
-})},
-
-'why35-01':{width:1800,height:1680,pages:[g=>{
+'why35-01':{width:1800,height:1680,draw:g=>{
   const p=g.part;
   p(80,50,1640,18,38,18,1524,17);
   p(80,97,330,60,40,40,220,34,"left");
@@ -4312,8 +4230,8 @@ const wideLayouts={
   g.line(44,794,1556,794,"#143449",3);
   p(80,1498,1120,59,40,807,1520,36,"left");
   p(80,1567,1170,63,40,846,1520,38,"left");
-}]},
-'why35-02':{width:1800,height:1365,pages:[g=>{
+}},
+'why35-02':{width:1800,height:1365,draw:g=>{
   const p=g.part;
   p(80,50,1640,18,38,18,1524,17);
   p(80,97,330,60,40,40,220,34,"left");
@@ -4329,8 +4247,8 @@ const wideLayouts={
   g.line(44,794,1556,794,"#143449",3);
   p(80,1183,1170,59,40,807,1520,36,"left");
   p(80,1252,1210,63,40,846,1520,38,"left");
-}]},
-'why35-03':{width:1800,height:2034,pages:[g=>{
+}},
+'why35-03':{width:1800,height:2034,draw:g=>{
   const p=g.part;
   p(80,50,1640,18,38,18,1524,17);
   p(80,97,330,60,40,40,220,34,"left");
@@ -4348,8 +4266,8 @@ const wideLayouts={
   g.line(44,794,1556,794,"#143449",3);
   p(80,1852,1320,59,40,807,1520,36,"left");
   p(80,1921,1340,63,40,846,1520,38,"left");
-}]},
-'sp500-33-02':{width:1800,height:1860,pages:[g=>{
+}},
+'sp500-33-02':{width:1800,height:1860,draw:g=>{
   const p=g.part;
   p(80,50,1640,18,38,18,1524,17);
   p(80,97,330,60,40,40,220,34,"left");
@@ -4364,8 +4282,8 @@ const wideLayouts={
   g.line(44,794,1556,794,"#143449",3);
   p(80,1678,1340,59,40,807,1520,36,"left");
   p(80,1747,1260,63,40,846,1520,38,"left");
-}]},
-'entry27-25b':{width:1800,height:2277,pages:[g=>{
+}},
+'entry27-25b':{width:1800,height:2277,draw:g=>{
   const p=g.part;
   p(80,50,1640,18,38,18,1524,17);
   p(80,97,330,60,40,40,220,34,"left");
@@ -4389,8 +4307,8 @@ const wideLayouts={
   g.line(44,794,1556,794,"#143449",3);
   p(80,2095,1290,59,40,807,1520,36,"left");
   p(80,2164,1410,63,40,846,1520,38,"left");
-}]},
-'entry27-34a':{width:1800,height:2031,pages:[g=>{
+}},
+'entry27-34a':{width:1800,height:2031,draw:g=>{
   const p=g.part;
   p(80,50,1640,18,38,18,1524,17);
   p(80,97,330,60,40,40,220,34,"left");
@@ -4411,8 +4329,8 @@ const wideLayouts={
   g.line(44,794,1556,794,"#143449",3);
   p(80,1849,1340,59,40,807,1520,36,"left");
   p(80,1918,1320,63,40,846,1520,38,"left");
-}]},
-'entry27-34b':{width:1800,height:1899,pages:[g=>{
+}},
+'entry27-34b':{width:1800,height:1899,draw:g=>{
   const p=g.part;
   p(80,50,1640,18,38,18,1524,17);
   p(80,97,330,60,40,40,220,34,"left");
@@ -4429,10 +4347,10 @@ const wideLayouts={
   g.line(44,794,1556,794,"#143449",3);
   p(80,1717,1280,59,40,807,1520,36,"left");
   p(80,1786,1470,63,40,846,1520,38,"left");
-}]},
+}},
 
 };
-function drawWideFigure(canvas,image,layout,page=0){
+function drawWideFigure(canvas,image,layout){
   const c=canvas.getContext('2d',{alpha:false});
   if(!c||image.naturalWidth!==layout.width||image.naturalHeight!==layout.height) throw Error("이미지 크기 확인");
   const width=1600,height=900;
@@ -4440,7 +4358,7 @@ function drawWideFigure(canvas,image,layout,page=0){
   c.fillStyle='#fff';c.fillRect(0,0,width,height);
   c.imageSmoothingEnabled=true;
   c.imageSmoothingQuality='high';
-  layout.pages[page]({
+  layout.draw({
     part(sx,sy,sw,sh,dx,dy,dw,dh,align='center'){
       const scale=Math.min(dw/sw,dh/sh),w=sw*scale,h=sh*scale;
       const x=dx+(align==='left'?0:align==='right'?dw-w:(dw-w)*.5),y=dy+(dh-h)*.5;
@@ -4451,40 +4369,13 @@ function drawWideFigure(canvas,image,layout,page=0){
     line(x1,y1,x2,y2,color='#c4d0da',w=1){ c.strokeStyle=color;c.lineWidth=w;c.beginPath();c.moveTo(x1,y1);c.lineTo(x2,y2);c.stroke(); }
   });
 }
-/* 16:9 도표는 권한을 확인해 이미 불러온 원본으로만 만듭니다.
-   별도 주소나 데이터 복사 없이 제목, 본문, 주석을 원래 비율대로 옮깁니다. */
+/* 각 그림은 한 장으로 표시합니다. 16:9에 온전히 담기 어려운 도표는 원본 비율을 씁니다. */
 const chartViews=new WeakMap();
 function readerLayout(im){
   const path=im.getAttribute("data-apath")||"";
   const key=path.match(/^p\/(?:guide-v5\/([0-9]{2}[AB]?)|((?:why35|entry27|sp500-33)-[a-z0-9-]+))\.png$/);
   if(!key)return null;
   return wideLayouts[key[1]||key[2]]||null;
-}
-function wideControls(view,move){
-  const pager=document.createElement("div");
-  pager.className="wide-pager";
-  pager.innerHTML='<button type="button" aria-label="도표 이전 장">‹ 이전</button><span aria-live="polite" aria-atomic="true"></span><button type="button" aria-label="도표 다음 장">다음 ›</button>';
-  const [prev,next]=pager.querySelectorAll("button");
-  function show(){
-    prev.disabled=view.i===0;
-    next.disabled=view.i===view.layout.pages.length-1;
-    pager.querySelector("span").textContent=(view.i+1)+" / "+view.layout.pages.length;
-  }
-  prev.onclick=()=>{move(-1);if(prev.disabled)next.focus({preventScroll:true});};
-  next.onclick=()=>{move(1);if(next.disabled)prev.focus({preventScroll:true});};
-  show();
-  return {pager,show};
-}
-function wideSwipe(frame,move){
-  let start;
-  frame.addEventListener("touchstart",e=>{start=e.touches.length===1?e.touches[0]:null;},{passive:true});
-  frame.addEventListener("touchcancel",()=>{start=null;},{passive:true});
-  frame.addEventListener("touchend",e=>{
-    if(!start||e.touches.length||!e.changedTouches.length)return;
-    const dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;
-    start=null;
-    if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.7)move(dx<0?1:-1);
-  },{passive:true});
 }
 function prepareSheet(im,layout){
   const view=chartViews.get(im);
@@ -4495,18 +4386,7 @@ function prepareSheet(im,layout){
   const frame=document.createElement("div");
   frame.className="wide-sheet";
   im.before(frame);frame.append(im,canvas);
-  Object.assign(view,{layout,canvas,i:0});
-  if(layout.pages.length<2)return;
-  view.move=delta=>{
-    const step=view.i+delta;
-    if(step<0||step>=layout.pages.length)return;
-    drawWideFigure(canvas,im,layout,step);
-    view.i=step;view.tools.show();
-  };
-  view.tools=wideControls(view,view.move);
-  frame.after(view.tools.pager);
-  wideSwipe(frame,view.move);
-  im.title="도표 확대 · 좌우로 넘기기";
+  view.canvas=canvas;
 }
 function closeArcViewer(){
   const lb=document.getElementById("alb");
@@ -4523,15 +4403,15 @@ function showArcViewer(im,view){
     '<div class="wide-frame"><div class="reader-photo"></div></div>'+
     '<div class="wide-actions"><button type="button" class="wide-size">확대</button><button type="button" class="wide-source">원본 보기</button></div>';
   const photo=lb.querySelector(".reader-photo"),frame=lb.querySelector(".wide-frame");
-  const bar=lb.querySelector(".wide-actions"),size=lb.querySelector(".wide-size");
+  const size=lb.querySelector(".wide-size");
   const source=lb.querySelector(".wide-source"),x=lb.querySelector(".x");
-  const {layout,canvas}=view;
+  const {canvas}=view;
   const img=im.cloneNode(false);
   img.removeAttribute("id");img.removeAttribute("tabindex");img.removeAttribute("data-apath");img.removeAttribute("title");
   const panel=document.createElement("canvas");panel.setAttribute("aria-hidden","true");
   photo.append(img,panel);
-  let wide=!!layout, big=false, tools=null;
-  source.hidden=!layout;
+  let wide=!!canvas, big=false;
+  source.hidden=!canvas;
   const fit=()=>{
     const ratio=wide?16/9:im.naturalWidth/im.naturalHeight;
     const natural=wide?1600:im.naturalWidth;
@@ -4549,18 +4429,9 @@ function showArcViewer(im,view){
       panel.width=canvas.width;panel.height=canvas.height;
       panel.getContext("2d").drawImage(canvas,0,0);
     }
-    if(tools){tools.pager.hidden=!wide;tools.show();}
     source.textContent=wide?"원본 보기":"가로형 보기";
     fit();
   };
-  const move=step=>{
-    if(!wide||!view.move)return;
-    view.move(step);refresh();
-  };
-  if(view.move){
-    tools=wideControls(view,move);bar.prepend(tools.pager);
-    wideSwipe(photo,delta=>{if(!big)move(delta);});
-  }
   source.onclick=()=>{wide=!wide;big=false;refresh();};
   img.onclick=size.onclick=()=>{big=!big;fit();};
   lb.closeViewer=()=>{
@@ -4576,10 +4447,9 @@ function showArcViewer(im,view){
       const k=all.indexOf(document.activeElement);
       e.preventDefault();all[(k+(e.shiftKey?-1:1)+all.length)%all.length].focus();return;
     }
-    if(e.key==="ArrowRight"||e.key==="ArrowLeft"){
+    if(big&&(e.key==="ArrowRight"||e.key==="ArrowLeft")){
       e.preventDefault();
-      if(big)frame.scrollLeft+=e.key==="ArrowRight"?120:-120;
-      else move(e.key==="ArrowRight"?1:-1);
+      frame.scrollLeft+=e.key==="ArrowRight"?120:-120;
     }
   };
   document.body.append(lb);refresh();
@@ -4594,9 +4464,6 @@ function arcLightbox(){
     im.onclick=()=>showArcViewer(im,view);
     im.onkeydown=e=>{
       if(e.key==="Enter"||e.key===" "){e.preventDefault();im.click();}
-      if(view.move&&(e.key==="ArrowLeft"||e.key==="ArrowRight")){
-        e.preventDefault();view.move(e.key==="ArrowRight"?1:-1);
-      }
     };
     if(!layout)return;
     im.style.aspectRatio="16 / 9";im.style.objectFit="contain";
