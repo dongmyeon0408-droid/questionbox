@@ -1015,6 +1015,39 @@
   #abody .plot-table .tw{margin-bottom:8px}
 #abody .payout-plan{margin:18px 0 30px;padding:16px clamp(12px,3vw,24px);border-block:2px solid #15344b;color:#142f45;background:#fff;font-size:16px;line-height:1.55;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
 #abody .payout-plan [hidden]{display:none}
+
+#abody .wedge {border:1px solid #c7d9d9;border-top:3px solid #006258;border-radius:4px 4px 14px 14px;background:#f6faf9;margin:24px 0 32px;padding:22px;color:#102e45;font-size:16px;line-height:1.65}
+#abody .ev-top,#abody .ev-result>div:first-child{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}
+#abody .ev-top b {font-size:19px}
+#abody .ev-top button{padding:5px 10px;min-height:39px;white-space:nowrap;font-size:15px}
+#abody .ev-ex{color:#506576;margin-top:6px}
+#abody .ev-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 32px;margin:22px 0 10px;}
+#abody .wedge label{display:block;color:#102e45;line-height:1.5}
+#abody .wedge output{font-weight:700;float:right;color:#006258;font-variant-numeric:tabular-nums}
+#abody .wedge input{display:block;margin:0;width:100%;height:34px;accent-color:#006258;cursor:pointer}
+#abody .ev-result{padding:13px 0 0;border-top:1px solid #c5d6d5;font-size:16px;font-variant-numeric:tabular-nums}
+#abody #ev-value{font-size:24px;line-height:1.3;color:#006258}
+#abody #ev-value.negative{color:#9a302d}
+#abody #ev-base{font-size:15px;color:#314e60}
+#abody #ipo-extra{background:#f8fafb;margin:14px 0 24px;border:1px solid #c5d3db;border-radius:10px;overflow-wrap:anywhere}
+#abody #ipo-extra>summary{font-size:16px;margin:0;color:#006258;font-weight:700;padding:14px}
+#abody .ev-source{padding:0 15px 12px;font-size:15px;line-height:1.7;color:#506576}
+@media(max-width:640px){#abody .ev-grid{grid-template-columns:1fr;gap:8px;margin-top:18px}#abody .wedge{padding:15px}#abody .ev-top b{font-size:18px;flex:1 1 58%}#abody .ev-ex{font-size:15px}#abody .ev-result{font-size:15px}#abody .wedge input{height:40px}}
+#abody #edge41{background:#f6faf9}
+#abody #edge41 label{margin:0;color:#173349;font-size:16px;line-height:1.55}
+#abody #edge41 input[type="range"]{padding:0;border:none;background:transparent;cursor:pointer;touch-action:pan-y}
+#abody #edge41 button{display:inline-block;width:auto;border:1px solid #c5d3db;border-radius:6px;margin:0;min-height:44px;background:white;color:#006258;font:inherit;padding:5px 10px}
+#abody #edge41 :is(input,button):focus-visible,#abody #ipo-extra summary:focus-visible{outline:2px solid #006258;outline-offset:2px}
+#abody #ipo-extra>summary{cursor:pointer;line-height:1.6}
+#abody #ipo-extra .sample-ipo{margin:0;border-bottom:0}
+#abody.has-law-plan figure figcaption{font-size:15px;line-height:1.7}
+#abody.has-law-plan .plot-table>summary{font-size:16px}
+#abody.has-law-plan blockquote p:last-child{margin-bottom:0}
+#abody.has-law-plan blockquote p:first-child{margin-top:0}
+#abody.has-law-plan h2{text-wrap:balance}
+@media(max-width:500px){#abody #ipo-extra .ipo-presets{grid-template-columns:repeat(3,minmax(0,1fr))}
+#abody #ipo-extra .ipo-presets button{min-height:44px}}
+
 #abody .sample-ipo input[type="range"]{display:block;margin:3px 0;padding:0;border:none;accent-color:#056352;cursor:pointer}
 #abody .sample-ipo .ipo-presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:10px}
 #abody .sample-ipo .ipo-presets button{padding:4px 0;margin:0;font-size:clamp(14px,3.8vw,16px);letter-spacing:-.04em;white-space:nowrap}
@@ -1731,7 +1764,7 @@ const PHIL = {
       "no": 41,
       "id": "f52c8ad4-914d-4c60-967f-e76373e9fc0f",
       "demo": "d41",
-      "lead": "처음 5건은 모두 손실이었습니다. 공모주를 한 주씩 받았다면 10건, 100건, 524건에서 결과가 어떻게 달라졌을까요?"
+      "lead": "주식은 하락할 때 더 사고, 집은 같은 예산으로 평당가가 높은 동네부터 봅니다. 두 선택에는 어떤 공통점이 있을까요?"
     },
     {
       "no": 35,
@@ -1946,7 +1979,7 @@ async function philLoad(){
     const visible=p=>!p.deleted_at&&(p.status==="published"||(p.status==="scheduled"&&Date.parse(p.publish_at)<=Date.now()));
     const rows=PHIL.items.map(x=>{
       const p=linked.rows.find(p=>visible(p)&&(p.id===x.id||(!live&&p.id===x.demo)));
-      return p?{...p,philLead:x.lead}:null;
+      return p?{...p,philLead:(x.no===41&&p.excerpt)||x.lead}:null;
     }).filter(Boolean);
     const seen=new Set(rows.map(x=>x.id));
     for(let offset=0;;){
@@ -5303,7 +5336,104 @@ function portfolioSamples(changes,after){
   slider.addEventListener('input',show);show();after.after(panel);
 }
 
+/* 원고의 표가 원본입니다. 숫자를 읽을 수 없는 경우는 표를 그대로 둡니다. */
+function drawLawExhibit(kind,head,sub,rows,source){
+  const kinds={lawmean:['01','대수의 법칙',3],lawdraw:['02','미국 주식',5],lawarea:['03','아파트',2]};
+  const spec=kinds[kind];
+  if(!spec||rows.length!==spec[2])throw Error('표로 표시합니다');
+  const c=document.createElement('canvas');c.width=2400;c.height=1350;
+  const g=c.getContext('2d');g.scale(1.5,1.5);
+  const ink='#102e45',gray='#486071',green='#007069',blue='#29759d',red='#a73636',gold='#885d1b',pale='#e8eff2',rule='#c5d3db';
+  function rect(x,y,w,h,color){g.fillStyle=color;g.fillRect(x,y,w,h)}
+  function text(x,y,s,size,color=ink,weight=400,max=1465,align='left'){
+    g.fillStyle=color;g.textAlign=align;g.textBaseline='alphabetic';
+    g.font=weight+' '+size+'px "Noto Sans CJK KR","Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif';
+    if(g.measureText(s).width>max*1.22)throw Error('표로 표시합니다');
+    g.fillText(s,x,y,max);
+  }
+  function number(s,unit,bound){
+    const v=Number(s.slice(0,-1).replace('−','-'));
+    if(s.length<2||!s.endsWith(unit)||!Number.isFinite(v)||Math.abs(v)>bound)throw Error('표로 표시합니다');
+    return v;
+  }
+  rect(0,0,1600,900,'#fff');rect(0,0,1600,10,ink);
+  text(67,79,'겨울잠 오피니언　 /　 투자 철학',33,ink,700,710);
+  text(1532,79,'41  —  '+spec[0]+'      '+spec[1],32,gold,700,640,'right');
+  rect(67,108,1465,2,rule);
+  text(65,201,head,63,ink,700);text(68,268,sub,37,gray);
+  if(kind==='lawmean'){
+    text(68,371,'횟수',35,gray,700,240);
+    text(337,371,'한 번당 평균 이익이 1,000~3,000원일 확률',39,ink,700,1190);
+    rows.forEach(([n,_,label],i)=>{
+      const y=450+i*122,v=number(label,'%',100);if(v<0)throw Error('표로 표시합니다');
+      text(69,y+17,n,51,ink,700,251);rect(337,y-29,910,58,pale);
+      rect(337,y-29,v*9.1,58,i===2?green:blue);text(1532,y+18,label,55,i===2?green:ink,700,258,'right');
+    });
+  }else if(kind==='lawdraw'){
+    const mid=837;
+    text(69,345,'매수일',33,gray,700);text(mid,345,'0%',33,gray,700,180,'center');text(1532,345,'수익률',33,gray,700,200,'right');
+    rows.forEach(([date,_,label],i)=>{
+      const y=402+i*80,v=number(label,'%',69),dx=v*6.38,col=v>0?blue:red;
+      text(69,y+16,date,44,ink,700,306);rect(391,y-23,895,46,'#f3f6f8');
+      rect(mid+Math.min(dx,0),y-23,Math.abs(dx),46,col);text(1532,y+16,label,44,v>0?ink:red,700,226,'right');
+    });
+    rect(mid-1.5,364,3,395,ink);
+  }else{
+    text(68,357,'비교 기간',33,gray,700);text(495,357,'그룹',33,gray,700);
+    text(1532,357,'10년 뒤 집값  /  시작 가격 1배',33,gray,700,740,'right');
+    rows.forEach(([range,a,b],i)=>{
+      const y=450+194*i;text(68,y+48,range,40,ink,700,413);
+      [a,b].forEach((label,j)=>{
+        const col=j===0?green:blue,yy=y+j*75,v=number(label,'배',3);
+        if(v<0)throw Error('표로 표시합니다');
+        text(495,yy+15,j===0?'상위':'하위',42,col,700,150);
+        rect(667,yy-23,670,46,'#f0f5f6');rect(667,yy-23,v*670/3,46,col);
+        text(1532,yy+16,label,48,col,700,176,'right');
+      });
+      if(!i)rect(67,y+134,1465,2,rule);
+    });
+  }
+  rect(67,788,1465,2,rule);text(67,852,source,32,gray);
+  return c.toDataURL('image/png');
+}
+
+function installLawPlan(){
+  const article=document.getElementById('abody');
+  const host=article?.querySelector('div[data-src="law-edge"]');
+  if(!host)return;
+  article.classList.add('has-law-plan');
+  const template=document.createElement('template');
+  template.innerHTML="<section id=\"edge41\" class=\"wedge\" aria-label=\"기댓값 계산기\">\n<div class=\"ev-top\"><b>한 번당 얼마가 남을까요?</b><button type=\"button\" id=\"ev-reset\">초깃값</button></div>\n<div class=\"ev-ex\">아래에서 한 번 잃는 돈을 2만 원으로 바꿔 보세요.</div>\n<div class=\"ev-grid\">\n<label>이익을 볼 확률 <output id=\"ev-pv\" for=\"ev-p\">60%</output><input id=\"ev-p\" type=\"range\" min=\"0\" max=\"100\" step=\"1\" value=\"60\" aria-label=\"이익을 볼 확률, 퍼센트\"></label>\n<label>한 번 벌 때 <output id=\"ev-wv\" for=\"ev-w\">10,000원</output><input id=\"ev-w\" type=\"range\" min=\"1000\" max=\"30000\" step=\"1000\" value=\"10000\" aria-label=\"이익 금액, 원\"></label>\n<label>한 번 잃을 때 <output id=\"ev-lv\" for=\"ev-l\">10,000원</output><input id=\"ev-l\" type=\"range\" min=\"1000\" max=\"30000\" step=\"1000\" value=\"10000\" aria-label=\"손실 금액, 원\"></label>\n<label>매번 드는 비용 <output id=\"ev-cv\" for=\"ev-c\">0원</output><input id=\"ev-c\" type=\"range\" min=\"0\" max=\"4000\" step=\"100\" value=\"0\" aria-label=\"매번 발생하는 비용, 원\"></label>\n</div>\n<div aria-live=\"polite\" class=\"ev-result\">\n<div><b>한 번당 기댓값</b><strong id=\"ev-value\">+2,000원</strong></div>\n<div id=\"ev-calc\">6,000원 − 4,000원 − 0원</div>\n<div id=\"ev-base\">손익분기 승률은 50%입니다.</div>\n</div></section>";
+  const panel=template.content.firstElementChild;
+  host.replaceWith(panel);
+  
+  const g=k=>panel.querySelector('#ev-'+k),w=n=>n.toLocaleString('ko-KR')+'원';
+  const init={p:60,w:10000,l:10000,c:0};
+  const sync=()=>{
+   const [p,gain,loss,cost]=Object.keys(init).map(key=>{
+     const value=Number(g(key).value),s=key==='p'?value+'%':w(value);
+     g(key+'v').textContent=s;g(key).setAttribute('aria-valuetext',s);return value;
+   });
+   const plus=p*gain/100,minus=(100-p)*loss/100,net=plus-minus-cost, threshold=(loss+cost)*100/(gain+loss);
+   g('value').textContent=(net<0?'−':net>0?'+':'')+w(Math.abs(net));
+   g('value').classList.toggle('negative',net<0);
+   g('calc').textContent=w(plus)+' − '+w(minus)+' − '+w(cost);
+   g('base').textContent=threshold>100?'매번 이겨도 비용이 이익보다 큽니다.':threshold===100?'매번 이겨야 비용을 빼고 본전입니다.':'손익분기 승률은 '+(Number.isInteger(threshold)?'':'약 ')+threshold.toLocaleString('ko-KR',{maximumFractionDigits:2})+'%입니다.';
+  };
+  Object.keys(init).forEach(k=>g(k).addEventListener('input',sync));
+  g('reset').onclick=()=>{Object.keys(init).forEach(k=>g(k).value=init[k]);sync()};sync();
+  const sample=article.querySelector('div[data-src="law-appendix"]');
+  if(!sample)return;
+  const raw=(sample.querySelector('p[data-src]')?.dataset.src||'').split(',');
+  if(raw.length!==524||raw.some(x=>!/^-?\d{1,7}$/.test(x)))return;
+  const more=document.createElement('details'),key=document.createElement('summary');
+  more.id='ipo-extra';key.textContent='공모주 524건 · 횟수별 모의 손익 펼치기';
+  more.ontoggle=()=>{key.textContent='공모주 524건 · 횟수별 모의 손익 '+(more.open?'접기':'펼치기')};
+  more.append(key);sample.replaceWith(more);portfolioSamples(raw.map(Number),key);
+}
+
 function articleExhibits(){
+  installLawPlan();
   installCoveredPlan();
   installPayoutPlan();
   installGoalPlan();
@@ -5322,10 +5452,12 @@ function articleExhibits(){
       if(raw.length!==524||raw.some(x=>!/^-?\d{1,7}$/.test(x)))return;
       series=raw.map(Number);
     }
-    try{url=plotResearch(el.dataset.src.slice(9),i+1,head,sub,rows,source,series);}
+    const kind=el.dataset.src.slice(9);
+    const law=['lawmean','lawdraw','lawarea'].includes(kind);
+    try{url=law?drawLawExhibit(kind,head,sub,rows,source):plotResearch(kind,i+1,head,sub,rows,source,series);}
     catch{return;}
     const fig=document.createElement('figure'),img=document.createElement('img'),cap=document.createElement('figcaption');
-    img.width=1920;img.height=1080;img.alt=head+'. '+sub;
+    img.width=law?2400:1920;img.height=law?1350:1080;img.alt=head+'. '+sub+(law?' '+rows.map(r=>r.join(' ')).join('. '):'');
     img.src=url;cap.textContent=caption;
     fig.append(img,cap);
     const detail=document.createElement('details'),summary=document.createElement('summary');
