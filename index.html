@@ -1007,6 +1007,23 @@
   #abody .plot-table[open] summary{margin-bottom:8px}
   #abody .plot-table summary:focus-visible{outline:2px solid #18634e}
   #abody .plot-table .tw{margin-bottom:8px}
+#abody .payout-plan{margin:18px 0 30px;padding:16px clamp(12px,3vw,24px);border-block:2px solid #15344b;color:#142f45;background:#fff;font-size:16px;line-height:1.55;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
+#abody .payout-plan [hidden]{display:none}
+#abody .payout-plan .pp-note{margin:8px 0 13px;font-size:15px;color:#506471}
+#abody .payout-plan button{display:block;cursor:pointer;min-height:44px;font:inherit;font-weight:650;border:1px solid #ccdedc;border-radius:6px;width:100%;padding:9px 8px;color:#075e52;background:#f2f8f6;margin:9px 0}
+#abody .payout-plan .pp-switch[aria-expanded="true"]{background:#e0eeea}
+#abody .payout-plan :is(input,button):focus-visible{outline:2px solid #126f5d;outline-offset:2px}
+#abody .payout-plan .pp-field{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,32%) 2.4em;align-items:center;gap:6px;font-size:15px;padding:5px 0}
+#abody .payout-plan input{box-sizing:border-box;min-width:0;width:100%;border:1px solid #98abb6;border-radius:5px;color:#102d49;font:inherit;font-size:16px;text-align:right;min-height:44px;padding:5px;-webkit-user-select:text;user-select:text;background:#fff}
+#abody .payout-plan input[aria-invalid="true"]{border-color:#af382a}
+#abody .payout-plan .pp-unit{color:#536572}
+#abody .payout-plan .pp-head{font-weight:700;padding:16px 0 5px;border-top:1px solid #c8d4d9;margin-top:15px}
+#abody .payout-plan .pp-row,#abody .payout-plan .pp-key{display:flex;justify-content:space-between;align-items:baseline;gap:3px 12px;flex-wrap:wrap;padding:6px 0}
+#abody .payout-plan b{margin-left:auto;min-width:0;color:#142f45}
+#abody .payout-plan .pp-key b{font-size:clamp(20px,5vw,24px);color:#056352;letter-spacing:-.035em}
+#abody .payout-plan .pp-month{display:grid;grid-template-columns:2.5em repeat(2,minmax(0,1fr));text-align:right;padding:7px 0;gap:3px;border-bottom:1px solid #dce4e6;font-size:15px;margin:0}
+#abody .payout-plan .pp-month>span:first-child{text-align:left}
+
 </style>
 </head>
 <body>
@@ -1734,6 +1751,12 @@ const PHIL = {
       "id": "11bd546d-af0b-4145-892e-22aec0f0f9c9",
       "demo": "d36",
       "lead": "둔촌주공 사업비 대출과 코로나19 때의 연준 대책을 통해 정책이 어디까지 투자자를 보호하는지 살펴봅니다."
+    },
+    {
+      "no": 37,
+      "id": "21cb1286-27e0-48cb-9547-5851c441e6e8",
+      "demo": "d37",
+      "lead": "매달 150만 원이 부족할 때 월세와 배당을 어떻게 나눌까요? 미국 배당주 10곳의 지급일을 비교하고 내 보유 수량으로 계산해 봅니다."
     }
   ],
   "intro": [
@@ -1748,7 +1771,7 @@ const SUBJECTS=[["philosophy","투자 철학","compass"],["recipe","주식","cha
 const CATS=[...SUBJECTS,["notice","이용 안내","flag"]];
 const firstThree=[33,25,34]; // 주식 탭의 세 편은 투자 철학 차례와 별도로 유지합니다.
 const stockSeries=firstThree.map(no=>PHIL.items.find(x=>x.no===no)).filter(Boolean);
-const topicOrder={philosophy:PHIL.items.map(x=>x.no),recipe:[...firstThree,6,5,21,24,12,19,26,14,18,27,8,7,17,16],strategy:[10,28,20,29,30,11,22,31],principle:[4,32,15,9,13],notice:[1,23,2,3]};
+const topicOrder={philosophy:PHIL.items.map(x=>x.no),recipe:[...firstThree,6,5,21,24,12,19,26,14,18,27,8,7,17,16,37],strategy:[10,28,20,29,30,11,22,31],principle:[4,32,15,9,13],notice:[1,23,2,3]};
 function articleNumber(p){return Number((/^(\d+)\./.exec(p.title||"")||[])[1]);}
 function articleName(p){return (p.title||"").replace(/^\d+\.\s*/,"");}
 function readingRows(rows){
@@ -2223,7 +2246,7 @@ function pagePhil(){
       '<h1 class="ph">투자 철학</h1>'+
       '<div class="phil-intro" data-reading>'+PHIL.intro.map((t,i)=>i===3?'<p><strong>'+esc(t)+'</strong></p>':'<p>'+esc(t)+'</p>').join("")+'</div>'+
     '</header>'+
-    '<div class="phil-sec"><h2>'+(rows.filter(p=>p.philLead).length===PHIL.items.length?'처음 오셨다면 이 여섯 편부터 읽어보세요.':'처음 읽는 투자 철학')+'</h2>'+body+
+    '<div class="phil-sec"><h2>'+(rows.filter(p=>p.philLead).length===PHIL.items.length?'처음 오셨다면 이 일곱 편부터 읽어보세요.':'처음 읽는 투자 철학')+'</h2>'+body+
     (rows.some(p=>p.philLead)?'<p class="phil-note" data-reading>목돈 투자와 월급 투자 비교에는 1993년 2월부터 2026년 12월까지의 SPY 자료를 사용했습니다. 대기자금 이자는 0%로 가정했습니다. 비교 구간이 서로 겹치므로 과거에 앞선 비율을 미래의 성공 확률로 볼 수는 없습니다.</p>':'')+'</div>'+
     '<div class="phil-foot"><a href="#c/all">전체 글 검색</a>'+
       '<a href="#c/recipe">주식 전체 보기</a><a href="#archive">아카이브 홈</a></div>'+
@@ -2271,7 +2294,7 @@ function pageArcHome(){
       (intro.length>4?'<a href="#c/notice">안내 전체 보기</a>':'')+'</div>':'')+toolBlk+'</div>';
 }
 function studyList(rows,cat,sections){
-  const labels={33:"먼저 읽는 투자 상식",6:"처음 시작할 때",24:"사고팔 때",18:"계좌와 세금",8:"다른 구성과 비교할 때"};
+  const labels={33:"먼저 읽는 투자 상식",6:"처음 시작할 때",24:"사고팔 때",18:"계좌와 세금",8:"다른 구성과 비교할 때",37:"은퇴 후 생활비를 준비할 때"};
   return '<div class="arc-lessons" data-reading>'+rows.map((p,i)=>{
     const no=articleNumber(p), label=sections&&cat==="recipe"?labels[no]:null;
     return (label?'<h2>'+esc(label)+'</h2>':'')+
@@ -3514,7 +3537,7 @@ async function loadArc(){
   /* 투자 철학 — 원래 글을 번호로 찾아 잇습니다 */
   if(route==="philosophy"){ await philLoad(); return; }
   /* 글을 바로 열었을 때도 앞뒤를 보여 주려면 차례를 알아야 합니다 (한 번만 받습니다) */
-  if(route==="post" && (philContext || PHIL.items.some(x=>[35,36].includes(x.no) && (x.id===openP||(!live&&x.demo===openP))))){
+  if(route==="post" && (philContext || PHIL.items.some(x=>[35,36,37].includes(x.no) && (x.id===openP||(!live&&x.demo===openP))))){
     const readingId=openP;
     await philLoad();
     if(epoch!==arcEpoch || route!=="post" || openP!==readingId)return;
@@ -4726,7 +4749,66 @@ function plotResearch(type,n,head,sub,values,source){
   label('겨울잠 오피니언',1844,74,39,334,700,navy,'right');
   label(head,76,183,81,1764,700,navy,'left','"Noto Serif CJK KR","AppleMyungjo","Batang",serif');
   label(sub,79,290,46,1760,500,muted);
-  if(type==='bars'){
+  if(type==='yieldpoints'){
+    if(values.length!==3)throw Error('비교 기간 확인');
+    const font='Arial,sans-serif';
+    label('기준일',84,410,43,320,600,muted);
+    label('종가',623,410,43,209,600,muted,'right');
+    label('연환산 배당',978,410,43,315,600,muted,'right');
+    label('시가배당률',1102,410,43,488,600,muted);
+    rule(78,463,1843,463,navy,3);
+    for(const [i,[date,price,rate,percent]] of values.entries()){
+      const y=543+i*147,p=parseFloat(percent);
+      if(!(p>=0&&p<=8)||Math.abs(100*Number(rate)/Number(price)-p)>.0051)throw Error('배당률 확인');
+      const high=p===Math.max(...values.map(v=>parseFloat(v[3]))),ink=high?teal:navy;
+      if(high){g.fillStyle='#e9f5f1';g.fillRect(69,y-71,1781,142)}
+      label(date,85,y,54,334,600,ink,'left',font);
+      label('$'+price,623,y,58,219,high?700:500,ink,'right',font);
+      label('$'+rate,978,y,58,264,high?700:500,ink,'right',font);
+      g.fillStyle='#dae5eb';g.fillRect(1101,y-26,465,52);
+      g.fillStyle=high?teal:blue;g.fillRect(1101,y-26,p*465/8,52);
+      label(percent,1835,y,65,251,700,ink,'right',font);
+    }
+  }else if(type==='paycalendar'){
+    if(values.length!==10)throw Error('지급 표 확인');
+    const data=values.map(([title,,payments])=>[title.split(' · ')[0],payments.split(' · ').map(d=>Number(d.split('/')[0]))]);
+    const x=m=>615+(m-1)*106;
+    for(let m=1;m<=12;m++)label(m+'월',x(m),413,44,94,650,muted,'center');
+    label('종목 기호',83,413,42,380,550,muted);
+    rule(76,464,1844,464,navy,3);
+    for(const [i,set] of [data.slice(0,3),data.slice(3,6),data.slice(6,9),data.slice(9)].entries()){
+      const mlist=set[0][1];
+      if(!set.every(pair=>pair[1].join(',')===mlist.join(',')))throw Error('지급 그룹 변동');
+      const y=526+i*114,ink=i===3?gold:i===2?teal:i===1?blue:navy;
+      if(i===3){g.fillStyle='#f8f4eb';g.fillRect(70,y-56,1782,112)}
+      label(set.map(d=>d[0]).join(' · '),84,y,52,462,700,ink,'left','Arial,sans-serif');
+      for(let m=1;m<=12;m++){
+        if(mlist.includes(m))dot(x(m),y,32,ink);
+        else rule(x(m)-11,y,x(m)+11,y,'#c4d1da',5);
+      }
+      if(i<3)rule(80,y+57,1841,y+57);
+    }
+  }else if(type==='payflow'){
+    if(values.length!==12)throw Error('지급월 확인');
+    const x=i=>246+136.5*i,y=n=>834-2.58*n;
+    const font='Arial,sans-serif';
+    for(const [i,[name,col]] of [['분기배당',blue],['월배당','#a67c39']].entries()){
+      g.fillStyle=col;g.fillRect(91+i*306,374,42,36);
+      label(name,151+i*306,393,42,225,550,navy);
+    }
+    for(const v of [0,50,100]){
+      label(String(v),145,y(v),39,103,600,muted,'right',font);
+      rule(170,y(v),1831,y(v),v===0?navy:line,v===0?3:2);
+    }
+    for(const [i,[month,a,b,total]] of values.entries()){
+      const xx=x(i),v=Number(total);
+      if(!(Number(a)>0&&Number(b)>0&&v<144&&Math.abs(Number(a)+Number(b)-v)<.00001))throw Error('지급액 확인');
+      g.fillStyle=blue;g.fillRect(xx-42,y(+a),84,834-y(+a));
+      g.fillStyle='#a67c39';g.fillRect(xx-42,y(v),84,y(+a)-y(v)+.5);
+      label(v.toFixed(2),xx,y(v)-38,38,130,700,navy,'center',font);
+      label(month.split(' ')[0],xx,893,44,119,650,navy,'center');
+    }
+  }else if(type==='bars'){
     if(values.length!==3)throw Error('표 행 수 확인');
     const x=531,bar=997;
     for(const pct of [0,25,50,75,100]){
@@ -4791,7 +4873,128 @@ function plotResearch(type,n,head,sub,values,source){
   if(!png.startsWith('data:image/png'))throw Error('도표 변환 실패');
   return png;
 }
+function installPayoutPlan(){
+  const block=document.querySelector('#abody div[data-src="income-plan"]');
+  const body=document.querySelector('#abody div[data-src="research-paycalendar"] table')?.tBodies[0];
+  if(!block||block.querySelector('.payout-plan')||!body)return;
+  const seed=(block.querySelector(':scope > p')?.dataset.src||'').split(',');
+  const rows=Array.from(body.rows);
+  if(!rows.length||seed.length!==6+rows.length||seed.some(s=>!/^\d+(\.\d+)?$/.test(s)))return;
+  const payments=[];
+  for(const row of rows){
+    if(row.cells.length!==3)return;
+    const months=Array(12).fill(0);
+    for(const item of row.cells[2].textContent.split('·')){
+      const m=item.trim().match(/^(\d{1,2})\/(\d{1,2})\s*\$([\d,]+(?:\.\d{1,4})?)$/);
+      if(!m||+m[1]<1||+m[1]>12||+m[2]<1||+m[2]>31)return;
+      const units=Math.round(Number(m[3].replace(/,/g,''))*10000);
+      if(!Number.isSafeInteger(units))return;
+      months[+m[1]-1]+=units;
+    }
+    payments.push(months);
+  }
+  const root=document.createElement('div');root.className='payout-plan';
+  function add(parent,tag,cls,txt){
+    const node=document.createElement(tag);
+    if(cls)node.className=cls;
+    if(txt!=null)node.textContent=txt;
+    parent.append(node);
+    return node;
+  }
+  const controls=[],monthCells=[];
+  const caption=add(root,'div','pp-note');
+  function group(title){
+    const button=add(root,'button','pp-switch');
+    button.type='button';
+    const panel=add(root,'div','pp-panel');
+    function toggle(open){
+      button.setAttribute('aria-expanded',String(open));
+      panel.hidden=!open;button.textContent=title+(open?' 접기':' 펼치기');
+    }
+    button.addEventListener('click',()=>toggle(panel.hidden));toggle(false);
+    return panel;
+  }
+  function field(panel,name,unit){
+    const label=add(panel,'label','pp-field');
+    add(label,'span','',name);
+    const input=add(label,'input');input.type='number';input.min='0';
+    input.step=unit==='주'?'1':'any';input.inputMode=unit==='주'?'numeric':'decimal';
+    if(unit==='%')input.max='100';
+    input.autocomplete='off';input.value=seed[controls.length];
+    add(label,'span','pp-unit',unit);controls.push(input);
+  }
+  const plan=group('생활비·환율 설정');
+  ['월 생활비','월 연금','월 순임대료','세전 연 배당률','가정 차감률','달러당 환율'].forEach((s,i)=>field(plan,s,i<3?'만 원':i<5?'%':'원'));
+  const holdings=group('보유 주식 수');
+  rows.forEach(row=>field(holdings,row.cells[0].textContent.trim(),'주'));
+  const reset=add(holdings,'button','pp-reset','모든 입력값을 예시로 복원');reset.type='button';
+  reset.addEventListener('click',()=>{controls.forEach((c,i)=>{c.value=seed[i];});update();});
+  const summary=add(root,'div','pp-results');summary.setAttribute('aria-live','polite');
+  function metric(title,big){
+    const line=add(summary,'div',big?'pp-key':'pp-row');
+    add(line,'span','',title);
+    return add(line,'b');
+  }
+  const need=metric('연금과 월세를 뺀 월 부족액');
+  const goal=metric('부족액을 채울 총 배당 투자금',true);
+  const formula=add(summary,'div','pp-note');
+  add(summary,'div','pp-head','2026년 내 주식 수로 다시 계산하면');
+  const net=metric('월평균 배당 실수령액',true);
+  const short=metric('월평균 배당을 뺀 부족액');
+  const gross=metric('연간 세전 배당');
+  const annual=metric('연간 실수령액');
+  const byMonth=group('월별 실수령액과 부족액');
+  const header=add(byMonth,'div','pp-month pp-note');
+  ['월','실수령액','부족액'].forEach(s=>add(header,'span','',s));
+  for(let i=1;i<=12;i++){
+    const line=add(byMonth,'div','pp-month');
+    add(line,'span','',i+'월');monthCells.push([add(line,'span'),add(line,'span')]);
+  }
+  add(root,'div','pp-note','매 지급일에 입력한 주식 수를 보유했다고 가정합니다. 고정 환율과 일괄 차감률로 계산한 예시입니다. 실제 세금과 미래 배당은 달라질 수 있습니다. 입력값은 저장하거나 전송하지 않습니다.');
+  const fmt=new Intl.NumberFormat('ko-KR',{maximumFractionDigits:4});
+  const won=n=>fmt.format(Math.round(n))+'원';
+  function update(){
+    const vals=controls.map(c=>c.valueAsNumber);
+    let error='';
+    controls.forEach((c,i)=>{
+      if(i>=6&&!c.value&&!c.validity.badInput)vals[i]=0;
+      const n=vals[i];
+      const valid=Number.isFinite(n)&&c.validity.valid&&n>=0&&(i!==5||n>0)&&(i<6||Number.isSafeInteger(n));
+      c.setAttribute('aria-invalid',String(!valid));
+      if(!valid&&!error)error=c.parentNode.firstChild.textContent+' 값을 확인해 주세요.';
+    });
+    const [cost,pension,rent,yieldPct,cut,fx]=vals;
+    const gap=Math.max(0,Math.round((cost-pension-rent)*10000));
+    const kept=(100-cut)/100;
+    const units=Array.from({length:12},(_,m)=>payments.reduce((total,p,j)=>total+p[m]*vals[6+j],0));
+    const usd=units.reduce((s,n)=>s+n,0)/10000;
+    const total=usd*fx*kept;
+    const required=gap===0?0:yieldPct*kept===0?null:Math.round(gap*1200/(yieldPct*kept));
+    if(!error&&[gap,total,usd*fx,required,...units].some(v=>v!=null&&(!Number.isFinite(v)||v>Number.MAX_SAFE_INTEGER)))error='입력 금액이나 주식 수가 너무 큽니다.';
+    if(error){
+      caption.textContent=error;summary.hidden=true;
+      monthCells.forEach(pair=>pair.forEach(c=>{c.textContent='—';}));
+      return;
+    }
+    summary.hidden=false;
+    caption.textContent='월 생활비 '+fmt.format(cost)+'만 원 · 연금 '+fmt.format(pension)+'만 원 · 순월세 '+fmt.format(rent)+'만 원 · 차감 '+fmt.format(cut)+'% · 환율 '+fmt.format(fx)+'원';
+    need.textContent=won(gap);
+    goal.textContent=required===null?'배당으로 충당 불가':won(required);
+    formula.textContent='월 부족액 × 12 ÷ 차감 후 연 배당률('+fmt.format(yieldPct*kept)+'%). 세전 연 '+fmt.format(yieldPct)+'%를 가정한 총액이며 현금 예비비는 별도입니다.';
+    net.textContent=won(total/12);
+    short.textContent=won(Math.max(0,gap-total/12));
+    gross.textContent='$'+fmt.format(usd);
+    annual.textContent=won(total);
+    monthCells.forEach(([cash,lack],m)=>{
+      const n=units[m]/10000*fx*kept;
+      cash.textContent=won(n);lack.textContent=won(Math.max(0,gap-n));
+    });
+  }
+  root.addEventListener('input',update);update();block.append(root);
+}
+
 function articleExhibits(){
+  installPayoutPlan();
   const blocks=document.querySelectorAll('#abody div[data-src^="research-"]');
   blocks.forEach((el,i)=>{
     const table=el.querySelector('table'),tw=table?.closest('.tw');
@@ -4799,7 +5002,8 @@ function articleExhibits(){
     if(!tw||!table.tBodies.length||notes.length!==4||i>7)return;
     const [head,sub,source,caption]=notes;
     const rows=Array.from(table.tBodies[0].rows,row=>Array.from(row.cells,c=>c.textContent.trim()));
-    if(rows.some(r=>r.length!==3))return;
+    const size=['research-yieldpoints','research-payflow'].includes(el.dataset.src)?4:3;
+    if(rows.some(r=>r.length!==size))return;
     let url;
     try{url=plotResearch(el.dataset.src.slice(9),i+1,head,sub,rows,source);}
     catch{return;}
