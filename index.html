@@ -1806,7 +1806,7 @@ const PHIL = {
       "no": 39,
       "id": "4cbe94d1-791a-48d3-abba-a903a7af1f41",
       "demo": "d39",
-      "lead": "1억 원과 10억 원에서 나오는 현금은 얼마나 다를까요? 미국 주식 10년과 임대주택 30개 도시권 자료로 비교합니다."
+      "lead": "평촌 아파트의 월세 150만 원과 매매가 변화를 비교합니다. 미국 주식은 SPY와 SCHD에 1만 달러씩 넣고 10년간 받은 분배금과 평가차익을 따져 봅니다."
     },
     {
       "no": 37,
@@ -1979,7 +1979,7 @@ async function philLoad(){
     const visible=p=>!p.deleted_at&&(p.status==="published"||(p.status==="scheduled"&&Date.parse(p.publish_at)<=Date.now()));
     const rows=PHIL.items.map(x=>{
       const p=linked.rows.find(p=>visible(p)&&(p.id===x.id||(!live&&p.id===x.demo)));
-      return p?{...p,philLead:(x.no===41&&p.excerpt)||x.lead}:null;
+      return p?{...p,philLead:((x.no===41||x.no===39)&&p.excerpt)||x.lead}:null;
     }).filter(Boolean);
     const seen=new Set(rows.map(x=>x.id));
     for(let offset=0;;){
@@ -4891,9 +4891,13 @@ function plotResearch(type,n,head,sub,values,source,series){
       label(loss,xx,Y(p)-45,58,282,730,i===4?teal:navy,'center');
       label(n,xx,875,51,281,600,navy,'center');
     });
-  }else if(type==='twobars'){
+  }else if(type==='twobars'||type==='aptcash'){
     if(values.length!==2)throw Error('두 항목을 확인하세요');
-    const nums=values.map(r=>Number(r[2].replace(/[$,원만\s]/g,'')));
+    const nums=values.map(r=>{
+      if(type==='twobars')return Number(r[2].replace(/[$,원만\s]/g,''));
+      const m=/^(?:(\d+)억\s*)?([\d,]+)만\s*원$/.exec(r[2]);
+      return m?Number(m[1]||0)*10000+Number(m[2].replace(/,/g,'')):NaN;
+    });
     if(!nums.every(v=>Number.isFinite(v)&&v>=0)||!Math.max(...nums))throw Error('수치 확인');
     for(const [j,[name,remark,value]] of values.entries()){
       const yy=445+264*j,col=j?teal:navy;
@@ -4903,6 +4907,26 @@ function plotResearch(type,n,head,sub,values,source,series){
       g.fillStyle='#e9eff3';g.fillRect(80,yy+77,1760,67);
       g.fillStyle=col;g.fillRect(80,yy+77,1760*nums[j]/Math.max(...nums),67);
     }
+  }else if(type==='fundcash'){
+    if(values.length!==3)throw Error('비교할 항목을 확인하세요');
+    const amounts=values.map(r=>r.slice(1).map(t=>/^\$[\d,]+$/.test(t)?Number(t.slice(1).replace(/,/g,'')):NaN));
+    const max=Math.max(...amounts[0],...amounts[1]);
+    if(!amounts.flat().every(Number.isFinite)||max<=0)throw Error('금액 확인');
+    const funds=['SPY','SCHD'],colors=[navy,teal];
+    for(const i of [0,1]){
+      const top=393+i*233;
+      label(values[i][0],80,top+49,61,370,700,navy);
+      for(const j of [0,1]){
+        const y=top+j*95;
+        label(funds[j],672,y,57,211,700,colors[j],'right');
+        g.fillStyle='#e9eff3';g.fillRect(725,y-28,777,56);
+        g.fillStyle=colors[j];g.fillRect(725,y-28,777*amounts[i][j]/max,56);
+        label(values[i][j+1],1840,y,67,326,700,colors[j],'right');
+      }
+    }
+    g.fillStyle='#eef4f6';g.fillRect(76,807,1768,120);
+    label(values[2][0],96,867,50,444,700,navy);
+    for(const j of [0,1])label(funds[j]+'   '+values[2][j+1],1140+660*j,867,65,614,700,colors[j],'right');
   }else if(type==='rentparts'){
     if(values.length!==3)throw Error('비교 표 확인');
     const vals=values.map(r=>r.slice(1).map(x=>parseFloat(x)));
@@ -5457,7 +5481,7 @@ function articleExhibits(){
     try{url=law?drawLawExhibit(kind,head,sub,rows,source):plotResearch(kind,i+1,head,sub,rows,source,series);}
     catch{return;}
     const fig=document.createElement('figure'),img=document.createElement('img'),cap=document.createElement('figcaption');
-    img.width=law?2400:1920;img.height=law?1350:1080;img.alt=head+'. '+sub+(law?' '+rows.map(r=>r.join(' ')).join('. '):'');
+    img.width=law?2400:1920;img.height=law?1350:1080;img.alt=head+'. '+sub+((law||kind==='fundcash'||kind==='aptcash')?' '+rows.map(r=>r.join(' ')).join('. '):'');
     img.src=url;cap.textContent=caption;
     fig.append(img,cap);
     const detail=document.createElement('details'),summary=document.createElement('summary');
