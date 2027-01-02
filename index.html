@@ -1015,6 +1015,11 @@
   #abody .plot-table .tw{margin-bottom:8px}
 #abody .payout-plan{margin:18px 0 30px;padding:16px clamp(12px,3vw,24px);border-block:2px solid #15344b;color:#142f45;background:#fff;font-size:16px;line-height:1.55;font-variant-numeric:tabular-nums;letter-spacing:-.015em}
 #abody .payout-plan [hidden]{display:none}
+#abody .sample-ipo input[type="range"]{display:block;margin:3px 0;padding:0;border:none;accent-color:#056352;cursor:pointer}
+#abody .sample-ipo .ipo-presets{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-bottom:10px}
+#abody .sample-ipo .ipo-presets button{padding:4px 0;margin:0;font-size:clamp(14px,3.8vw,16px);letter-spacing:-.04em;white-space:nowrap}
+#abody .sample-ipo button[aria-pressed=true]{background:#15344b;color:white;border-color:#15344b}
+#abody .sample-ipo .pp-note{margin-bottom:0}
 #abody .payout-plan .pp-note{margin:8px 0 13px;font-size:15px;color:#506471}
 #abody .payout-plan button{display:block;cursor:pointer;min-height:44px;font:inherit;font-weight:650;border:1px solid #ccdedc;border-radius:6px;width:100%;padding:9px 8px;color:#075e52;background:#f2f8f6;margin:9px 0}
 #abody .payout-plan .pp-switch[aria-expanded="true"]{background:#e0eeea}
@@ -1723,6 +1728,12 @@ const ARC_BUCKET = "archive";          /* 후기 사진(community)과 분리합�
 const PHIL = {
   "items": [
     {
+      "no": 41,
+      "id": "f52c8ad4-914d-4c60-967f-e76373e9fc0f",
+      "demo": "d41",
+      "lead": "처음 5건은 모두 손실이었습니다. 공모주를 한 주씩 받았다면 10건, 100건, 524건에서 결과가 어떻게 달라졌을까요?"
+    },
+    {
       "no": 35,
       "id": "1001c9c6-4ffa-433b-b60f-57429448bb1a",
       "demo": "d35",
@@ -1779,10 +1790,7 @@ const PHIL = {
   ],
   "intro": [
     "“이 선택을 100번 반복하면 내 돈은 늘어날까?”",
-    "10만 원씩 여섯 번 벌고 20만 원씩 네 번 잃으면 승률은 60%여도 20만 원 손해입니다.",
-    "저는 과거 통계로 승률과 손익의 크기를 함께 따집니다. 비용을 빼고도 평균적으로 이익을 기대할 수 있을 때 제게 ‘확률 우위’가 있다고 봅니다.",
-    "같은 조건에서 서로 독립적인 시행을 반복할수록 평균 손익은 기댓값에 가까워집니다. 이를 ‘대수의 법칙’이라고 합니다.",
-    "시장은 변하고 손실이 잇따를 수도 있습니다. 그래서 저는 지금도 조건이 유리한지 확인하고, 몇 번 틀려도 다음 기회를 잡을 수 있게 투자 금액을 정합니다.",
+    "저는 과거 통계로 승률과 손익의 크기를 함께 따져 봅니다. 비용을 빼고도 제게 유리한지, 몇 번 틀려도 계속할 수 있는지 확인합니다.",
     "제게 유리한 선택을 오래 반복하는 것. 이것이 제가 자산을 키워 가는 방법입니다."
   ],
   "summary": "저는 과거 통계로 유리한 선택을 찾고, 누구나 직접 확인하고 실천할 수 있는 투자 방법을 고민합니다. 그래서 확률론적 사고, 재현 가능성, 실용성을 중요하게 생각합니다."
@@ -3575,7 +3583,7 @@ async function loadArc(){
   if(route==="philosophy"){ await philLoad(); return; }
   /* 글을 바로 열었을 때도 앞뒤를 보여 주려면 차례를 알아야 합니다 (한 번만 받습니다) */
   if(route==="post" && dividendReading)philContext=false;
-  if(route==="post" && !dividendReading && (philContext || PHIL.items.some(x=>[35,36,37,39,40].includes(x.no) && (x.id===openP||(!live&&x.demo===openP))))){
+  if(route==="post" && !dividendReading && (philContext || PHIL.items.some(x=>[35,36,37,39,40,41].includes(x.no) && (x.id===openP||(!live&&x.demo===openP))))){
     const readingId=openP;
     await philLoad();
     if(epoch!==arcEpoch || route!=="post" || openP!==readingId)return;
@@ -4765,7 +4773,7 @@ const nativeRatios={
 };
 /* 본문 표에서 직접 그리는 도표. 데이터와 출처는 글 안에만 저장합니다.
    렌더링을 지원하지 않는 화면이나 편집기에서는 원래 표를 그대로 읽습니다. */
-function plotResearch(type,n,head,sub,values,source){
+function plotResearch(type,n,head,sub,values,source,series){
   const c=document.createElement('canvas');
   c.width=1920;c.height=1080;
   const g=c.getContext('2d');
@@ -4790,7 +4798,67 @@ function plotResearch(type,n,head,sub,values,source){
   label('겨울잠 오피니언',1844,74,39,334,700,navy,'right');
   label(head,76,183,81,1764,700,navy,'left','"Noto Serif CJK KR","AppleMyungjo","Batang",serif');
   label(sub,79,290,46,1760,500,muted);
-  if(type==='twobars'){
+  if(type==='ipopath'){
+    if(!Array.isArray(series)||series.length<2)throw Error('상장 순서 확인');
+    let sum=0;
+    const mean=series.map((x,j)=>(sum+=x)/(j+1));
+    const kr=v=>Math.round(v).toLocaleString('ko-KR').replace('-','−');
+    const left=258,right=1560, hi=13000,lo=-2000;
+    if(mean.some(x=>x>hi||x<lo))throw Error('축 범위 확인');
+    const X=i=>left+i*(right-left)/(mean.length-1),Y=v=>360+(hi-v)*485/(hi-lo);
+    for(const v of [0,4000,8000,12000]){
+      rule(left,Y(v),right,Y(v),v===0?navy:line,v===0?3:2);
+      label(kr(v),left-25,Y(v),44,168,620,muted,'right');
+    }
+    for(const v of [1,100,200,300,400,524]){
+      label(kr(v)+(v===524?'건':''),X(v-1),891,46,164,620,muted,'center');
+    }
+    g.save();g.lineWidth=7;g.strokeStyle=teal;g.lineJoin='round';g.beginPath();
+    mean.forEach((v,i)=>i?g.lineTo(X(i),Y(v)):g.moveTo(X(i),Y(v)));
+    g.stroke();g.restore();
+    dot(right,Y(mean.at(-1)),15,teal);label(kr(mean.at(-1))+'원',1842,Y(mean.at(-1)),55,248,700,teal,'right');
+    const low=mean.indexOf(Math.min(...mean)),high=mean.indexOf(Math.max(...mean));
+    dot(X(low),Y(mean[low]),13,'#a3362f');
+    label((low+1)+'건  '+kr(mean[low])+'원',X(low)+35,839,42,405,690,'#a3362f');
+    dot(X(high),Y(mean[high]),14,gold);
+    rule(X(high),Y(mean[high])+18,X(high),601,gold,3);
+    label((high+1)+'건  '+kr(mean[high])+'원',X(high),644,54,543,700,navy,'center');
+    label('LG에너지솔루션 상장',X(high),711,41,506,600,muted,'center');
+  }else if(type==='ipowindows'){
+    const num=t=>Number(t.replace(/[,원\s]/g,'').replace('−','-'));
+    if(values.length!==6)throw Error('구간 확인');
+    const X=v=>505+v/80000*1003;
+    label('종목 수',80,379,44,247,600,muted);
+    label('최저',399,379,44,212,600,'#993e35','right');
+    label('최고',1844,379,44,267,600,teal,'right');
+    for(const v of [0,20000,40000,60000,80000]){
+      label(v===0?'0':(v/10000)+'만',X(v),377,40,173,510,muted,'center');
+      rule(X(v),427,X(v),921,v?line:navy,v?2:3);
+    }
+    values.forEach(([n,a,b],i)=>{
+      const y=462+i*85, min=num(a),max=num(b);
+      if(!(min>=-8000&&min<=max&&max<=80000))throw Error('범위 확인');
+      label(n,80,y,50,199,680,navy);
+      label(a,399,y,48,222,660,min<0?'#993e35':navy,'right');
+      rule(X(min),y,X(max),y,'#7f9cac',13);
+      dot(X(min),y,15,min<0?'#a3453a':navy);dot(X(max),y,15,teal);
+      label(b,1844,y,50,257,700,teal,'right');
+    });
+  }else if(type==='ipochance'){
+    if(values.length!==5)throw Error('시행 수 확인');
+    const Y=v=>809-v*9.4;
+    for(const v of [0,10,20,30,40]){
+      rule(190,Y(v),1840,Y(v),v?line:navy,v?2:3);
+      label(v+'%',163,Y(v),40,108,510,muted,'right');
+    }
+    values.forEach(([n,loss,profit],i)=>{
+      const p=parseFloat(loss),xx=365+319*i;
+      if(!(p>0&&p<=40&&Math.abs(100-p-parseFloat(profit))<0.01))throw Error('확률 확인');
+      g.fillStyle=i===4?teal:blue;g.fillRect(xx-94,Y(p),188,809-Y(p));
+      label(loss,xx,Y(p)-45,58,282,730,i===4?teal:navy,'center');
+      label(n,xx,875,51,281,600,navy,'center');
+    });
+  }else if(type==='twobars'){
     if(values.length!==2)throw Error('두 항목을 확인하세요');
     const nums=values.map(r=>Number(r[2].replace(/[$,원만\s]/g,'')));
     if(!nums.every(v=>Number.isFinite(v)&&v>=0)||!Math.max(...nums))throw Error('수치 확인');
@@ -5201,6 +5269,40 @@ function installGoalPlan(){
   root.addEventListener('input',calc);host.append(root);calc();
 }
 
+function portfolioSamples(changes,after){
+  // 상장일 순 모의 손익. 회원 전용 글에 포함된 숫자만 사용하며 개인 입력은 저장하지 않습니다.
+  const panel=document.createElement('div');panel.className='payout-plan sample-ipo';
+  const add=(parent,tag,cl,t='')=>{const n=document.createElement(tag);n.className=cl;n.textContent=t;parent.append(n);return n};
+  const caption=add(panel,'label','pp-key','처음부터 몇 건까지 볼까요?');
+  const count=add(caption,'b','');
+  const slider=add(panel,'input','');
+  slider.type='range';slider.min='1';slider.max=String(changes.length);slider.step='1';slider.value='5';
+  slider.id='ipo-sample-size';caption.htmlFor=slider.id;
+  const keys=add(panel,'div','ipo-presets');
+  const out=add(panel,'div','');out.setAttribute('aria-live','polite');
+  const row=(name,big)=>add(add(out,'div',big?'pp-key':'pp-row',name),'b','');
+  const total=row('누적 손익',true),avg=row('한 건당 평균',true),freq=row('이익 · 보합 · 손실'),rate=row('이익 비율');
+  add(panel,'div','pp-note','상장 순서대로 한 종목당 1주를 가정합니다. 각 손익에서 청약료 2,000원을 뺐습니다.');
+  const amounts=[];let sum=0,pos=0,neg=0;
+  for(const x of changes){sum+=x;if(x>0)pos++;if(x<0)neg++;amounts.push({sum,pos,neg});}
+  const buttons=[5,10,100,163,changes.length].map(n=>{
+    const e=add(keys,'button','',n+'건');e.type='button';e.value=String(n);
+    e.onclick=()=>{slider.value=e.value;show()};return e;
+  });
+  function show(){
+    const n=Number(slider.value),{sum,pos,neg}=amounts[n-1];
+    count.textContent=n+'건';slider.setAttribute('aria-valuetext',n+'건');
+    buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.value===slider.value)));
+    for(const [t,v] of [[total,sum],[avg,sum/n]]){
+      t.textContent=(v<0?'−':v>0?'+':'')+Math.round(Math.abs(v)).toLocaleString('ko-KR')+'원';
+      t.style.color=v<0?'#a3362f':'';
+    }
+    freq.textContent=pos+' · '+(n-pos-neg)+' · '+neg+'건';
+    rate.textContent=(100*pos/n).toFixed(1)+'%';
+  }
+  slider.addEventListener('input',show);show();after.after(panel);
+}
+
 function articleExhibits(){
   installCoveredPlan();
   installPayoutPlan();
@@ -5214,8 +5316,13 @@ function articleExhibits(){
     const rows=Array.from(table.tBodies[0].rows,row=>Array.from(row.cells,c=>c.textContent.trim()));
     const size=['research-monthlykr','research-yieldpoints','research-payflow'].includes(el.dataset.src)?4:3;
     if(rows.some(r=>r.length!==size))return;
-    let url;
-    try{url=plotResearch(el.dataset.src.slice(9),i+1,head,sub,rows,source);}
+    let series,url;
+    if(el.dataset.src==='research-ipopath'){
+      const raw=(el.querySelector(':scope > p[data-src]')?.dataset.src||'').split(',');
+      if(raw.length!==524||raw.some(x=>!/^-?\d{1,7}$/.test(x)))return;
+      series=raw.map(Number);
+    }
+    try{url=plotResearch(el.dataset.src.slice(9),i+1,head,sub,rows,source,series);}
     catch{return;}
     const fig=document.createElement('figure'),img=document.createElement('img'),cap=document.createElement('figcaption');
     img.width=1920;img.height=1080;img.alt=head+'. '+sub;
@@ -5227,6 +5334,7 @@ function articleExhibits(){
     const foot=document.createElement('p');foot.className='fs-sm c-muted';foot.textContent=sub+' · '+source;
     detail.append(summary,tw,foot);
     el.replaceWith(fig,detail);
+    if(series)portfolioSamples(series,detail);
   });
 }
 
