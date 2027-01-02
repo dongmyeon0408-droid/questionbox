@@ -840,6 +840,12 @@
   .first-three a.ft-all{grid-template-columns:minmax(0,1fr) auto;font-size:14px;color:#18634e;
                         font-weight:650;min-height:42px}
   .first-three i{font-style:normal;color:#23554c}
+  .div-tabs{display:flex;gap:24px;margin:-4px 0 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+  .div-tabs a{font-size:16px;color:var(--navy);font-weight:500;padding:12px 0 10px;text-decoration:none;border-bottom:3px solid transparent}
+  .div-tabs a[aria-current],.div-tabs a:hover{font-weight:700;color:#126450;border-color:currentColor}
+  .art-h .cat.div-up{margin-left:18px}
+  #abody .cc-sim select{box-sizing:border-box;width:100%;min-height:44px;min-width:0;padding:8px;color:#102d49;background:white;border:1px solid #98abb6;font:inherit;font-size:16px;border-radius:5px}
+  #abody .cc-sim button{margin-top:12px}
   .arc-lessons h2{font-size:17px;letter-spacing:-.02em;margin:29px 0 0;padding-bottom:10px;border-bottom:1px solid var(--navy)}
   .arc-lessons a{display:grid;grid-template-columns:31px minmax(0,1fr);gap:8px;padding:18px 0;border-bottom:1px solid var(--line);line-height:1.5}
   .arc-lessons b{font-size:17px;letter-spacing:-.015em}
@@ -1771,7 +1777,7 @@ const SUBJECTS=[["philosophy","투자 철학","compass"],["recipe","주식","cha
 const CATS=[...SUBJECTS,["notice","이용 안내","flag"]];
 const firstThree=[33,25,34]; // 주식 탭의 세 편은 투자 철학 차례와 별도로 유지합니다.
 const stockSeries=firstThree.map(no=>PHIL.items.find(x=>x.no===no)).filter(Boolean);
-const topicOrder={philosophy:PHIL.items.map(x=>x.no),recipe:[...firstThree,6,5,21,24,12,19,26,14,18,27,8,7,17,16,37],strategy:[10,28,20,29,30,11,22,31],principle:[4,32,15,9,13],notice:[1,23,2,3]};
+const topicOrder={philosophy:PHIL.items.map(x=>x.no),recipe:[...firstThree,6,5,21,24,12,19,26,14,18,27,8,7,17,16,37,38],strategy:[10,28,20,29,30,11,22,31],principle:[4,32,15,9,13],notice:[1,23,2,3]};
 function articleNumber(p){return Number((/^(\d+)\./.exec(p.title||"")||[])[1]);}
 function articleName(p){return (p.title||"").replace(/^\d+\.\s*/,"");}
 function readingRows(rows){
@@ -1811,6 +1817,9 @@ const A = {
   /* 투자 철학 : 원래 글을 연결해 둔 목록. 복제본이 아니라 같은 글입니다. */
   phil:{rows:[],total:0,missing:0}, philLoaded:false
 };
+// 배당주 투자는 주식 원문만 연결합니다.
+const dividendPosts=['21cb1286-27e0-48cb-9547-5851c441e6e8','5c588038-bb55-4bce-9e06-97c5f62dc588'];
+let aDividend=false;
 let aCat="all", aView=LS.get("a_view","list"), aSort="new", aSearch="", aBmOnly=false;
 let mQ="", mCat="", mStatus="";
 const A_PAGE = 16, M_PAGE = 20;
@@ -1928,9 +1937,13 @@ async function philLoad(){
   }catch(e){if(epoch===philEpoch)A.phil={rows:[],total:0,error:true};}
   if(epoch===philEpoch)A.philLoaded=true;
 }
-let philContext=false;
+let philContext=false, dividendReading=false;
 document.addEventListener("click",e=>{
   const a=e.target.closest("a");
+  if(a?.hash?.startsWith("#p/")){
+    dividendReading=dividendPosts.includes(a.hash.slice(3))&&((route==="cat"&&aCat==="recipe")||
+      (route==="post"&&dividendPosts.includes(openP)&&(!philContext||dividendReading)));
+  }
   if(a?.hash?.startsWith("#p/"))philContext=!!a.closest(".phil-list,.first-three")||!!(philContext&&(a.closest(".pn")||(a.closest(".abody")&&philNeighbors(a.hash.slice(3)))));
   if(e.target.closest("[data-phil-retry]")){philLoad().then(()=>{homeReading=A.phil.rows;draw();});}
 },true);
@@ -2294,7 +2307,7 @@ function pageArcHome(){
       (intro.length>4?'<a href="#c/notice">안내 전체 보기</a>':'')+'</div>':'')+toolBlk+'</div>';
 }
 function studyList(rows,cat,sections){
-  const labels={33:"먼저 읽는 투자 상식",6:"처음 시작할 때",24:"사고팔 때",18:"계좌와 세금",8:"다른 구성과 비교할 때",37:"은퇴 후 생활비를 준비할 때"};
+  const labels={33:"먼저 읽는 투자 상식",6:"처음 시작할 때",24:"사고팔 때",18:"계좌와 세금",8:"다른 구성과 비교할 때",37:"배당주 투자와 은퇴 생활비"};
   return '<div class="arc-lessons" data-reading>'+rows.map((p,i)=>{
     const no=articleNumber(p), label=sections&&cat==="recipe"?labels[no]:null;
     return (label?'<h2>'+esc(label)+'</h2>':'')+
@@ -2322,7 +2335,7 @@ function pageArcList(){
            (aSearch?'찾는 글이 없습니다.':'아직 올라온 글이 없습니다.'))+'</div>';
   } else {
     body = aView==="card" ? '<div class="cgrid">'+L2.rows.map(pCard).join("")+'</div>'
-                          : guided&&aSort==="guide" ? studyList(L2.rows,aCat,!aSearch)
+                          : guided&&aSort==="guide" ? studyList(L2.rows,aCat,!aSearch&&!aDividend)
                           : L2.rows.map(p=>pRow(p)).join("");
   }
   let pager="";
@@ -2336,17 +2349,25 @@ function pageArcList(){
       (cur<pages-1?'<button class="btn sm ghost" data-act="a-page" data-v="'+(cur+1)+'">다음</button>':'')+
       '</div>';
   }
-  return '<div class="page"><h1 class="ph">'+esc(head)+'</h1><p class="psub">'+esc(sub)+'</p>'+
-   '<div class="fbar">'+
+  const titleRow='<div class="page"><h1 class="ph">'+esc(head)+'</h1><p class="psub">'+esc(sub)+'</p>';
+  const controls='<div class="fbar">'+
      '<input class="inp" style="max-width:240px" id="a-q" placeholder="제목·본문 검색" aria-label="제목·본문 검색" value="'+esc(aSearch)+'">'+
      '<button class="btn sm" data-act="a-search">검색</button>'+
      '<select class="inp" style="max-width:130px" id="a-sort" aria-label="글 정렬">'+
        SRT.map(s=>'<option value="'+s[0]+'"'+(aSort===s[0]?" selected":"")+'>'+s[1]+'</option>').join("")+'</select>'+
      '<div class="vw"><button aria-pressed="'+(aView==="card")+'" data-act="a-vcard">카드형</button>'+
-     '<button aria-pressed="'+(aView==="list")+'" data-act="a-vlist">목록형</button></div></div>'+
+     '<button aria-pressed="'+(aView==="list")+'" data-act="a-vlist">목록형</button></div></div>';
+  const tabs=(!saved&&aCat==="recipe"?'<nav class="div-tabs" aria-label="주식 세부 주제">'+
+      '<a href="#c/recipe"'+(!aDividend?' aria-current="page"':'')+'>주식 전체</a>'+
+      '<a href="#c/recipe/dividend"'+(aDividend?' aria-current="page"':'')+'>배당주 투자</a></nav>':'');
+  if(!saved&&aDividend){
+    return '<div class="page"><h1 class="ph">배당주 투자</h1>'+tabs+
+      (aSearch?'<p class="psub">'+esc(sub)+'</p>':'')+body+pager+controls+'</div>';
+  }
+  return titleRow+controls+
    (saved?'':'<div class="a-chips">'+[["all","전체"]].concat(SUBJECTS.map(c=>[c[0],c[1]]))
      .map(c=>'<button aria-pressed="'+(aCat===c[0])+'" data-act="a-cat" data-v="'+c[0]+'">'+esc(c[1])+'</button>').join("")+'</div>')+
-   body+pager+'</div>';
+   tabs+body+pager+'</div>';
 }
 
 /* 투자 철학 차례 안에 있는 글이면 앞뒤와 전체 목록을 붙입니다.
@@ -2379,6 +2400,7 @@ function pageArcPost(){
   const kb=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
   return '<div class="page"><div class="art">'+
    '<header class="art-h" data-reading><a class="cat" href="#c/'+esc(p.category)+'">'+esc(catOf(p.category))+' 전체 보기</a>'+
+     (dividendPosts.includes(p.id)?'<a class="cat div-up" href="#c/recipe/dividend">배당주 투자 보기</a>':'')+
      (p.status!=="published"?' <span class="st-tag '+st[1]+'">'+st[0]+'</span>':'')+
      '<h1>'+readerTitle(p.title)+'</h1>'+
      '<div class="by"><b>겨울잠</b><span>'+postDay(p.publish_at||p.created_at)+' 발행</span>'+
@@ -2421,6 +2443,7 @@ function pageArcPost(){
      (A.nav.next?'<a class="nx" href="#p/'+A.nav.next.id+'"><div class="d">다음 글</div><div class="t">'+esc(A.nav.next.title)+'</div></a>':'<span></span>')+
      '</div>':'')+
    philNavBlock(p.id)+
+   (dividendPosts.includes(p.id)?'<nav class="arc-help" aria-label="배당주 투자"><a class="all" href="#c/recipe/dividend">배당주 투자 목록으로</a></nav>':'')+
    '<div class="arc-help"><a href="#c/'+esc(p.category)+'">'+esc(catOf(p.category))+' 전체 보기</a><a href="#archive">아카이브 홈</a></div>'+
   '</div></div>';
 }
@@ -3537,7 +3560,8 @@ async function loadArc(){
   /* 투자 철학 — 원래 글을 번호로 찾아 잇습니다 */
   if(route==="philosophy"){ await philLoad(); return; }
   /* 글을 바로 열었을 때도 앞뒤를 보여 주려면 차례를 알아야 합니다 (한 번만 받습니다) */
-  if(route==="post" && (philContext || PHIL.items.some(x=>[35,36,37].includes(x.no) && (x.id===openP||(!live&&x.demo===openP))))){
+  if(route==="post" && dividendReading)philContext=false;
+  if(route==="post" && !dividendReading && (philContext || PHIL.items.some(x=>[35,36,37].includes(x.no) && (x.id===openP||(!live&&x.demo===openP))))){
     const readingId=openP;
     await philLoad();
     if(epoch!==arcEpoch || route!=="post" || openP!==readingId)return;
@@ -3552,14 +3576,17 @@ async function loadArc(){
   }
   if(route==="cat"){
     const off=A.list.page*A_PAGE;
+    const ids=aDividend ? (live?dividendPosts:["d37","d38"]) : null;
     if(aSort==="guide"){
-      const batch=await arcList({cat:aCat,q:aSearch,limit:60});
+      const batch=await arcList({cat:aCat,q:aSearch,limit:60,ids});
+      if(epoch!==arcEpoch||route!=="cat")return;
       if(batch.total<=batch.rows.length){
         A.list.rows=readingRows(batch.rows).slice(off,off+A_PAGE); A.list.total=batch.total;return;
       }
       aSort="new";
     }
-    const r=await arcList({cat:aCat,sort:aSort,q:aSearch,offset:off});
+    const r=await arcList({cat:aCat,sort:aSort,q:aSearch,offset:off,ids});
+    if(epoch!==arcEpoch||route!=="cat")return;
     A.list.rows=r.rows; A.list.total=r.total; return;
   }
   if(route==="post"){
@@ -3577,7 +3604,7 @@ async function loadArc(){
            body:JSON.stringify({p_id:id})}); }catch(e){}
     const near=await arcList({cat:p.category,limit:60});
     if(openP!==id || route!=="post")return;
-    const ordered=readingRows(near.rows), idx=ordered.findIndex(x=>x.id===id);
+    const ordered=readingRows(dividendReading?near.rows.filter(row=>dividendPosts.includes(row.id)):near.rows), idx=ordered.findIndex(x=>x.id===id);
     A.nav=(philContext&&philNeighbors(id)) || (idx>=0 ? {prev:ordered[idx-1]||null,next:ordered[idx+1]||null}:null);
     draw(); hydrateArc();
     return;
@@ -4808,6 +4835,37 @@ function plotResearch(type,n,head,sub,values,source){
       label(v.toFixed(2),xx,y(v)-38,38,130,700,navy,'center',font);
       label(month.split(' ')[0],xx,893,44,119,650,navy,'center');
     }
+  }else if(type==='monthlykr'){
+    if(values.length!==12||!values.every((r,i)=>r.length===4&&r[0]===(i+1)+'월'&&r.slice(1).every(v=>/^\d+$/.test(v)&&+v<=600)))throw Error('월별 분배금 확인');
+    const x=i=>206+114*i,y=v=>845-v*.785,font='Arial,sans-serif';
+    const sets=[['KODEX',navy,600],['TIGER',teal,697],['RISE',gold,503]];
+    for(const v of [0,200,400,600]){
+      rule(188,y(v),1478,y(v),v?line:navy,v?2:3);
+      label(String(v),164,y(v),48,96,600,muted,'right',font);
+    }
+    values.forEach(([m],i)=>label(m,x(i),901,46,108,700,navy,'center'));
+    label('12월 분배금',1685,388,44,332,600,muted,'center');
+    rule(1525,430,1844,430);
+    g.save();g.lineJoin='round';g.lineCap='round';
+    sets.forEach(([name,col,ey],j)=>{
+      const data=values.map(row=>+row[j+1]);
+      g.beginPath();
+      data.forEach((v,i)=>i?g.lineTo(x(i),y(v)):g.moveTo(x(i),y(v)));
+      g.strokeStyle='#fff';g.lineWidth=17;g.stroke();
+      g.strokeStyle=col;g.lineWidth=11;g.stroke();
+      rule(x(11),y(data[11]),1516,ey,col,4);
+      data.forEach((v,i)=>{
+        const a=x(i),b=y(v);
+        if(j===0){dot(a,b,14,col);return;}
+        g.save();g.translate(a,b);
+        if(j===2)g.rotate(Math.PI/4);
+        g.fillStyle=col;g.strokeStyle='#fff';g.lineWidth=3;
+        g.fillRect(-12,-12,24,24);g.strokeRect(-12,-12,24,24);g.restore();
+      });
+      label(name,1534,ey,47,183,700,col,'left',font);
+      label(String(data[11]),1844,ey,59,113,700,col,'right',font);
+    });
+    g.restore();
   }else if(type==='bars'){
     if(values.length!==3)throw Error('표 행 수 확인');
     const x=531,bar=997;
@@ -4993,7 +5051,56 @@ function installPayoutPlan(){
   root.addEventListener('input',update);update();block.append(root);
 }
 
+function installCoveredPlan(){
+  const host=document.querySelector('#abody div[data-src="covered-plan"]');
+  if(!host||host.querySelector('.payout-plan'))return;
+  const seed=(host.querySelector(':scope > p')?.dataset.src||'').split(',').map(Number);
+  if(seed.length!==6||!seed.every(n=>Number.isSafeInteger(n)&&n>0&&n<1e7))return;
+  const root=document.createElement('div');root.className='payout-plan cc-sim';
+  const add=(to,tag,cls,t)=>{
+    const el=document.createElement(tag);if(cls)el.className=cls;
+    el.textContent=t||'';to.append(el);return el;
+  };
+  const fmt=n=>(Math.sign(n)*Math.round(Math.abs(n))).toLocaleString('ko-KR')+'원';
+  function field(txt,unit,init,options){
+    const label=add(root,'label','pp-field'),name=add(label,'span','',txt);
+    const el=add(label,options?'select':'input');
+    if(options)for(const v of options)el.add(new Option(String(v),String(v)));
+    else {el.type='text';el.inputMode='numeric';el.maxLength=10;el.autocomplete='off';}
+    el.value=String(init);add(label,'span','pp-unit',unit);return el;
+  }
+  const amount=field('투자금','만 원',2000);
+  const pay=field('12월 대비 분배금','%',50,[100,75,50,25,0]);
+  const move=field('1년 뒤 가격 변화','%',-30,[-60,-50,-40,-30,-20,-10,0,10,20,30,40,50]);
+  const error=add(root,'div','pp-note');error.setAttribute('role','status');
+  const result=add(root,'div');result.setAttribute('aria-live','polite');
+  function row(txt,key){
+    const line=add(result,'div',key?'pp-key':'pp-row');
+    add(line,'span','',txt);return add(line,'b');
+  }
+  const unit=row('보유 수량',false),cash=row('남은 현금'),monthly=row('월 분배금',true),yr=row('연간 분배금'),delta=row('평가손익'),total=row('분배금 포함 손익',true),rate=row('1년 총수익률');
+  const reset=add(root,'button','','처음 조건으로');reset.type='button';
+  function calc(){
+    const v=amount.value.trim();
+    const invalid=!/^(?:\d+|\d{1,3}(?:,\d{3})+)$/.test(v)||+v.replaceAll(',','')<1||+v.replaceAll(',','')>1000000;
+    amount.setAttribute('aria-invalid',String(invalid));
+    error.textContent=invalid?'투자금은 1~1,000,000 사이의 정수로 입력해 주세요.':'KODEX · TIGER · RISE 순서로 60% · 20% · 20%씩 매수합니다.';
+    result.hidden=invalid;if(invalid)return;
+    const fund=+v.replaceAll(',','')*10000;
+    const q=[6,2,2].map((w,i)=>Math.floor(fund*w/(10*seed[i])));
+    const cost=q.reduce((s,n,i)=>s+n*seed[i],0),m=q.reduce((s,n,i)=>s+n*seed[i+3],0)*Number(pay.value)/100;
+    const ret=cost*Number(move.value)/100,gain=ret+12*m;
+    unit.textContent=q.map(n=>n.toLocaleString('ko-KR')+'주').join(' · ');
+    cash.textContent=fmt(fund-cost);monthly.textContent=fmt(m);yr.textContent=fmt(m*12);
+    delta.textContent=fmt(ret);total.textContent=fmt(gain);rate.textContent=(100*gain/fund).toFixed(2)+'%';
+    total.style.color=gain<0?'#993c2a':'#056352';
+  }
+  root.addEventListener('input',calc);root.addEventListener('change',calc);
+  reset.addEventListener('click',()=>{amount.value='2000';pay.value='50';move.value='-30';calc()});
+  calc();host.append(root);
+}
 function articleExhibits(){
+  installCoveredPlan();
   installPayoutPlan();
   const blocks=document.querySelectorAll('#abody div[data-src^="research-"]');
   blocks.forEach((el,i)=>{
@@ -5002,7 +5109,7 @@ function articleExhibits(){
     if(!tw||!table.tBodies.length||notes.length!==4||i>7)return;
     const [head,sub,source,caption]=notes;
     const rows=Array.from(table.tBodies[0].rows,row=>Array.from(row.cells,c=>c.textContent.trim()));
-    const size=['research-yieldpoints','research-payflow'].includes(el.dataset.src)?4:3;
+    const size=['research-monthlykr','research-yieldpoints','research-payflow'].includes(el.dataset.src)?4:3;
     if(rows.some(r=>r.length!==size))return;
     let url;
     try{url=plotResearch(el.dataset.src.slice(9),i+1,head,sub,rows,source);}
@@ -5115,10 +5222,13 @@ function onHash(){
   /* 투자 철학은 목록이 아니라 전용 화면입니다. 옛 주소(#c/philosophy)로 와도 그쪽으로 보냅니다. */
   if(parts[0]==="c" && parts[1]==="philosophy"){ location.replace("#philosophy"); return; }
   if(parts[0]==="c"){ route="cat"; aCat=CATS.some(c=>c[0]===parts[1])?parts[1]:"all";
-    if(aCat!==A.list.cat){
+    const dividend=aCat==="recipe"&&parts[2]==="dividend";
+    if(aCat!==A.list.cat||aDividend!==dividend){
+      aDividend=dividend;
       A.list={rows:[],total:0,page:0,cat:aCat}; aSearch="";
       aSort=SUBJECTS.some(t=>t[0]===aCat)?"guide":"new";
     } }
+  if(!openP||!dividendPosts.includes(openP))dividendReading=false;
   if(openP) route="post";
   if(route==="saved"){ A.list.page=0; A.list.cat=null; aSearch=""; if(aSort==="guide")aSort="new"; }
   if(route==="admin" && !isAdmin) { /* 잠금 화면 표시 */ }
